@@ -338,7 +338,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
   target: {fileID: 1739221339}
-  offset: {x: 0, y: 8, z: -6}
+  offset: {x: 0, y: 2, z: -4}
 --- !u!114 &1064564939
 MonoBehaviour:
   m_ObjectHideFlags: 0

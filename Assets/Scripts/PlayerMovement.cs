@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] public float speed = 3f;
+    [SerializeField] public float turnSpeed = 360f;
     [SerializeField] public float jumpForce = 6f;
     [SerializeField] public float jumpCooldown = 2.0f;
     [SerializeField] public float dashSpeed = 12f;
@@ -13,6 +14,7 @@ public class PlayerMovement : MonoBehaviour
     Rigidbody rb;
     Collider playerCollider;
     Vector3 move;
+    float facingAngle;
     bool jumpPressed;
     float dashEnd, nextDash;
     Vector3 dashDirection;
@@ -23,25 +25,55 @@ public class PlayerMovement : MonoBehaviour
     }
     void Start()
     {
+        facingAngle = transform.eulerAngles.y;
         Debug.Log("PlayerMove is awake!");
+    }
+
+    bool HashKeyboard(Keyboard k)
+    {
+        if (k != null) return true;
+        move = Vector3.zero;
+        return false;
+    }
+
+    // Movement Direction
+    void Face()
+    {
+        if (move == Vector3.zero) return;
+        float target = Mathf.Atan2(move.x, move.z) * Mathf.Rad2Deg;
+        facingAngle = Mathf.MoveTowardsAngle(facingAngle, target, turnSpeed * Time.fixedDeltaTime);
+        rb.MoveRotation(Quaternion.Euler(0f, facingAngle, 0f));
+    }
+
+    // Player Movement (WASD)
+    void Movement(Keyboard k)
+    {
+        move = new Vector3(
+            (k.dKey.isPressed ? 1 : 0) - (k.aKey.isPressed ? 1 : 0),
+            0f,
+            (k.wKey.isPressed ? 1 : 0) - (k.sKey.isPressed ? 1 : 0)
+        ).normalized;
+    }
+    
+    // Player Jump
+    void Jump(Keyboard k)
+    {
+        // TO DO
     }
 
     void Update()
     {
         var k = Keyboard.current;
-        // Game Voer (Switching scene)
+        // Game Over (Switching scene)
         if (transform.position.y < -1f)
         {
             EndGameController.PlayerWon = false;
             SceneManager.LoadScene("EndGame");
             return;
         }
-        // Making the player stay if not pressed anything
-        if (k == null)
-        {
-            move = Vector3.zero;
-            return;
-        }
+        
+        if (!HashKeyboard(k)) return;
+
         // Getting Dash
         if (k.leftShiftKey.wasPressedThisFrame && Time.time >= nextDash)
         {
@@ -54,12 +86,9 @@ public class PlayerMovement : MonoBehaviour
         {
             jumpPressed = true;
         }
+
         // WASD movement
-        move = new Vector3(
-            (k.dKey.isPressed ? 1 : 0) - (k.aKey.isPressed ? 1 : 0),
-            0f,
-            (k.wKey.isPressed ? 1 : 0) - (k.sKey.isPressed ? 1 : 0)
-        ).normalized;
+        Movement(k);
     }
 
     void FixedUpdate()
@@ -69,10 +98,8 @@ public class PlayerMovement : MonoBehaviour
         {
             v = new Vector3(dashDirection.x * dashSpeed, 0f, dashDirection.z * dashSpeed);
         }
-        if (move != Vector3.zero)
-        {
-            transform.rotation = Quaternion.LookRotation(move);
-        }
+        Face();
+        
         float groundCheckDistance = transform.position.y - playerCollider.bounds.min.y + 0.1f;
         if (jumpPressed && Physics.Raycast(transform.position, Vector3.down, groundCheckDistance))
         {
