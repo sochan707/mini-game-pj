@@ -8,16 +8,11 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] public float turnSpeed = 360f;
     [SerializeField] public float jumpForce = 6f;
     [SerializeField] public float jumpCooldown = 2.0f;
-    [SerializeField] public float dashSpeed = 12f;
-    [SerializeField] public float dashTime = 0.15f;
-    [SerializeField] public float dashCooldown = 5f;
     Rigidbody rb;
     Collider playerCollider;
     Vector3 move;
     float facingAngle;
     bool jumpPressed;
-    float dashEnd, nextDash;
-    Vector3 dashDirection;
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -29,7 +24,7 @@ public class PlayerMovement : MonoBehaviour
         Debug.Log("PlayerMove is awake!");
     }
 
-    bool HashKeyboard(Keyboard k)
+    bool HasKeyboard(Keyboard k)
     {
         if (k != null) return true;
         move = Vector3.zero;
@@ -58,54 +53,37 @@ public class PlayerMovement : MonoBehaviour
     // Player Jump
     void Jump(Keyboard k)
     {
-        // TO DO
+        if (k.spaceKey.wasPressedThisFrame) jumpPressed = true;
+    }
+
+    bool isGrounded()
+    {
+        float distance = transform.position.y - playerCollider.bounds.min.y + 0.1f;
+        return Physics.Raycast(transform.position, Vector3.down, distance);
+    }
+    void ApplyJump(ref Vector3 v)
+    {
+        if (jumpPressed && isGrounded()) v.y = jumpForce;
+        jumpPressed = false;
     }
 
     void Update()
     {
         var k = Keyboard.current;
-        // Game Over (Switching scene)
-        if (transform.position.y < -1f)
-        {
-            EndGameController.PlayerWon = false;
-            SceneManager.LoadScene("EndGame");
-            return;
-        }
+        if (!HasKeyboard(k)) return;
         
-        if (!HashKeyboard(k)) return;
 
-        // Getting Dash
-        if (k.leftShiftKey.wasPressedThisFrame && Time.time >= nextDash)
-        {
-            dashDirection = move != Vector3.zero ? move : transform.forward;
-            dashEnd = Time.time + dashTime;
-            nextDash = Time.time + dashCooldown;
-        }
-        // Getting if the player jumpPressed
-        if (k.spaceKey.wasPressedThisFrame)
-        {
-            jumpPressed = true;
-        }
-
+        // Jump (Checking)
+        Jump(k);
         // WASD movement
         Movement(k);
     }
 
     void FixedUpdate()
     {
-        Vector3 v = new Vector3(move.x * speed, rb.linearVelocity.y, move.z * speed);
-        if (Time.time < dashEnd)
-        {
-            v = new Vector3(dashDirection.x * dashSpeed, 0f, dashDirection.z * dashSpeed);
-        }
         Face();
-        
-        float groundCheckDistance = transform.position.y - playerCollider.bounds.min.y + 0.1f;
-        if (jumpPressed && Physics.Raycast(transform.position, Vector3.down, groundCheckDistance))
-        {
-            v.y = jumpForce;
-        }
-        jumpPressed = false;
+        Vector3 v = new Vector3(move.x * speed, rb.linearVelocity.y, move.z * speed);
+        ApplyJump(ref v);
         rb.linearVelocity = v;
     }
 }
