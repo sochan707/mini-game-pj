@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
-    [SerializeField] float speed = 3f;
+    [SerializeField] float speed = 6f;
     [SerializeField] float acceleration = 30f;
     [SerializeField] float deceleration = 40f;
     [SerializeField] float turnSpeed = 360f;
@@ -19,11 +19,11 @@ public class PlayerMovement : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         playerCollider = GetComponent<Collider>();
+        rb.interpolation = RigidbodyInterpolation.Interpolate;
     }
     void Start()
     {
         facingAngle = transform.eulerAngles.y;
-        rb.interpolation = RigidbodyInterpolation.Interpolate;
     }
 
     bool HasKeyboard(Keyboard k)

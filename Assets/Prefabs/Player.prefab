@@ -101,7 +101,7 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3732828792652536150}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: c4565d3bd91ce8f49bf61d74d8e8f323, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -141,7 +141,7 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_Constraints: 80
   m_CollisionDetection: 0
 --- !u!114 &2787462580937140572
@@ -156,12 +156,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 851f758bdd2d86a438c40efd0e34abf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMove
-  speed: 3
+  speed: 6
+  acceleration: 30
+  deceleration: 40
+  turnSpeed: 360
   jumpForce: 6
+  airControl: 0.5
   jumpCooldown: 2
-  dashSpeed: 10
-  dashTime: 0.15
-  dashCooldown: 5
 --- !u!1001 &2188703247237063471
 PrefabInstance:
   m_ObjectHideFlags: 0
