@@ -1,13 +1,15 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 
 public class PlayerMovement : MonoBehaviour
 {
-    [SerializeField] public float speed = 3f;
-    [SerializeField] public float turnSpeed = 360f;
-    [SerializeField] public float jumpForce = 6f;
-    [SerializeField] public float jumpCooldown = 2.0f;
+    [SerializeField] float speed = 3f;
+    [SerializeField] float acceleration = 30f;
+    [SerializeField] float deceleration = 40f;
+    [SerializeField] float turnSpeed = 360f;
+    [SerializeField] float jumpForce = 6f;
+    [SerializeField, Range(0f, 1f)] float airControl = 0.5f;
+    [SerializeField] float jumpCooldown = 2.0f;
     Rigidbody rb;
     Collider playerCollider;
     Vector3 move;
@@ -21,7 +23,7 @@ public class PlayerMovement : MonoBehaviour
     void Start()
     {
         facingAngle = transform.eulerAngles.y;
-        Debug.Log("PlayerMove is awake!");
+        rb.interpolation = RigidbodyInterpolation.Interpolate;
     }
 
     bool HasKeyboard(Keyboard k)
@@ -61,10 +63,19 @@ public class PlayerMovement : MonoBehaviour
         float distance = transform.position.y - playerCollider.bounds.min.y + 0.1f;
         return Physics.Raycast(transform.position, Vector3.down, distance);
     }
-    void ApplyJump(ref Vector3 v)
+    void ApplyJump(ref Vector3 v, bool grounded)
     {
-        if (jumpPressed && isGrounded()) v.y = jumpForce;
+        if (jumpPressed && grounded) v.y = jumpForce;
         jumpPressed = false;
+    }
+
+    Vector3 Walk(Vector3 v, bool grounded)
+    {
+        Vector3 horizontal = new Vector3(v.x, 0f, v.z);
+        float rate = move != Vector3.zero ? acceleration : deceleration;
+        if(!grounded) rate *= airControl;
+        horizontal = Vector3.MoveTowards(horizontal, move * speed, rate * Time.fixedDeltaTime);
+        return new Vector3(horizontal.x, v.y, horizontal.z);
     }
 
     void Update()
@@ -72,7 +83,6 @@ public class PlayerMovement : MonoBehaviour
         var k = Keyboard.current;
         if (!HasKeyboard(k)) return;
         
-
         // Jump (Checking)
         Jump(k);
         // WASD movement
@@ -81,9 +91,10 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
+        bool grounded = isGrounded();
         Face();
-        Vector3 v = new Vector3(move.x * speed, rb.linearVelocity.y, move.z * speed);
-        ApplyJump(ref v);
+        Vector3 v = Walk(rb.linearVelocity, grounded);
+        ApplyJump(ref v, grounded);
         rb.linearVelocity = v;
     }
 }
