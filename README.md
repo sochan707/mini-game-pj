@@ -103,7 +103,7 @@ Open the project with Unity `6000.3.8f1`. Another version will upgrade the proje
 | `sky backgroud.jpeg`, `sky2.jpg` | Background images | Downloaded from [Pixabay](https://pixabay.com/); individual item links were not recorded |
 | `4161612.jpg` | Main menu background | [Magnific (formerly Freepik)](https://www.magnific.com/free-photos-vectors/background-sky/4) |
 | `winLost_bg.jpg` | End-game background | [Codemtics_Inc, GraphicRiver](https://graphicriver.net/item/2d-parallax-backgrounds/25132837) |
-| `blue-sky-and-cloud-abstract-nature-landscape-cartoon-background-decoration-vector.jpg` | Background image | Original source not confirmed |
+| `blue-sky-and-cloud-abstract-nature-landscape-cartoon-background-decoration-vector.jpg` | Separate sky image (not the main menu or end-game background) | Original source not confirmed |
 | Game icons, including `clock.png`, `Coins.png`, and `Pause.png` | UI icons | [Flaticon](https://www.flaticon.com/) |
 | Blob player model | Player character | Made by the team in Blender |
 
