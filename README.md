@@ -86,9 +86,9 @@ Open the project with Unity `6000.3.8f1`. Another version will upgrade the proje
 | Member | Role | Contributions |
 | --- | --- | --- |
 | Sarin Meas Sochan | UI and main programmer | Project setup, repository management, pull request reviews and merges, main menu and start page, moving walls and wall spawner, coin collection. |
-| Kaing Menglay | UI, gameplay, assets, audio | Sample scene and prefabs, URP settings, gameplay HUD (timer, coins, pause), mission UI and map, add audio, handle timer. |
+| Kaing Menglay | UI, gameplay, assets, audio | Sample scene and prefabs, URP settings, gameplay HUD (timer, coins, pause), mission UI and map, add audio, handle timer, 3D modeling character. |
 | Phea Sreynith | UI and game designer | Color materials, end game screen with win and lose panels, add audio. |
-| Chhon Chhaychanvibol | Player movement | Walking, jumping, dashing, and facing, camera follow, color platform rounds, Blob 3D model. |
+| Chhon Chhaychanvibol | Player movement and Design character | Walking, jumping, dashing, and facing, camera follow, color platform rounds, Blob 3D model, animetion. |
 
 ## Assets and tutorial references
 
