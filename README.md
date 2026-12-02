@@ -100,7 +100,9 @@ Open the project with Unity `6000.3.8f1`. Another version will upgrade the proje
 | [Stylized Coin Pack](https://assetstore.unity.com/packages/3d/props/stylized-coin-pack-15-coins-gold-silver-bronze-wood-340494) | 3D coin models | PolyKebap, Unity Asset Store |
 | [`idoberg-tropical-house-melody-loop-v2-265392.mp3`](https://pixabay.com/es/sound-effects/musical-tropical-house-melody-loop-v2-265392/) | Background music | IdoBerg, Pixabay |
 | `Coin.mp3`, `Win.mp3`, `lostSound.mp3` | Sound effects | Downloaded from [Pixabay](https://pixabay.com/); individual item links were not recorded |
-| `winLost_bg.jpg`, `sky backgroud.jpeg`, `sky2.jpg`, `4161612.jpg` | Background images | Downloaded from [Pixabay](https://pixabay.com/); individual item links were not recorded |
+| `sky backgroud.jpeg`, `sky2.jpg` | Background images | Downloaded from [Pixabay](https://pixabay.com/); individual item links were not recorded |
+| `4161612.jpg` | Main menu background | [Magnific (formerly Freepik)](https://www.magnific.com/free-photos-vectors/background-sky/4) |
+| `winLost_bg.jpg` | End-game background | [Codemtics_Inc, GraphicRiver](https://graphicriver.net/item/2d-parallax-backgrounds/25132837) |
 | `blue-sky-and-cloud-abstract-nature-landscape-cartoon-background-decoration-vector.jpg` | Background image | Original source not confirmed |
 | Game icons, including `clock.png`, `Coins.png`, and `Pause.png` | UI icons | [Flaticon](https://www.flaticon.com/) |
 | Blob player model | Player character | Made by the team in Blender |
