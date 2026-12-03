@@ -6,21 +6,33 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float speed = 6f;
     [SerializeField] float acceleration = 30f;
     [SerializeField] float deceleration = 40f;
-    [SerializeField] float turnSpeed = 360f;
+    [SerializeField] float turnSpeed = 720f;
     [SerializeField] float jumpForce = 6f;
     [SerializeField, Range(0f, 1f)] float airControl = 0.5f;
-    [SerializeField] float jumpCooldown = 2.0f;
+    [SerializeField] float jumpCooldown = 5.0f;
+    [SerializeField] float knockbackUp = 2.5f;
+    [SerializeField] float stunFriction = 8f;
+    [SerializeField] float recoverTime = 0.5f;
     Rigidbody rb;
     Collider playerCollider;
     Vector3 move;
     float facingAngle;
     bool jumpPressed;
+    float nextJumpTime;
+    float stunUntil, recoverUntil;
+
+    public bool canJump => Time.time >= jumpCooldown;
+    public bool isStunned => Time.time < stunUntil;
+    public bool isRecovering => Time.time >= stunUntil && Time.time < recoverUntil;
+    bool canControl => Time.time >= recoverUntil;
+    // Awake
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
         playerCollider = GetComponent<Collider>();
         rb.interpolation = RigidbodyInterpolation.Interpolate;
     }
+    // Start
     void Start()
     {
         facingAngle = transform.eulerAngles.y;
@@ -55,20 +67,36 @@ public class PlayerMovement : MonoBehaviour
     // Player Jump
     void Jump(Keyboard k)
     {
+
         if (k.spaceKey.wasPressedThisFrame) jumpPressed = true;
     }
 
-    bool isGrounded()
+    public bool isGrounded()
     {
         float distance = transform.position.y - playerCollider.bounds.min.y + 0.1f;
         return Physics.Raycast(transform.position, Vector3.down, distance);
     }
     void ApplyJump(ref Vector3 v, bool grounded)
     {
-        if (jumpPressed && grounded) v.y = jumpForce;
+        if (jumpPressed && grounded && Time.time >= nextJumpTime)
+        {
+            v.y = jumpForce;
+            nextJumpTime = Time.time + jumpCooldown;
+        }    
         jumpPressed = false;
     }
 
+    // Knockback
+    public void Knockback(Vector3 direction, float force, float stunTime)
+    {
+        direction.y = 0f;
+        direction.Normalize();
+        rb.linearVelocity = direction * force + Vector3.up * knockbackUp;
+        stunUntil = Time.time + stunTime;
+        recoverUntil = stunUntil + recoverTime;
+    }
+
+    // Walking
     Vector3 Walk(Vector3 v, bool grounded)
     {
         Vector3 horizontal = new Vector3(v.x, 0f, v.z);
@@ -82,8 +110,12 @@ public class PlayerMovement : MonoBehaviour
     {
         var k = Keyboard.current;
         if (!HasKeyboard(k)) return;
+
+        // Knockback test
+        if (k.iKey.wasPressedThisFrame) Knockback(-transform.forward, 8f, 0.6f);
         
         // Jump (Checking)
+
         Jump(k);
         // WASD movement
         Movement(k);
@@ -92,9 +124,20 @@ public class PlayerMovement : MonoBehaviour
     void FixedUpdate()
     {
         bool grounded = isGrounded();
-        Face();
-        Vector3 v = Walk(rb.linearVelocity, grounded);
-        ApplyJump(ref v, grounded);
+        Vector3 v = rb.linearVelocity;
+
+        if (canControl)
+        {
+            Face();
+            v = Walk(v, grounded);
+            ApplyJump(ref v, grounded);
+        } else
+        {
+            Vector3 horizontal = Vector3.MoveTowards(new Vector3(v.x, 0f, v.z), Vector3.zero, stunFriction * Time.fixedDeltaTime);
+            v = new Vector3(horizontal.x, v.y, horizontal.z);
+            jumpPressed = false;
+        }
+
         rb.linearVelocity = v;
     }
 }
