@@ -15,6 +15,8 @@ GameObject:
   - component: {fileID: 8753468946371218560}
   - component: {fileID: 2787462580937140572}
   - component: {fileID: 2151163561452699250}
+  - component: {fileID: 1267199508565452902}
+  - component: {fileID: 8265266827421489843}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -161,12 +163,21 @@ MonoBehaviour:
   acceleration: 30
   deceleration: 40
   turnSpeed: 720
-  jumpForce: 6
   airControl: 0.5
-  jumpCooldown: 5
+  jumpForce: 6
+  jumpCooldown: 0.2
+  diveSpeed: 9
+  diveUp: 3
+  lieTime: 0.4
+  divePushForce: 7
+  divePushStun: 0.6
   knockbackUp: 2.5
   stunFriction: 8
   recoverTime: 0.5
+  fallY: -1
+  drownTime: 1.5
+  sinkSpeed: 1
+  loseGameOnDeath: 0
 --- !u!114 &2151163561452699250
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -185,6 +196,35 @@ MonoBehaviour:
   bankPerTurn: 0.03
   maxLean: 12
   leanSmooth: 0.12
+--- !u!114 &1267199508565452902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3732828792652536150}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2993707e943c6874d861e37ee8b43416, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerPush
+  pushForce: 9
+  pushStun: 0.6
+  range: 0.9
+  radius: 0.6
+  cooldown: 0.8
+--- !u!114 &8265266827421489843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3732828792652536150}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4bfeb078bc4659449cfdb8868a52021, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerKeyboardInput
 --- !u!1001 &2188703247237063471
 PrefabInstance:
   m_ObjectHideFlags: 0
