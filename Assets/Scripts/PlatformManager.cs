@@ -8,6 +8,7 @@ public class PlatformManager : MonoBehaviour
     public Color[] colors = { Color.red, Color.blue, Color.yellow, Color.green};
     [SerializeField] Material[] platformMaterials;
     GameObject[] platforms;
+    bool[] permanentGaps;
     Color[] platformColors;
     
 
@@ -24,6 +25,9 @@ public class PlatformManager : MonoBehaviour
 
     void NewRound()
     {
+        if(permanentGaps == null)
+            permanentGaps = new bool[size * size];
+        
         if (platforms != null)
         {
             foreach (var p in platforms) Destroy(p);
@@ -33,6 +37,9 @@ public class PlatformManager : MonoBehaviour
         platformColors = new Color[size * size];
         for (int i = 0; i < platforms.Length; i++)
         {
+            if (permanentGaps[i])
+                continue;
+                
             var p = GameObject.CreatePrimitive(PrimitiveType.Cube);
             p.transform.localScale = new Vector3(2.5f, 0.5f, 2.5f);
             p.transform.position = new Vector3(i % size * spacing, 0f, i / size * spacing);
@@ -42,7 +49,15 @@ public class PlatformManager : MonoBehaviour
             platforms[i] = p;
         }
 
-        safe = platformColors[Random.Range(0, platformColors.Length)];
+        // safe = platformColors[Random.Range(0, platformColors.Length)];
+        List<int> remaining = new List<int>();
+        for (int i = 0; i < platforms.Length; i++)
+        {
+            if (platforms[i] != null)
+                remaining.Add(i);
+        }
+
+        safe = platformColors[remaining[Random.Range(0, remaining.Count)]];
         label.color = safe;
         endTime = Time.time + roundTime;
         Invoke(nameof(EndRound), roundTime);
@@ -68,9 +83,23 @@ public class PlatformManager : MonoBehaviour
     {
         for (int i = 0; i < platforms.Length; i++)
         {
-            if (platformColors[i] != safe) platforms[i].SetActive(false);
+            if (platforms[i] != null && platformColors[i] != safe) platforms[i].SetActive(false);
         }
         label.text = "Platform Removed";
+        List<int> remaining = new List<int>();
+        for (int i = 0; i < platforms.Length; i++)
+        {
+            if (!permanentGaps[i])
+                remaining.Add(i);
+        }
+
+        int gapCount = Mathf.RoundToInt(remaining.Count * 0.15f);
+        for (int n = 0; n < gapCount; n++)
+        {
+            int choice = Random.Range(0, remaining.Count);
+            permanentGaps[remaining[choice]] = true;
+            remaining.RemoveAt(choice);
+        }
         Invoke(nameof(NewRound), 2f);
     }
 
