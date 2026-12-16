@@ -89,7 +89,7 @@ public class PlatformManager : MonoBehaviour
         List<GameObject> safeTiles = new List<GameObject>();
         if (platforms == null) return safeTiles;
 
-        for (int i = 0; i < platforms.Length, i++)
+        for (int i = 0; i < platforms.Length; i++)
         {
             if (platforms[i] != null && platforms[i].activeInHierarchy)
             {
