@@ -89,11 +89,12 @@ public class PlatformManager : MonoBehaviour
         List<int> remaining = new List<int>();
         for (int i = 0; i < platforms.Length; i++)
         {
-            if (!permanentGaps[i])
+            if (!permanentGaps[i] && platformColors[i] != safe)
                 remaining.Add(i);
         }
 
-        int gapCount = Mathf.RoundToInt(remaining.Count * 0.15f);
+        int gapCount = (remaining.Count == 0) ? 0 : Mathf.Max(1, Mathf.RoundToInt(remaining.Count * 0.15f));
+        
         for (int n = 0; n < gapCount; n++)
         {
             int choice = Random.Range(0, remaining.Count);
