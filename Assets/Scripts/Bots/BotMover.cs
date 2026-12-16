@@ -28,8 +28,9 @@ public class BotMover : MonoBehaviour
     }
 
     // true if there is tile under the point
-    // bot will use small sphere instead of a thin ray, so the cracks between tiles
-    // 
+    // bot will use small sphere instead of a thin ray,
+    // so the cracks between tiles still count as ground
+    // but not the holes i guess
     public bool HasGroundAt(Vector3 point)
     {
         RaycastHit hit;
@@ -69,15 +70,15 @@ public class BotMover : MonoBehaviour
             return;
         }
 
-        Vector3 direciton = toGoal.normalized;
+        Vector3 direction = toGoal.normalized;
 
-        if (!HasGroundAt(transform.position + direciton * edgeCheckAhead))
+        if (!HasGroundAt(transform.position + direction * edgeCheckAhead))
         {
             movement.SetMoveInput(Vector3.zero);
             return;
         }
 
-        movement.SetMoveInput(direciton);
+        movement.SetMoveInput(direction);
     }
 
     void OnDrawGizmos()

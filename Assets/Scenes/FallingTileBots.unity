@@ -975,6 +975,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 56479e2528475eb409388053d8b105de, type: 3}
+--- !u!4 &112824779 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2101077134052562837, guid: b53046ad3f1a4144ca45b1d6a47af677, type: 3}
+  m_PrefabInstance: {fileID: 435014434}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &112898921 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 489769992971008810, guid: 9b6385b718acf3c43b3984c36aaef8d9, type: 3}
@@ -10818,7 +10823,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BotMover
   arriveDistance: 0.4
   edgeCheckAhead: 0.8
-  testGoal: {fileID: 0}
+  testGoal: {fileID: 112824779}
 --- !u!4 &503157572 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 762457169636717096, guid: eafd5ec6a1bbb754e9fa212c6936908c, type: 3}
