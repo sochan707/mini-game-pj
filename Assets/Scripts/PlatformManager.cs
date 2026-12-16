@@ -5,12 +5,12 @@ public class PlatformManager : MonoBehaviour
 {
     public int size = 5;
     public float spacing = 3f;
-    public Color[] colors = { Color.red, Color.blue, Color.yellow, Color.green};
+    public Color[] colors = { Color.red, Color.blue, Color.yellow, Color.green };
     [SerializeField] Material[] platformMaterials;
     GameObject[] platforms;
     bool[] permanentGaps;
     Color[] platformColors;
-    
+
 
     // Game UI
     public TMPro.TMP_Text label;
@@ -25,9 +25,9 @@ public class PlatformManager : MonoBehaviour
 
     void NewRound()
     {
-        if(permanentGaps == null)
+        if (permanentGaps == null)
             permanentGaps = new bool[size * size];
-        
+
         if (platforms != null)
         {
             foreach (var p in platforms) Destroy(p);
@@ -39,7 +39,7 @@ public class PlatformManager : MonoBehaviour
         {
             if (permanentGaps[i])
                 continue;
-                
+
             var p = GameObject.CreatePrimitive(PrimitiveType.Cube);
             p.transform.localScale = new Vector3(2.5f, 0.5f, 2.5f);
             p.transform.position = new Vector3(i % size * spacing, 0f, i / size * spacing);
@@ -79,6 +79,26 @@ public class PlatformManager : MonoBehaviour
         return active;
     }
 
+    public bool isCountingDown()
+    {
+        return Time.time < endTime;
+    }
+
+    public List<GameObject> GetSafePlatforms()
+    {
+        List<GameObject> safeTiles = new List<GameObject>();
+        if (platforms == null) return safeTiles;
+
+        for (int i = 0; i < platforms.Length, i++)
+        {
+            if (platforms[i] != null && platforms[i].activeInHierarchy)
+            {
+                safeTiles.Add(platforms[i]);
+            }
+        }
+        return safeTiles;
+    }
+
     void EndRound()
     {
         for (int i = 0; i < platforms.Length; i++)
@@ -94,7 +114,7 @@ public class PlatformManager : MonoBehaviour
         }
 
         int gapCount = (remaining.Count == 0) ? 0 : Mathf.Max(1, Mathf.RoundToInt(remaining.Count * 0.15f));
-        
+
         for (int n = 0; n < gapCount; n++)
         {
             int choice = Random.Range(0, remaining.Count);
