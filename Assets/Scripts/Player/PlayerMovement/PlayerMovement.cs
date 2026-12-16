@@ -35,7 +35,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float drownTime = 1.5f;      // length of the drown animation
     [SerializeField] float sinkSpeed = 1f;
     [SerializeField] bool loseGameOnDeath = false; // true in SampleScene: go to EndGame. false: respawn at the start
-
+    [SerializeField] bool respawnAfterDrowning = true; // test, will be false in minigame
     Rigidbody rb;
     Collider playerCollider;
     Vector3 startPosition;
@@ -54,6 +54,7 @@ public class PlayerMovement : MonoBehaviour
     float downUntil;        // we are on the ground until this time
     float recoverUntil;     // we are getting back up until this time
     bool dead;
+    bool outOfRound; // drowned and did not respawn, will be switch off after doing the minigame
 
     void Awake()
     {
@@ -117,6 +118,11 @@ public class PlayerMovement : MonoBehaviour
         return dead;
     }
 
+    public bool IsOut()
+    {
+        return outOfRound;
+    }
+
     public bool CanControl()
     {
         return !dead && !diving && Time.time >= recoverUntil;
@@ -140,11 +146,15 @@ public class PlayerMovement : MonoBehaviour
         {
             // sink slowly while the drown animation plays
             rb.linearVelocity = new Vector3(0f, -sinkSpeed, 0f);
+            jumpPressed = false;
+            divePressed = false;
             return;
         }
 
         if (transform.position.y < fallY)
         {
+            jumpPressed = false;
+            divePressed = false;
             Drown();
             return;
         }
@@ -292,9 +302,13 @@ public class PlayerMovement : MonoBehaviour
             EndGameController.PlayerWon = false;
             SceneManager.LoadScene("EndGame");
         }
-        else
+        else if (respawnAfterDrowning)
         {
             Respawn();
+        }
+        else
+        {
+            outOfRound = true; // stay sucking, minigame manager will sees IsOut()
         }
     }
 
