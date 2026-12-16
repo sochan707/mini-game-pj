@@ -79,7 +79,7 @@ public class PlatformManager : MonoBehaviour
         return active;
     }
 
-    public bool isCountingDown()
+    public bool IsCountingDown()
     {
         return Time.time < endTime;
     }
@@ -91,7 +91,7 @@ public class PlatformManager : MonoBehaviour
 
         for (int i = 0; i < platforms.Length; i++)
         {
-            if (platforms[i] != null && platforms[i].activeInHierarchy)
+            if (platforms[i] != null && platforms[i].activeInHierarchy && platformColors[i] == safe)
             {
                 safeTiles.Add(platforms[i]);
             }
