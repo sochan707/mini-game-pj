@@ -76,6 +76,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 9f2befb3bf9993148b8501ebf71ae050, type: 2}
+    - target: {fileID: 5928272257755928079, guid: b53046ad3f1a4144ca45b1d6a47af677, type: 3}
+      propertyPath: m_Name
+      value: BotLocation
+      objectReference: {fileID: 0}
     - target: {fileID: 6510394635251865997, guid: b53046ad3f1a4144ca45b1d6a47af677, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
