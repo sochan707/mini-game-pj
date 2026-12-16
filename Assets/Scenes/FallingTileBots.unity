@@ -3438,6 +3438,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: eafd5ec6a1bbb754e9fa212c6936908c, type: 3}
+--- !u!114 &210955857 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2787462580937140572, guid: b53046ad3f1a4144ca45b1d6a47af677, type: 3}
+  m_PrefabInstance: {fileID: 435014434}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 851f758bdd2d86a438c40efd0e34abf8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMove
 --- !u!4 &211201650 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 762457169636717096, guid: eafd5ec6a1bbb754e9fa212c6936908c, type: 3}
@@ -24137,6 +24148,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1072152392280497827, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: platforms
+      value: 
+      objectReference: {fileID: 33262100}
+    - target: {fileID: 1072152392280497827, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: rivals.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1072152392280497827, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: 'rivals.Array.data[0]'
+      value: 
+      objectReference: {fileID: 210955857}
     - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
       propertyPath: m_LocalPosition.x
       value: 21
@@ -24180,6 +24203,10 @@ PrefabInstance:
     - target: {fileID: 1194994144849705436, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
       propertyPath: m_Name
       value: Bot1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6163772365204457872, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: testGoal
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8150847785052141189, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
       propertyPath: m_Name

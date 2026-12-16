@@ -99,6 +99,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3732828792652536150, guid: b53046ad3f1a4144ca45b1d6a47af677, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6163772365204457872}
+    - targetCorrespondingSourceObject: {fileID: 3732828792652536150, guid: b53046ad3f1a4144ca45b1d6a47af677, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1072152392280497827}
   m_SourcePrefab: {fileID: 100100000, guid: b53046ad3f1a4144ca45b1d6a47af677, type: 3}
 --- !u!1 &1194994144849705436 stripped
 GameObject:
@@ -120,3 +123,19 @@ MonoBehaviour:
   arriveDistance: 0.4
   edgeCheckAhead: 0.8
   testGoal: {fileID: 0}
+--- !u!114 &1072152392280497827
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1194994144849705436}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c6b4412df45b264c9634f7f2bde34ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FallingTileBot
+  platforms: {fileID: 0}
+  rivals: []
+  thinkTime: 0.3
+  pushRange: 1.3
