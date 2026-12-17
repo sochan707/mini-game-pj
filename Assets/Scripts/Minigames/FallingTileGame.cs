@@ -1,6 +1,5 @@
 using UnityEngine;
 using TMPro;
-using System.Text.RegularExpressions;
 
 public class FallingTileGame : MonoBehaviour
 {
@@ -96,7 +95,7 @@ public class FallingTileGame : MonoBehaviour
         }
         else
         {
-            countdownText.text = winner.name + "wins!";
+            countdownText.text = winner.name + " wins!";
         }
 
         Time.timeScale = 0f;
