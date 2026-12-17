@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using System.Text.RegularExpressions;
 
 public class FallingTileGame : MonoBehaviour
 {
@@ -11,6 +12,7 @@ public class FallingTileGame : MonoBehaviour
 
     float timeLeft;
     bool started;
+    bool matchOver;
 
     void Awake()
     {
@@ -26,6 +28,12 @@ public class FallingTileGame : MonoBehaviour
 
     void Update()
     {
+        // Check after the minigame finished fully
+        if (matchOver)
+        {
+            return;
+        }
+
         timeLeft = timeLeft - Mathf.Min(Time.unscaledDeltaTime, 0.1f);
 
         if (timeLeft > 0f)
@@ -42,11 +50,56 @@ public class FallingTileGame : MonoBehaviour
         {
             countdownText.text = "";
         }
+
+        if (started)
+        {
+            CheckLastStanding();
+        }
     }
 
     void OnDestroy()
     {
         Time.timeScale = 1f;
+    }
+
+    void CheckLastStanding()
+    {
+        int standing = 0;
+        PlayerMovement lastOne = null;
+
+        for (int i = 0; i < blobs.Length; i++)
+        {
+            if (!blobs[i].IsDead())
+            {
+                standing += 1;
+                lastOne = blobs[i];
+            }
+        }
+
+        if (standing <= 1)
+        {
+            EndMatch(lastOne);
+        }
+    }
+
+    void EndMatch(PlayerMovement winner)
+    {
+        matchOver = true;
+
+        if (winner == null)
+        {
+            countdownText.text = "Nobody wins!";
+        }
+        else if (blobs[0] == winner)
+        {
+            countdownText.text = "You win!";
+        }
+        else
+        {
+            countdownText.text = winner.name + "wins!";
+        }
+
+        Time.timeScale = 0f;
     }
 
     void PlaceOnCorners()
