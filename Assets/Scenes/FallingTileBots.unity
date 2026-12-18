@@ -376,6 +376,8 @@ MonoBehaviour:
   - {fileID: 2100000, guid: 5484aa8d332c15941b51b2a548a0e58e, type: 2}
   label: {fileID: 1150313864}
   roundTime: 5
+  roundTimeStep: 0.5
+  minRoundTime: 2
 --- !u!4 &33262101
 Transform:
   m_ObjectHideFlags: 0
@@ -16900,6 +16902,8 @@ MonoBehaviour:
   - {fileID: 1242610947}
   spawnHeight: 1
   countdownText: {fileID: 987556008}
+  timerText: {fileID: 810334930}
+  matchTime: 3
   countdownTime: 3
 --- !u!4 &750866022
 Transform:

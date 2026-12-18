@@ -7,22 +7,26 @@ public class FallingTileGame : MonoBehaviour
     [SerializeField] PlayerMovement[] blobs;
     [SerializeField] float spawnHeight = 1f;
     [SerializeField] TMP_Text countdownText;
+    [SerializeField] TMP_Text timerText;
+    [SerializeField] float matchTime = 120f;
     [SerializeField] float countdownTime = 3f;
 
     float timeLeft;
     bool started;
     bool matchOver;
 
+    float matchTimeLeft;
     void Awake()
     {
         PlaceOnCorners();
-
     }
 
     void Start()
     {
         Time.timeScale = 0f;
         timeLeft = countdownTime;
+        matchTimeLeft = matchTime;
+        ShowTime();
     }
 
     void Update()
@@ -53,6 +57,17 @@ public class FallingTileGame : MonoBehaviour
         if (started)
         {
             CheckLastStanding();
+        }
+
+        if (started && !matchOver)
+        {
+            matchTimeLeft = matchTimeLeft - Time.deltaTime;
+            if (matchTimeLeft <= 0f)
+            {
+                matchTimeLeft = 0f;
+                TimeUp();
+            }
+            ShowTime();
         }
     }
 
@@ -99,6 +114,21 @@ public class FallingTileGame : MonoBehaviour
         }
 
         Time.timeScale = 0f;
+    }
+
+    void TimeUp()
+    {
+        matchOver = true;
+        countdownText.text = "Time's up! Draw!";
+        Time.timeScale = 0f;
+    }
+
+    void ShowTime()
+    {
+        int seconds = Mathf.CeilToInt(matchTimeLeft);
+        int minutes = seconds / 60;
+        seconds %= 60;
+        timerText.text = minutes + ":" + seconds.ToString("00");
     }
 
     void PlaceOnCorners()
