@@ -16903,7 +16903,7 @@ MonoBehaviour:
   spawnHeight: 1
   countdownText: {fileID: 987556008}
   timerText: {fileID: 810334930}
-  matchTime: 3
+  matchTime: 120
   countdownTime: 3
 --- !u!4 &750866022
 Transform:
