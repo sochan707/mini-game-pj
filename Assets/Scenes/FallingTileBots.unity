@@ -16905,6 +16905,7 @@ MonoBehaviour:
   timerText: {fileID: 810334930}
   matchTime: 120
   countdownTime: 3
+  cameraFollow: {fileID: 330585548}
 --- !u!4 &750866022
 Transform:
   m_ObjectHideFlags: 0

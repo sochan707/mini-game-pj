@@ -10,12 +10,14 @@ public class FallingTileGame : MonoBehaviour
     [SerializeField] TMP_Text timerText;
     [SerializeField] float matchTime = 120f;
     [SerializeField] float countdownTime = 3f;
+        [SerializeField] CameraFollow cameraFollow;
 
     float timeLeft;
     bool started;
     bool matchOver;
 
     float matchTimeLeft;
+    int watching;
     void Awake()
     {
         PlaceOnCorners();
@@ -61,6 +63,8 @@ public class FallingTileGame : MonoBehaviour
 
         if (started && !matchOver)
         {
+            UpdateSpectate();
+
             matchTimeLeft = matchTimeLeft - Time.deltaTime;
             if (matchTimeLeft <= 0f)
             {
@@ -129,6 +133,24 @@ public class FallingTileGame : MonoBehaviour
         int minutes = seconds / 60;
         seconds %= 60;
         timerText.text = minutes + ":" + seconds.ToString("00");
+    }
+
+    void UpdateSpectate()
+    {
+        if (!blobs[watching].IsOut())
+        {
+            return;
+        }
+
+       for (int i = 0; i < blobs.Length; i++)
+        {
+            if (!blobs[i].IsDead())
+            {
+                watching = i;
+                cameraFollow.target = blobs[i].transform;
+                return;
+            }
+        } 
     }
 
     void PlaceOnCorners()
