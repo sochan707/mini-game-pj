@@ -6,6 +6,8 @@ public class BotMover : MonoBehaviour
     [SerializeField] float arriveDistance = 0.4f;
     [SerializeField] float edgeCheckAhead = 0.8f;
     [SerializeField] Transform testGoal;
+    [SerializeField] bool canJumpGaps = true;
+    [SerializeField] float jumpDistance = 4.5f;
 
     PlayerMovement movement;
     Vector3 goal;
@@ -41,7 +43,7 @@ public class BotMover : MonoBehaviour
     {
         Vector3 toTarget = target - transform.position;
         toTarget.y = 0f;
-        if(toTarget.magnitude > range)
+        if (toTarget.magnitude > range)
         {
             return false;
         }
@@ -62,7 +64,7 @@ public class BotMover : MonoBehaviour
         }
 
         Vector3 toGoal = goal - transform.position;
-        toGoal.y = 0f;
+        toGoal.y = 0;
 
         if (toGoal.magnitude < arriveDistance)
         {
@@ -71,9 +73,20 @@ public class BotMover : MonoBehaviour
         }
 
         Vector3 direction = toGoal.normalized;
+        if (!movement.IsGrounded())
+        {
+            movement.SetMoveInput(direction);
+            return;
+        }
 
         if (!HasGroundAt(transform.position + direction * edgeCheckAhead))
         {
+            if (canJumpGaps && HasGroundAt(transform.position + direction * jumpDistance))
+            {
+                movement.SetMoveInput(direction);
+                movement.PressJump();
+                return;
+            }
             movement.SetMoveInput(Vector3.zero);
             return;
         }
