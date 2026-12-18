@@ -15,6 +15,8 @@ public class PlatformManager : MonoBehaviour
     // Game UI
     public TMPro.TMP_Text label;
     public float roundTime = 5f;
+    public float roundTimeStep = 0.5f;
+    public float minRoundTime = 2f;
     Color safe;
     float endTime;
 
@@ -121,6 +123,12 @@ public class PlatformManager : MonoBehaviour
             permanentGaps[remaining[choice]] = true;
             remaining.RemoveAt(choice);
         }
+        roundTime -= roundTimeStep;
+        if (roundTime < minRoundTime)
+        {
+            roundTime = minRoundTime;
+        }
+
         Invoke(nameof(NewRound), 2f);
     }
 
