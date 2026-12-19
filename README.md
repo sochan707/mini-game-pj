@@ -97,6 +97,7 @@ Open the project with Unity `6000.3.8f1`. Another version will upgrade the proje
 | Asset | Use | Credit |
 | --- | --- | --- |
 | [Toon Tropical Lite: Free Stylized Island Starter](https://assetstore.unity.com/packages/3d/environments/landscapes/toon-tropical-lite-free-stylized-island-starter-421052) | Island environment assets | Halfwatt Games, Unity Asset Store |
+| [Little Private Beach](https://poly.pizza/m/2AeF-fuFHNu) | Both islands in Tsunami use the scene’s ocean. The starting beach also has a reshaped shoreline and fewer props. | Carson Lam, Poly Pizza, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | [Stylized Coin Pack](https://assetstore.unity.com/packages/3d/props/stylized-coin-pack-15-coins-gold-silver-bronze-wood-340494) | 3D coin models | PolyKebap, Unity Asset Store |
 | [`idoberg-tropical-house-melody-loop-v2-265392.mp3`](https://pixabay.com/es/sound-effects/musical-tropical-house-melody-loop-v2-265392/) | Background music | IdoBerg, Pixabay |
 | `Coin.mp3`, `Win.mp3`, `lostSound.mp3` | Sound effects | Downloaded from [Pixabay](https://pixabay.com/); individual item links were not recorded |
