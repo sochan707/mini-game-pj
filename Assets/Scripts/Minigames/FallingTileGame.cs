@@ -12,7 +12,7 @@ public class FallingTileGame : MonoBehaviour
     [SerializeField] float countdownTime = 3f;
     [SerializeField] CameraFollow cameraFollow;
     [SerializeField] GameObject pausePanel;
-    [SerializeField] float overviewHeight = 30f;
+    [SerializeField] float overviewHeight = 38f;
     [SerializeField] float overviewBack = 8f;   // a bit behind the middle, so the view is not flat
     [SerializeField] float overviewSpeed = 20f; // how fast the camera flies up
     [SerializeField] GameObject fastForwardButton;
