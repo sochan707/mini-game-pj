@@ -130,23 +130,15 @@ public class PlayerMovement : MonoBehaviour
         return !dead && !diving && Time.time >= recoverUntil;
     }
 
-    // 1 = ready, 0 = just used. Read by CooldownUI.
-    public float GetJumpReady()
+    // seconds until the move can be used again (0 = ready). Read by CooldownUI.
+    public float GetJumpCooldownLeft()
     {
-        if (jumpCooldown <= 0f)
-        {
-            return 1f;
-        }
-        return 1f - Mathf.Clamp01((nextJumpTime - Time.time) / jumpCooldown);
+        return Mathf.Max(0f, nextJumpTime - Time.time);
     }
 
-    public float GetDiveReady()
+    public float GetDiveCooldownLeft()
     {
-        if (diveCooldown <= 0f)
-        {
-            return 1f;
-        }
-        return 1f - Mathf.Clamp01((nextDiveTime - Time.time) / diveCooldown);
+        return Mathf.Max(0f, nextDiveTime - Time.time);
     }
 
     public bool IsGrounded()
