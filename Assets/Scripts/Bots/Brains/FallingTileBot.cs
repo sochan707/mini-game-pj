@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 
 [RequireComponent(typeof(BotMover))]
 public class FallingTileBot : MonoBehaviour
@@ -8,6 +9,8 @@ public class FallingTileBot : MonoBehaviour
     [SerializeField] PlayerMovement[] rivals;
     [SerializeField] float thinkTime = 0.3f;
     [SerializeField] float pushRange = 1.3f;
+    [SerializeField] float huntRange = 3f;
+    [SerializeField] float holeCheck = 2f;
 
     BotMover mover;
     PlayerMovement movement;
@@ -42,7 +45,18 @@ public class FallingTileBot : MonoBehaviour
 
         if (!platforms.IsCountingDown())
         {
-            mover.Stop();
+            PlayerMovement target = FindRivalNearHole();
+            if (target == null)
+            {
+                mover.Stop();
+                return;
+            }
+
+            mover.SetGoal(target.transform.position);
+            if (mover.IsInFront(target.transform.position, pushRange))
+            {
+                push.TryPush();
+            }
             return;
         }
 
@@ -125,5 +139,36 @@ public class FallingTileBot : MonoBehaviour
                 }
             }
         }
+    }
+
+    PlayerMovement FindRivalNearHole()
+    {
+        PlayerMovement best = null;
+        float bestDistance = huntRange;
+
+        for (int i = 0; i < rivals.Length; i++)
+        {
+            if (rivals[i] == null || rivals[i].IsDead())
+            {
+                continue;
+            }
+
+            Vector3 toRival = rivals[i].transform.position - transform.position;
+            toRival.y = 0;
+            float distance = toRival.magnitude;
+            if (distance > bestDistance)
+            {
+                continue;
+            }
+
+            Vector3 behindRival = rivals[i].transform.position + toRival.normalized * holeCheck;
+            if (!mover.HasGroundAt(behindRival))
+            {
+                best = rivals[i];
+                bestDistance = distance;
+            }
+        }
+
+        return best;
     }
 }
