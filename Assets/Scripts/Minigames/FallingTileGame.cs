@@ -17,7 +17,6 @@ public class FallingTileGame : MonoBehaviour
     [SerializeField] float overviewSpeed = 20f; // how fast the camera flies up
     [SerializeField] GameObject fastForwardButton;
     [SerializeField] TMP_Text fastForwardText;
-    [SerializeField] GameObject cameraButtons;
 
     float timeLeft;
     bool started;
@@ -180,7 +179,6 @@ public class FallingTileGame : MonoBehaviour
         if (cameraFollow.enabled)
         {
             cameraFollow.enabled = false;
-            cameraButtons.SetActive(false);
             fastForwardButton.SetActive(true);
         }
 
