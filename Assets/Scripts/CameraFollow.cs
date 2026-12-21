@@ -5,31 +5,41 @@ public class CameraFollow : MonoBehaviour
 {
     public Transform target;
     [SerializeField] public Vector3 offset = new Vector3(0f, 6f, -4f);
-    [SerializeField] float dragSpeed = 0.2f; // degrees per pixel of mouse movement
+    [SerializeField] float turnStep = 45f;   // degrees per key press or button click
+    [SerializeField] float turnSpeed = 240f; // degrees per second while easing to the new angle
 
-    float yaw;          // extra left and right angle from dragging
-    float lastMouseX;   // mouse x in the last frame of the drag
-    bool dragging;
+    float yaw;        // current left and right angle around the target
+    float targetYaw;  // the angle we are turning to
+
+    // called by TurnLeftButton and the [ key
+    public void TurnLeft()
+    {
+        targetYaw = targetYaw - turnStep;
+    }
+
+    // called by TurnRightButton and the ] key
+    public void TurnRight()
+    {
+        targetYaw = targetYaw + turnStep;
+    }
 
     void LateUpdate()
     {
-        // The mouse position is used, not mouse.delta and not a locked cursor,
-        // because a locked cursor gave no movement in the Editor.
-        Mouse mouse = Mouse.current;
-        if (mouse != null && mouse.rightButton.isPressed)
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard != null)
         {
-            float x = mouse.position.ReadValue().x;
-            if (dragging)
+            if (keyboard.leftBracketKey.wasPressedThisFrame)
             {
-                yaw = yaw + (x - lastMouseX) * dragSpeed;
+                TurnLeft();
             }
-            lastMouseX = x;
-            dragging = true;
+            if (keyboard.rightBracketKey.wasPressedThisFrame)
+            {
+                TurnRight();
+            }
         }
-        else
-        {
-            dragging = false;
-        }
+
+        // unscaled, so pause and fast forward do not change the turn speed
+        yaw = Mathf.MoveTowardsAngle(yaw, targetYaw, turnSpeed * Time.unscaledDeltaTime);
 
         // turn the offset around the target, so the camera circles the player
         Vector3 turnedOffset = Quaternion.Euler(0f, yaw, 0f) * offset;
