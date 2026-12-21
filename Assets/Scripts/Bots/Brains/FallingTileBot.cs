@@ -19,6 +19,8 @@ public class FallingTileBot : MonoBehaviour
     [SerializeField] float diveHitMax = 4f;
     [SerializeField] float diveLandDistance = 5f;
     [SerializeField] float maxGapLength = 5f;
+    [SerializeField] float senseRange = 2.5f;   // chase and push blobs closer than this. 0 = never
+    [SerializeField] float chaseTimeLeft = 2f;  // during the countdown, chase only while this much time is left
 
     BotMover mover;
     PlayerMovement movement;
@@ -62,19 +64,26 @@ public class FallingTileBot : MonoBehaviour
             PlayerMovement target = FindRivalNearHole();
             if (target == null)
             {
+                target = FindNearbyRival();
+            }
+            if (target == null)
+            {
                 mover.Stop();
                 return;
             }
 
-            mover.SetGoal(target.transform.position);
-            if (mover.IsInFront(target.transform.position, pushRange))
-            {
-                push.TryPush();
-            }
-            else
+            if (!ChaseAndPush(target))
             {
                 TryDiveAtRival(target);
             }
+            return;
+        }
+
+        // countdown: push a blob next to us while there is still time to reach the safe tile
+        PlayerMovement nearby = FindNearbyRival();
+        if (nearby != null && platforms.GetTimeLeft() > chaseTimeLeft)
+        {
+            ChaseAndPush(nearby);
             return;
         }
 
@@ -354,6 +363,43 @@ public class FallingTileBot : MonoBehaviour
         }
 
         movement.PressDive();
+    }
+
+    // the closest living rival within senseRange, or null
+    PlayerMovement FindNearbyRival()
+    {
+        PlayerMovement best = null;
+        float bestDistance = senseRange;
+
+        for (int i = 0; i < rivals.Length; i++)
+        {
+            if (rivals[i] == null || rivals[i].IsDead())
+            {
+                continue;
+            }
+
+            Vector3 toRival = rivals[i].transform.position - transform.position;
+            toRival.y = 0f;
+            float distance = toRival.magnitude;
+            if (distance < bestDistance)
+            {
+                best = rivals[i];
+                bestDistance = distance;
+            }
+        }
+        return best;
+    }
+
+    // walk to a rival and push when it is right in front. Returns true if we pushed.
+    bool ChaseAndPush(PlayerMovement target)
+    {
+        mover.SetGoal(target.transform.position);
+        if (mover.IsInFront(target.transform.position, pushRange))
+        {
+            push.TryPush();
+            return true;
+        }
+        return false;
     }
 
     PlayerMovement FindRivalNearHole()
