@@ -29,11 +29,10 @@ public class BotMover : MonoBehaviour
     {
         hasGoal = false;
     }
-
-    // true if there is tile under the point
-    // bot will use small sphere instead of a thin ray,
-    // so the cracks between tiles still count as ground
-    // but not the holes i guess
+    public bool CanJumpGaps()
+    {
+        return canJumpGaps;
+    }
     public bool HasGroundAt(Vector3 point)
     {
         RaycastHit hit;
@@ -83,7 +82,7 @@ public class BotMover : MonoBehaviour
         if (!HasGroundAt(transform.position + direction * edgeCheckAhead))
         {
             bool groundAfterGap = HasGroundAt(transform.position + direction * jumpDistance) || HasGroundAt(transform.position + direction * longJumpDistance);
-            if (canJumpGaps && groundAfterGap)
+            if (CanJumpGaps() && groundAfterGap)
             {
                 movement.SetMoveInput(direction);
                 movement.PressJump();

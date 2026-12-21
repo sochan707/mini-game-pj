@@ -18,6 +18,7 @@ public class FallingTileBot : MonoBehaviour
     [SerializeField] float diveHitMin = 1.6f;
     [SerializeField] float diveHitMax = 3f;
     [SerializeField] float diveLandDistance = 5f;
+    [SerializeField] float maxGapLength = 7f;
 
     BotMover mover;
     PlayerMovement movement;
@@ -89,6 +90,11 @@ public class FallingTileBot : MonoBehaviour
         float bestDistance = Mathf.Infinity;
         GameObject nearest = null;
         float nearestDistance = Mathf.Infinity;
+        float allowedGap = 0f;
+        if (mover.CanJumpGaps())
+        {
+            allowedGap = maxGapLength;
+        }
 
         for (int i = 0; i < safeTiles.Count; i++)
         {
@@ -102,7 +108,7 @@ public class FallingTileBot : MonoBehaviour
                 nearest = safeTiles[i];
             }
 
-            if (distance < bestDistance && IsPathClear(safeTiles[i].transform.position))
+            if (distance < bestDistance && IsPathClear(safeTiles[i].transform.position, allowedGap))
             {
                 bestDistance = distance;
                 best = safeTiles[i];
@@ -116,18 +122,34 @@ public class FallingTileBot : MonoBehaviour
         return nearest;
     }
 
-    bool IsPathClear(Vector3 target)
+    bool IsPathClear(Vector3 target, float maxGap)
     {
         Vector3 toTarget = target - transform.position;
         toTarget.y = 0f;
         int steps = Mathf.CeilToInt(toTarget.magnitude);
 
+        if (steps == 0)
+        {
+            return true;
+        }
+
+        float stepLength = toTarget.magnitude / steps;
+        float gapLength = 0f;
+
         for (int i = 1; i <= steps; i++)
         {
             Vector3 point = transform.position + toTarget * ((float)i / steps);
-            if (!mover.HasGroundAt(point))
+            if (mover.HasGroundAt(point))
             {
-                return false;
+                gapLength = 0f;
+            }
+            else
+            {
+                gapLength += stepLength;
+                if (gapLength > maxGap)
+                {
+                    return false;
+                }
             }
         }
         return true;
@@ -181,7 +203,7 @@ public class FallingTileBot : MonoBehaviour
         {
             return;
         }
-        if (!IsPathClear(tile.transform.position))
+        if (!IsPathClear(tile.transform.position, 0f))
         {
             return;
         }
@@ -190,7 +212,7 @@ public class FallingTileBot : MonoBehaviour
 
     void TryDiveAtRival(PlayerMovement target)
     {
-        if(!canDive || !movement.CanControl())
+        if (!canDive || !movement.CanControl())
         {
             return;
         }
@@ -202,7 +224,7 @@ public class FallingTileBot : MonoBehaviour
         {
             return;
         }
-        if(!mover.IsInFront(target.transform.position, diveHitMax))
+        if (!mover.IsInFront(target.transform.position, diveHitMax))
         {
             return;
         }
@@ -211,7 +233,7 @@ public class FallingTileBot : MonoBehaviour
             return;
         }
 
-       movement.PressDive(); 
+        movement.PressDive();
     }
 
     PlayerMovement FindRivalNearHole()
