@@ -37,6 +37,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float sinkSpeed = 1f;
     [SerializeField] bool loseGameOnDeath = false; // true in SampleScene: go to EndGame. false: respawn at the start
     [SerializeField] bool respawnAfterDrowning = true; // test, will be false in minigame
+    [SerializeField] float removeAfterOut = 5f;   // seconds after drowning until a blob that is out is switched off. 0 = never
     Rigidbody rb;
     Collider playerCollider;
     Vector3 startPosition;
@@ -307,6 +308,18 @@ public class PlayerMovement : MonoBehaviour
         downUntil = 0f;
         recoverUntil = 0f;
         Invoke(nameof(AfterDrowning), drownTime);
+
+        // a blob that is out for good is switched off later, so it stops costing time
+        if (!loseGameOnDeath && !respawnAfterDrowning && removeAfterOut > 0f)
+        {
+            Invoke(nameof(RemoveBody), removeAfterOut);
+        }
+    }
+
+    // Only the object is switched off. IsDead() and IsOut() still work, so the game still counts it as out.
+    void RemoveBody()
+    {
+        gameObject.SetActive(false);
     }
 
     void AfterDrowning()
