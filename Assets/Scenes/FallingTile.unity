@@ -362,8 +362,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fbec3d8faa5e4f49bfb8a7b35ee769d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlatformManager
-  size: 8
-  spacing: 3
+  size: 6
+  spacing: 4
+  tileSize: 3.6
   colors:
   - {r: 1, g: 0, b: 0, a: 1}
   - {r: 0, g: 0, b: 1, a: 1}

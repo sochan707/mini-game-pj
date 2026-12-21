@@ -7,7 +7,7 @@ public class BotMover : MonoBehaviour
     [SerializeField] float edgeCheckAhead = 0.8f;
     [SerializeField] Transform testGoal;
     [SerializeField] bool canJumpGaps = true;
-    [SerializeField] float jumpDistance = 4.5f;
+    [SerializeField] float jumpDistance = 6f;
     [SerializeField] float longJumpDistance = 7.8f;
 
     PlayerMovement movement;

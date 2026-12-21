@@ -5,6 +5,7 @@ public class PlatformManager : MonoBehaviour
 {
     public int size = 5;
     public float spacing = 3f;
+    public float tileSize = 2.5f; // width of one tile. spacing minus tileSize is the crack between tiles
     public Color[] colors = { Color.red, Color.blue, Color.yellow, Color.green };
     [SerializeField] Material[] platformMaterials;
     GameObject[] platforms;
@@ -43,7 +44,7 @@ public class PlatformManager : MonoBehaviour
                 continue;
 
             var p = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            p.transform.localScale = new Vector3(2.5f, 0.5f, 2.5f);
+            p.transform.localScale = new Vector3(tileSize, 0.5f, tileSize);
             p.transform.position = new Vector3(i % size * spacing, 0f, i / size * spacing);
             int colorIndex = Random.Range(0, colors.Length);
             platformColors[i] = colors[colorIndex];

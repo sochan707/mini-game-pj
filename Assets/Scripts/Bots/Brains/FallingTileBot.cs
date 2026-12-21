@@ -8,17 +8,17 @@ public class FallingTileBot : MonoBehaviour
     [SerializeField] PlayerMovement[] rivals;
     [SerializeField] float thinkTime = 0.3f;
     [SerializeField] float pushRange = 1.3f;
-    [SerializeField] float huntRange = 3f;
-    [SerializeField] float holeCheck = 2f;
+    [SerializeField] float huntRange = 4f;
+    [SerializeField] float holeCheck = 3f;
     [SerializeField] bool canDive = true;
     [SerializeField] float diveTimeLeft = 1f;
     [SerializeField] float walkSpeed = 6f;
     [SerializeField] float diveGoalMin = 4f;
     [SerializeField] float diveGoalMax = 6f;
     [SerializeField] float diveHitMin = 1.6f;
-    [SerializeField] float diveHitMax = 3f;
+    [SerializeField] float diveHitMax = 4f;
     [SerializeField] float diveLandDistance = 5f;
-    [SerializeField] float maxGapLength = 7f;
+    [SerializeField] float maxGapLength = 5f;
 
     BotMover mover;
     PlayerMovement movement;
