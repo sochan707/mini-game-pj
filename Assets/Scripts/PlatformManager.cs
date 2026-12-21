@@ -107,6 +107,29 @@ public class PlatformManager : MonoBehaviour
         return safeTiles;
     }
 
+    // the tile at this grid cell, or null when there is a hole
+    public GameObject GetTile(int index)
+    {
+        if (platforms == null || platforms[index] == null || !platforms[index].activeInHierarchy)
+        {
+            return null;
+        }
+        return platforms[index];
+    }
+
+    public bool IsSafeCell(int index)
+    {
+        return GetTile(index) != null && platformColors[index] == safe;
+    }
+
+    // which grid cell a world position is in
+    public int GetCellIndex(Vector3 position)
+    {
+        int x = Mathf.Clamp(Mathf.RoundToInt(position.x / spacing), 0, size - 1);
+        int z = Mathf.Clamp(Mathf.RoundToInt(position.z / spacing), 0, size - 1);
+        return z * size + x;
+    }
+
     void EndRound()
     {
         for (int i = 0; i < platforms.Length; i++)

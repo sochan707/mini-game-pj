@@ -25,6 +25,12 @@ public class FallingTileBot : MonoBehaviour
     PlayerPush push;
     float nextThinkTime;
 
+    // the four directions on the grid: right, left, forward, back
+    int[] stepX = { 1, -1, 0, 0 };
+    int[] stepZ = { 0, 0, 1, -1 };
+    int[] cameFrom; // cameFrom[cell] is the cell we reached it from. -1 means not reached yet
+    int[] queue;
+
     void Awake()
     {
         mover = GetComponent<BotMover>();
@@ -72,11 +78,30 @@ public class FallingTileBot : MonoBehaviour
             return;
         }
 
-        GameObject tile = FindBestSafeTile();
-        if (tile != null)
+        int goalCell = FindPathToSafeCell();
+        if (goalCell != -1)
         {
-            mover.SetGoal(tile.transform.position);
-            TryDiveToTile(tile);
+            GameObject goalTile = platforms.GetTile(goalCell);
+            if (IsPathClear(goalTile.transform.position, 0f))
+            {
+                // ground all the way, so walk straight instead of cell by cell
+                mover.SetGoal(goalTile.transform.position);
+            }
+            else
+            {
+                GameObject stepTile = platforms.GetTile(FirstStepTo(goalCell));
+                mover.SetGoal(stepTile.transform.position);
+            }
+            TryDiveToTile(goalTile);
+        }
+        else
+        {
+            // no safe tile can be reached: go to the nearest one anyway
+            GameObject tile = FindBestSafeTile();
+            if (tile != null)
+            {
+                mover.SetGoal(tile.transform.position);
+            }
         }
 
         PushRivalInFront();
@@ -153,6 +178,101 @@ public class FallingTileBot : MonoBehaviour
             }
         }
         return true;
+    }
+
+    // Breadth first search over the tile grid, starting at the bot's cell.
+    // Returns the closest safe cell by number of steps, or -1 if none can be reached.
+    int FindPathToSafeCell()
+    {
+        int size = platforms.size;
+        int count = size * size;
+        if (cameFrom == null || cameFrom.Length != count)
+        {
+            cameFrom = new int[count];
+            queue = new int[count];
+        }
+        for (int i = 0; i < count; i++)
+        {
+            cameFrom[i] = -1;
+        }
+
+        int start = platforms.GetCellIndex(transform.position);
+        cameFrom[start] = start;
+        queue[0] = start;
+        int head = 0;
+        int tail = 1;
+
+        while (head < tail)
+        {
+            int cell = queue[head];
+            head++;
+            if (platforms.IsSafeCell(cell))
+            {
+                return cell;
+            }
+
+            int x = cell % size;
+            int z = cell / size;
+            for (int d = 0; d < 4; d++)
+            {
+                int nextX = x + stepX[d];
+                int nextZ = z + stepZ[d];
+                if (!IsInsideGrid(nextX, nextZ, size))
+                {
+                    continue;
+                }
+
+                int next = nextZ * size + nextX;
+                if (platforms.GetTile(next) != null)
+                {
+                    tail = AddToQueue(next, cell, tail);
+                }
+                else if (mover.CanJumpGaps())
+                {
+                    // the neighbor is a hole: try the tile on the other side of it
+                    int farX = x + stepX[d] * 2;
+                    int farZ = z + stepZ[d] * 2;
+                    if (IsInsideGrid(farX, farZ, size))
+                    {
+                        int far = farZ * size + farX;
+                        if (platforms.GetTile(far) != null)
+                        {
+                            tail = AddToQueue(far, cell, tail);
+                        }
+                    }
+                }
+            }
+        }
+        return -1;
+    }
+
+    bool IsInsideGrid(int x, int z, int size)
+    {
+        return x >= 0 && x < size && z >= 0 && z < size;
+    }
+
+    // puts a cell in the queue if we have not reached it yet. Returns the new tail.
+    int AddToQueue(int cell, int from, int tail)
+    {
+        if (cameFrom[cell] != -1)
+        {
+            return tail;
+        }
+        cameFrom[cell] = from;
+        queue[tail] = cell;
+        return tail + 1;
+    }
+
+    // walks back from the goal until the cell right after the start
+    int FirstStepTo(int goal)
+    {
+        int start = platforms.GetCellIndex(transform.position);
+        int cell = goal;
+        while (cell != start && cameFrom[cell] != start)
+        {
+            cell = cameFrom[cell];
+        }
+        return cell;
     }
 
     void PushRivalInFront()
