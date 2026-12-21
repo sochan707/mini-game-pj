@@ -12,13 +12,15 @@ public class FallingTileGame : MonoBehaviour
     [SerializeField] float countdownTime = 3f;
     [SerializeField] CameraFollow cameraFollow;
     [SerializeField] GameObject pausePanel;
+    [SerializeField] float overviewHeight = 30f;
+    [SerializeField] float overviewBack = 8f;   // a bit behind the middle, so the view is not flat
+    [SerializeField] float overviewSpeed = 20f; // how fast the camera flies up
 
     float timeLeft;
     bool started;
     bool matchOver;
 
     float matchTimeLeft;
-    int watching;
     PlayerKeyboardInput playerInput;
     void Awake()
     {
@@ -147,22 +149,28 @@ public class FallingTileGame : MonoBehaviour
         timerText.text = minutes + ":" + seconds.ToString("00");
     }
 
+    // when the player is out, fly the camera above the arena and look down at the bots
     void UpdateSpectate()
     {
-        if (!blobs[watching].IsOut())
+        if (!blobs[0].IsOut())
         {
             return;
         }
 
-        for (int i = 0; i < blobs.Length; i++)
+        // CameraFollow would pull the camera back to the sunk player
+        if (cameraFollow.enabled)
         {
-            if (!blobs[i].IsDead())
-            {
-                watching = i;
-                cameraFollow.target = blobs[i].transform;
-                return;
-            }
+            cameraFollow.enabled = false;
         }
+
+        float far = (platforms.size - 1) * platforms.spacing;
+        Vector3 center = new Vector3(far / 2f, 0f, far / 2f);
+        Vector3 overview = center + new Vector3(0f, overviewHeight, -overviewBack);
+
+        Transform cam = cameraFollow.transform;
+        // unscaled, so fast forward does not make the camera faster
+        cam.position = Vector3.MoveTowards(cam.position, overview, overviewSpeed * Time.unscaledDeltaTime);
+        cam.LookAt(center);
     }
 
     void PlaceOnCorners()
