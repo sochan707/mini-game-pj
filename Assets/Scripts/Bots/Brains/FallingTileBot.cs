@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 
 [RequireComponent(typeof(BotMover))]
 public class FallingTileBot : MonoBehaviour
@@ -11,6 +10,14 @@ public class FallingTileBot : MonoBehaviour
     [SerializeField] float pushRange = 1.3f;
     [SerializeField] float huntRange = 3f;
     [SerializeField] float holeCheck = 2f;
+    [SerializeField] bool canDive = true;
+    [SerializeField] float diveTimeLeft = 1f;
+    [SerializeField] float walkSpeed = 6f;
+    [SerializeField] float diveGoalMin = 4f;
+    [SerializeField] float diveGoalMax = 6f;
+    [SerializeField] float diveHitMin = 1.6f;
+    [SerializeField] float diveHitMax = 3f;
+    [SerializeField] float diveLandDistance = 5f;
 
     BotMover mover;
     PlayerMovement movement;
@@ -57,6 +64,10 @@ public class FallingTileBot : MonoBehaviour
             {
                 push.TryPush();
             }
+            else
+            {
+                TryDiveAtRival(target);
+            }
             return;
         }
 
@@ -64,6 +75,7 @@ public class FallingTileBot : MonoBehaviour
         if (tile != null)
         {
             mover.SetGoal(tile.transform.position);
+            TryDiveToTile(tile);
         }
 
         PushRivalInFront();
@@ -139,6 +151,67 @@ public class FallingTileBot : MonoBehaviour
                 }
             }
         }
+    }
+
+    void TryDiveToTile(GameObject tile)
+    {
+        if (!canDive || !movement.CanControl())
+        {
+            return;
+        }
+
+        float timeLeft = platforms.GetTimeLeft();
+        if (timeLeft > diveTimeLeft)
+        {
+            return;
+        }
+
+        Vector3 toTile = tile.transform.position - transform.position;
+        toTile.y = 0;
+        float distance = toTile.magnitude;
+        if (distance <= timeLeft * walkSpeed)
+        {
+            return;
+        }
+        if (distance < diveGoalMin || distance > diveGoalMax)
+        {
+            return;
+        }
+        if (!mover.IsInFront(tile.transform.position, diveGoalMax))
+        {
+            return;
+        }
+        if (!IsPathClear(tile.transform.position))
+        {
+            return;
+        }
+        movement.PressDive();
+    }
+
+    void TryDiveAtRival(PlayerMovement target)
+    {
+        if(!canDive || !movement.CanControl())
+        {
+            return;
+        }
+
+        Vector3 toRival = target.transform.position - transform.position;
+        toRival.y = 0f;
+        float distance = toRival.magnitude;
+        if (distance < diveHitMin || distance > diveHitMax)
+        {
+            return;
+        }
+        if(!mover.IsInFront(target.transform.position, diveHitMax))
+        {
+            return;
+        }
+        if (!mover.HasGroundAt(transform.position + transform.forward * diveLandDistance))
+        {
+            return;
+        }
+
+       movement.PressDive(); 
     }
 
     PlayerMovement FindRivalNearHole()

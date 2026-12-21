@@ -86,6 +86,11 @@ public class PlatformManager : MonoBehaviour
         return Time.time < endTime;
     }
 
+    public float GetTimeLeft()
+    {
+        return endTime - Time.time;
+    }
+
     public List<GameObject> GetSafePlatforms()
     {
         List<GameObject> safeTiles = new List<GameObject>();
