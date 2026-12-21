@@ -10,7 +10,8 @@ public class FallingTileGame : MonoBehaviour
     [SerializeField] TMP_Text timerText;
     [SerializeField] float matchTime = 120f;
     [SerializeField] float countdownTime = 3f;
-        [SerializeField] CameraFollow cameraFollow;
+    [SerializeField] CameraFollow cameraFollow;
+    [SerializeField] GameObject pausePanel;
 
     float timeLeft;
     bool started;
@@ -18,6 +19,7 @@ public class FallingTileGame : MonoBehaviour
 
     float matchTimeLeft;
     int watching;
+    PlayerKeyboardInput playerInput;
     void Awake()
     {
         PlaceOnCorners();
@@ -27,15 +29,23 @@ public class FallingTileGame : MonoBehaviour
     {
         Time.timeScale = 0f;
         timeLeft = countdownTime;
+        playerInput = blobs[0].GetComponent<PlayerKeyboardInput>();
+        playerInput.enabled = false;
         matchTimeLeft = matchTime;
         ShowTime();
     }
 
     void Update()
     {
-        // Check after the minigame finished fully
+        // Check after the minigame finished fully & pause
+        if (pausePanel.activeSelf)
+        {
+            return;
+        }
+        
         if (matchOver)
         {
+            Time.timeScale = 0f;
             return;
         }
 
@@ -43,12 +53,14 @@ public class FallingTileGame : MonoBehaviour
 
         if (timeLeft > 0f)
         {
+            Time.timeScale = 0f;
             countdownText.text = Mathf.Ceil(timeLeft).ToString();
         }
         else if (!started)
         {
             started = true;
             Time.timeScale = 1f;
+            playerInput.enabled = true;
             countdownText.text = "GO!";
         }
         else if (timeLeft < -1f)
@@ -142,7 +154,7 @@ public class FallingTileGame : MonoBehaviour
             return;
         }
 
-       for (int i = 0; i < blobs.Length; i++)
+        for (int i = 0; i < blobs.Length; i++)
         {
             if (!blobs[i].IsDead())
             {
@@ -150,7 +162,7 @@ public class FallingTileGame : MonoBehaviour
                 cameraFollow.target = blobs[i].transform;
                 return;
             }
-        } 
+        }
     }
 
     void PlaceOnCorners()
