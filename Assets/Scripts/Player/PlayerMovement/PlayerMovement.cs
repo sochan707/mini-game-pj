@@ -24,6 +24,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float lieTime = 0.4f;        // how long we stay on our belly after landing
     [SerializeField] float divePushForce = 7f;    // shove given to anyone we dive into
     [SerializeField] float divePushStun = 0.6f;
+    [SerializeField] float diveCooldown = 1.5f;   // time from one dive to the next
 
     [Header("Getting knocked")]
     [SerializeField] float knockbackUp = 2.5f;    // small hop so we leave the ground
@@ -50,6 +51,7 @@ public class PlayerMovement : MonoBehaviour
 
     bool diving;            // flying through the air after a dive
     float diveStartTime;
+    float nextDiveTime;
     bool downFromDive;      // true = lying after a dive, false = knocked over by a push
     float downUntil;        // we are on the ground until this time
     float recoverUntil;     // we are getting back up until this time
@@ -128,6 +130,25 @@ public class PlayerMovement : MonoBehaviour
         return !dead && !diving && Time.time >= recoverUntil;
     }
 
+    // 1 = ready, 0 = just used. Read by CooldownUI.
+    public float GetJumpReady()
+    {
+        if (jumpCooldown <= 0f)
+        {
+            return 1f;
+        }
+        return 1f - Mathf.Clamp01((nextJumpTime - Time.time) / jumpCooldown);
+    }
+
+    public float GetDiveReady()
+    {
+        if (diveCooldown <= 0f)
+        {
+            return 1f;
+        }
+        return 1f - Mathf.Clamp01((nextDiveTime - Time.time) / diveCooldown);
+    }
+
     public bool IsGrounded()
     {
         // A sphere is used instead of a thin ray so standing on a platform edge still counts.
@@ -182,7 +203,7 @@ public class PlayerMovement : MonoBehaviour
                 nextJumpTime = Time.time + jumpCooldown;
             }
 
-            if (divePressed)
+            if (divePressed && Time.time >= nextDiveTime)
             {
                 velocity = StartDive();
             }
@@ -237,6 +258,7 @@ public class PlayerMovement : MonoBehaviour
     {
         diving = true;
         diveStartTime = Time.time;
+        nextDiveTime = Time.time + diveCooldown;
         Vector3 forward = rb.rotation * Vector3.forward;
         return forward * diveSpeed + Vector3.up * diveUp;
     }

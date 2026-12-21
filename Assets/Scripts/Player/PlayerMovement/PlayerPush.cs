@@ -47,6 +47,16 @@ public class PlayerPush : MonoBehaviour
         }
     }
 
+    // 1 = ready, 0 = just used. Read by CooldownUI.
+    public float GetPushReady()
+    {
+        if (cooldown <= 0f)
+        {
+            return 1f;
+        }
+        return 1f - Mathf.Clamp01((nextPushTime - Time.time) / cooldown);
+    }
+
     Vector3 GetPushCenter()
     {
         return transform.position + transform.forward * range;
