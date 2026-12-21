@@ -8,6 +8,7 @@ public class BotMover : MonoBehaviour
     [SerializeField] Transform testGoal;
     [SerializeField] bool canJumpGaps = true;
     [SerializeField] float jumpDistance = 4.5f;
+    [SerializeField] float longJumpDistance = 7.8f;
 
     PlayerMovement movement;
     Vector3 goal;
@@ -81,7 +82,8 @@ public class BotMover : MonoBehaviour
 
         if (!HasGroundAt(transform.position + direction * edgeCheckAhead))
         {
-            if (canJumpGaps && HasGroundAt(transform.position + direction * jumpDistance))
+            bool groundAfterGap = HasGroundAt(transform.position + direction * jumpDistance) || HasGroundAt(transform.position + direction * longJumpDistance);
+            if (canJumpGaps && groundAfterGap)
             {
                 movement.SetMoveInput(direction);
                 movement.PressJump();
