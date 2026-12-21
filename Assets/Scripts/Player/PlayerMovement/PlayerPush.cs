@@ -47,6 +47,12 @@ public class PlayerPush : MonoBehaviour
         }
     }
 
+    // seconds until we can push again (0 = ready). Read by CooldownUI.
+    public float GetPushCooldownLeft()
+    {
+        return Mathf.Max(0f, nextPushTime - Time.time);
+    }
+
     Vector3 GetPushCenter()
     {
         return transform.position + transform.forward * range;

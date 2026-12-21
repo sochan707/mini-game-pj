@@ -24,6 +24,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float lieTime = 0.4f;        // how long we stay on our belly after landing
     [SerializeField] float divePushForce = 7f;    // shove given to anyone we dive into
     [SerializeField] float divePushStun = 0.6f;
+    [SerializeField] float diveCooldown = 1.5f;   // time from one dive to the next
 
     [Header("Getting knocked")]
     [SerializeField] float knockbackUp = 2.5f;    // small hop so we leave the ground
@@ -35,7 +36,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float drownTime = 1.5f;      // length of the drown animation
     [SerializeField] float sinkSpeed = 1f;
     [SerializeField] bool loseGameOnDeath = false; // true in SampleScene: go to EndGame. false: respawn at the start
-
+    [SerializeField] bool respawnAfterDrowning = true; // test, will be false in minigame
+    [SerializeField] float removeAfterOut = 5f;   // seconds after drowning until a blob that is out is switched off. 0 = never
     Rigidbody rb;
     Collider playerCollider;
     Vector3 startPosition;
@@ -50,10 +52,12 @@ public class PlayerMovement : MonoBehaviour
 
     bool diving;            // flying through the air after a dive
     float diveStartTime;
+    float nextDiveTime;
     bool downFromDive;      // true = lying after a dive, false = knocked over by a push
     float downUntil;        // we are on the ground until this time
     float recoverUntil;     // we are getting back up until this time
     bool dead;
+    bool outOfRound; // drowned and did not respawn, will be switch off after doing the minigame
 
     void Awake()
     {
@@ -117,9 +121,25 @@ public class PlayerMovement : MonoBehaviour
         return dead;
     }
 
+    public bool IsOut()
+    {
+        return outOfRound;
+    }
+
     public bool CanControl()
     {
         return !dead && !diving && Time.time >= recoverUntil;
+    }
+
+    // seconds until the move can be used again (0 = ready). Read by CooldownUI.
+    public float GetJumpCooldownLeft()
+    {
+        return Mathf.Max(0f, nextJumpTime - Time.time);
+    }
+
+    public float GetDiveCooldownLeft()
+    {
+        return Mathf.Max(0f, nextDiveTime - Time.time);
     }
 
     public bool IsGrounded()
@@ -140,11 +160,15 @@ public class PlayerMovement : MonoBehaviour
         {
             // sink slowly while the drown animation plays
             rb.linearVelocity = new Vector3(0f, -sinkSpeed, 0f);
+            jumpPressed = false;
+            divePressed = false;
             return;
         }
 
         if (transform.position.y < fallY)
         {
+            jumpPressed = false;
+            divePressed = false;
             Drown();
             return;
         }
@@ -172,7 +196,7 @@ public class PlayerMovement : MonoBehaviour
                 nextJumpTime = Time.time + jumpCooldown;
             }
 
-            if (divePressed)
+            if (divePressed && Time.time >= nextDiveTime)
             {
                 velocity = StartDive();
             }
@@ -227,6 +251,7 @@ public class PlayerMovement : MonoBehaviour
     {
         diving = true;
         diveStartTime = Time.time;
+        nextDiveTime = Time.time + diveCooldown;
         Vector3 forward = rb.rotation * Vector3.forward;
         return forward * diveSpeed + Vector3.up * diveUp;
     }
@@ -283,6 +308,18 @@ public class PlayerMovement : MonoBehaviour
         downUntil = 0f;
         recoverUntil = 0f;
         Invoke(nameof(AfterDrowning), drownTime);
+
+        // a blob that is out for good is switched off later, so it stops costing time
+        if (!loseGameOnDeath && !respawnAfterDrowning && removeAfterOut > 0f)
+        {
+            Invoke(nameof(RemoveBody), removeAfterOut);
+        }
+    }
+
+    // Only the object is switched off. IsDead() and IsOut() still work, so the game still counts it as out.
+    void RemoveBody()
+    {
+        gameObject.SetActive(false);
     }
 
     void AfterDrowning()
@@ -292,9 +329,13 @@ public class PlayerMovement : MonoBehaviour
             EndGameController.PlayerWon = false;
             SceneManager.LoadScene("EndGame");
         }
-        else
+        else if (respawnAfterDrowning)
         {
             Respawn();
+        }
+        else
+        {
+            outOfRound = true; // stay sucking, minigame manager will sees IsOut()
         }
     }
 
