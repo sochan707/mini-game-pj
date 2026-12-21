@@ -15,10 +15,13 @@ public class FallingTileGame : MonoBehaviour
     [SerializeField] float overviewHeight = 30f;
     [SerializeField] float overviewBack = 8f;   // a bit behind the middle, so the view is not flat
     [SerializeField] float overviewSpeed = 20f; // how fast the camera flies up
+    [SerializeField] GameObject fastForwardButton;
+    [SerializeField] TMP_Text fastForwardText;
 
     float timeLeft;
     bool started;
     bool matchOver;
+    bool fastForward;
 
     float matchTimeLeft;
     PlayerKeyboardInput playerInput;
@@ -34,6 +37,7 @@ public class FallingTileGame : MonoBehaviour
         playerInput = blobs[0].GetComponent<PlayerKeyboardInput>();
         playerInput.enabled = false;
         matchTimeLeft = matchTime;
+        fastForwardButton.SetActive(false);
         ShowTime();
     }
 
@@ -47,6 +51,7 @@ public class FallingTileGame : MonoBehaviour
         
         if (matchOver)
         {
+            fastForwardButton.SetActive(false);
             Time.timeScale = 0f;
             return;
         }
@@ -68,6 +73,19 @@ public class FallingTileGame : MonoBehaviour
         else if (timeLeft < -1f)
         {
             countdownText.text = "";
+        }
+
+        // set the speed every frame, because PauseMenu.ResumeGame puts it back to 1
+        if (started)
+        {
+            if (fastForward)
+            {
+                Time.timeScale = 2f;
+            }
+            else
+            {
+                Time.timeScale = 1f;
+            }
         }
 
         if (started)
@@ -161,6 +179,7 @@ public class FallingTileGame : MonoBehaviour
         if (cameraFollow.enabled)
         {
             cameraFollow.enabled = false;
+            fastForwardButton.SetActive(true);
         }
 
         float far = (platforms.size - 1) * platforms.spacing;
@@ -171,6 +190,20 @@ public class FallingTileGame : MonoBehaviour
         // unscaled, so fast forward does not make the camera faster
         cam.position = Vector3.MoveTowards(cam.position, overview, overviewSpeed * Time.unscaledDeltaTime);
         cam.LookAt(center);
+    }
+
+    // called by FastForwardButton's On Click
+    public void ToggleFastForward()
+    {
+        fastForward = !fastForward;
+        if (fastForward)
+        {
+            fastForwardText.text = "2x";
+        }
+        else
+        {
+            fastForwardText.text = "1x";
+        }
     }
 
     void PlaceOnCorners()
