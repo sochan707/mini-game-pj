@@ -28,6 +28,7 @@ public class TsunamiCameraController : MonoBehaviour
     bool controlsLocked;
     bool[] inputWasEnabled;
 
+    public float ScrollSpeed => Mathf.Max(0f, scrollSpeed);
     public bool HasStarted { get; private set; }
     public bool HasReachedGoal { get; private set; }
 
@@ -86,7 +87,7 @@ public class TsunamiCameraController : MonoBehaviour
         if (HasReachedGoal) return;
 
         float routeLength = Vector3.Distance(startPose.position, goalPose.position);
-        distanceTravelled = Mathf.Min(routeLength, distanceTravelled + Mathf.Max(0f, scrollSpeed) * deltaTime);
+        distanceTravelled = Mathf.Min(routeLength, distanceTravelled + ScrollSpeed * deltaTime);
         float progress = routeLength > 0f ? distanceTravelled / routeLength : 1f;
         BlendPoses(startPose, goalPose, progress);
         HasReachedGoal = distanceTravelled >= routeLength;
