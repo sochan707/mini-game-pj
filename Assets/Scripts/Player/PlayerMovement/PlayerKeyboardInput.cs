@@ -7,7 +7,8 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(PlayerMovement))]
 public class PlayerKeyboardInput : MonoBehaviour
 {
-    [SerializeField] Transform cameraTransform;   // Main Camera with PlayerCamera. Leave empty for world-axis controls
+    [Tooltip("Camera used for screen-relative movement. Defaults to the scene's Main Camera.")]
+    [SerializeField] Transform cameraTransform;
 
     PlayerMovement movement;
     PlayerPush push;
@@ -16,6 +17,15 @@ public class PlayerKeyboardInput : MonoBehaviour
     {
         movement = GetComponent<PlayerMovement>();
         push = GetComponent<PlayerPush>();
+
+        if (cameraTransform == null)
+        {
+            Camera mainCamera = Camera.main;
+            if (mainCamera != null)
+            {
+                cameraTransform = mainCamera.transform;
+            }
+        }
     }
 
     void Update()
@@ -35,8 +45,8 @@ public class PlayerKeyboardInput : MonoBehaviour
         if (keyboard.sKey.isPressed) z = z - 1f;
         Vector3 input = new Vector3(x, 0f, z);
 
-        // With a PlayerCamera, W means "away from the camera". Only the camera's left-right angle
-        // is used, so the camera looking down does not push the player into the ground.
+        // W/S move toward the screen's top/bottom; A/D move left/right.
+        // Use only camera yaw so movement stays on the ground, even when the camera looks down.
         if (cameraTransform != null)
         {
             input = Quaternion.Euler(0f, cameraTransform.eulerAngles.y, 0f) * input;
