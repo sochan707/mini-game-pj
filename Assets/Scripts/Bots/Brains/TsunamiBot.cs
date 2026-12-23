@@ -1,7 +1,9 @@
 using UnityEngine;
 
-// Takes a bot from stone to stone. BotMover walks, this script picks the stone and jumps.
+// Takes a bot from stone to stone. BotMover walks, this script picks the stone, jumps,
+// pushes the player when in front and dives over the finish line.
 [RequireComponent(typeof(BotMover))]
+[RequireComponent(typeof(PlayerPush))]
 public class TsunamiBot : MonoBehaviour
 {
     [SerializeField] TsunamiCameraController scrollingCamera;
@@ -9,10 +11,16 @@ public class TsunamiBot : MonoBehaviour
     [SerializeField] float startDelay = 0.3f;
     [SerializeField] float reachDistance = 1.2f;
     [SerializeField] float randomOffset = 0.5f;   // so two matches are not the same
+    [SerializeField] bool canPush = true;
+    [SerializeField] float pushRange = 1.5f;
+    [SerializeField] float diveDistance = 5f;     // dive when this close to the finish line
 
     BotMover mover;
     PlayerMovement movement;
     Rigidbody body;
+    PlayerPush push;
+    PlayerMovement player;     // bots push the player only, not each other
+    Transform finishLine;
     StonePoint point;
     Vector3 target;
     float waited;
@@ -23,10 +31,13 @@ public class TsunamiBot : MonoBehaviour
         mover = GetComponent<BotMover>();
         movement = GetComponent<PlayerMovement>();
         body = GetComponent<Rigidbody>();
+        push = GetComponent<PlayerPush>();
     }
 
     void Start()
     {
+        player = GameObject.Find("Player").GetComponent<PlayerMovement>();
+        finishLine = GameObject.Find("FinishLine").transform;
         GoTo(firstPoint);
     }
 
@@ -56,8 +67,18 @@ public class TsunamiBot : MonoBehaviour
         }
         mover.SetGoal(target);
 
+        if (canPush)
+        {
+            PushPlayerInFront();
+        }
+
         if (movement.CanControl() && movement.IsGrounded())
         {
+            if (CanDiveToFinish())
+            {
+                movement.PressDive();
+                return;
+            }
             if (NeedsJump(FlatToTarget().normalized))
             {
                 movement.PressJump();
@@ -84,6 +105,34 @@ public class TsunamiBot : MonoBehaviour
         Vector3 toTarget = target - transform.position;
         toTarget.y = 0f;
         return toTarget;
+    }
+
+    // never leaves the route to chase. A player already down is left alone, so they can get up
+    void PushPlayerInFront()
+    {
+        if (player.IsDead() || player.IsStunned() || player.IsLying() || player.IsRecovering())
+        {
+            return;
+        }
+
+        if (mover.IsInFront(player.transform.position, pushRange))
+        {
+            push.TryPush();
+        }
+    }
+
+    // a dive is faster than running, but the bot lies down after it, so only at the end
+    bool CanDiveToFinish()
+    {
+        float left = finishLine.position.z - transform.position.z;
+        if (left <= 0f || left > diveDistance || transform.forward.z < 0.9f)
+        {
+            return false;
+        }
+
+        // only when there is sand at the line, so the bot does not dive into the water
+        Vector3 landing = transform.position + transform.forward * left;
+        return Physics.Raycast(landing, Vector3.down, 3f, ~0, QueryTriggerInteraction.Ignore);
     }
 
     // true at the edge of a stone, or when something is in the way at shin height
