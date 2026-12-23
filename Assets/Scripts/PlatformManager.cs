@@ -15,6 +15,8 @@ public class PlatformManager : MonoBehaviour
 
     // Game UI
     public TMPro.TMP_Text label;
+    public TMPro.TMP_Text missionCoundown;
+
     public float roundTime = 5f;
     public float roundTimeStep = 0.5f;
     public float minRoundTime = 2f;
@@ -137,6 +139,7 @@ public class PlatformManager : MonoBehaviour
             if (platforms[i] != null && platformColors[i] != safe) platforms[i].SetActive(false);
         }
         label.text = "Platform Removed";
+        missionCoundown.text = "";
         List<int> remaining = new List<int>();
         for (int i = 0; i < platforms.Length; i++)
         {
@@ -165,7 +168,9 @@ public class PlatformManager : MonoBehaviour
     {
         if (Time.time < endTime)
         {
-            label.text = "Stand on this color: " + Mathf.Ceil(endTime - Time.time);
+            label.text = "Stand on this color";
+            missionCoundown.text = Mathf.CeilToInt(endTime - Time.time).ToString() + "  s" ;
+
         }
     }
 }
