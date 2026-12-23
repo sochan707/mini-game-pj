@@ -27,6 +27,9 @@ public class TsunamiGame : MonoBehaviour
     {
         playerInput = blobs[0].GetComponent<PlayerKeyboardInput>();
         fastForwardButton.SetActive(false);
+
+        RaceProgressBar progressBar = gameObject.AddComponent<RaceProgressBar>();
+        progressBar.Setup(blobs, wave, finishLine);
     }
 
     void Update()
@@ -172,6 +175,8 @@ public class TsunamiGame : MonoBehaviour
         messageText.gameObject.SetActive(true);
         // the box is made for one big digit, so words broke onto two uneven lines
         messageText.textWrappingMode = TextWrappingModes.NoWrap;
+        // white words vanish over the white rocks
+        messageText.color = Color.black;
         messageText.text = message;
     }
 }
