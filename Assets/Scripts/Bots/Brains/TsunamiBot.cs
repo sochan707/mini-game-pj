@@ -27,6 +27,7 @@ public class TsunamiBot : MonoBehaviour
     Vector3 target;
     float waited;
     float stuckTime;
+    bool wasStunned;
 
     void Awake()
     {
@@ -49,6 +50,12 @@ public class TsunamiBot : MonoBehaviour
 
     void Update()
     {
+        // noted before the early returns, so a shove during the start delay counts too
+        if (movement.IsStunned())
+        {
+            wasStunned = true;
+        }
+
         if (Time.timeScale == 0f || !scrollingCamera.HasStarted)
         {
             return;
@@ -64,6 +71,13 @@ public class TsunamiBot : MonoBehaviour
         if (waited < startDelay)
         {
             return;
+        }
+
+        // a shove can put the bot on another stone. Pick again before the check below, so it goes on from there
+        if (wasStunned && movement.CanControl() && movement.IsGrounded())
+        {
+            PickNewTarget();
+            wasStunned = false;
         }
 
         // switch only on the ground. In the air it would steer to the next stone too early
@@ -130,6 +144,24 @@ public class TsunamiBot : MonoBehaviour
             }
         }
         return nearest;
+    }
+
+    // after a shove. Walking back to the middle of a stone lets the wave catch the bot,
+    // so when it is already there or past it, it goes straight on
+    void PickNewTarget()
+    {
+        StonePoint near = NearestPoint();
+        Vector3 toNear = near.transform.position - transform.position;
+        toNear.y = 0f;
+
+        if (near.next.Length > 0 && near.transform.position.z < transform.position.z + 1.5f && toNear.magnitude < 5f)
+        {
+            GoTo(near.next[Random.Range(0, near.next.Length)]);
+        }
+        else
+        {
+            GoTo(near);
+        }
     }
 
     Vector3 FlatToTarget()
