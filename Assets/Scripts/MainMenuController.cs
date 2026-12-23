@@ -21,6 +21,11 @@ public class MainMenuController : MonoBehaviour
         SceneManager.LoadScene("Lobby");
     }
 
+    public void StartTsunami()
+    {
+        SceneManager.LoadScene("Tsunami");
+    }
+
     public void QuitGame()
     {
         Debug.Log("Game quited");
