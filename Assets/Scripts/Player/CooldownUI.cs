@@ -24,8 +24,8 @@ public class CooldownUI : MonoBehaviour
 
     void Update()
     {
-        // nothing to show once the player is out
-        if (player.IsOut())
+        // nothing to show once the player has drowned. IsOut() would wait for the drown animation
+        if (player.IsDead())
         {
             gameObject.SetActive(false);
             return;
