@@ -13,15 +13,22 @@ public class TsunamiGame : MonoBehaviour
     [SerializeField] GameObject pausePanel;
     [SerializeField] float resultTime = 2f;
     [SerializeField] float behindWave = 8f;       // this far behind the wave = out
+    [SerializeField] GameObject fastForwardButton;
+    [SerializeField] TMP_Text fastForwardText;
+    [SerializeField] float drownedTextTime = 2f;  // then it hides, so it does not cover the race
 
     PlayerKeyboardInput playerInput;
     bool matchOver;
     bool playerWon;
     float resultLeft;
+    bool spectating;
+    bool fastForward;
+    float drownedTextLeft;
 
     void Start()
     {
         playerInput = blobs[0].GetComponent<PlayerKeyboardInput>();
+        fastForwardButton.SetActive(false);
     }
 
     void Update()
@@ -46,10 +53,14 @@ public class TsunamiGame : MonoBehaviour
 
         // without this, E could push while the game is paused
         playerInput.enabled = !pausePanel.activeSelf;
+        if (pausePanel.activeSelf)
+        {
+            return;
+        }
 
         if (blobs[0].IsDead())
         {
-            ShowMessage("You drowned!");
+            Spectate();
         }
 
         DrownBehindWave();
@@ -73,12 +84,62 @@ public class TsunamiGame : MonoBehaviour
         }
     }
 
+    // the player is out: the camera keeps scrolling and they watch the bots
+    void Spectate()
+    {
+        if (!spectating)
+        {
+            spectating = true;
+            fastForwardButton.SetActive(true);
+            drownedTextLeft = drownedTextTime;
+            ShowMessage("You drowned!");
+        }
+        else if (drownedTextLeft > 0f)
+        {
+            drownedTextLeft = drownedTextLeft - Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+            if (drownedTextLeft <= 0f)
+            {
+                messageText.gameObject.SetActive(false);
+            }
+        }
+
+        // set the speed every frame, because PauseMenu.ResumeGame puts it back to 1
+        if (fastForward)
+        {
+            Time.timeScale = 2f;
+        }
+        else
+        {
+            Time.timeScale = 1f;
+        }
+    }
+
+    // called by FastForwardButton's On Click
+    public void ToggleFastForward()
+    {
+        fastForward = !fastForward;
+        if (fastForward)
+        {
+            fastForwardText.text = "2x";
+        }
+        else
+        {
+            fastForwardText.text = "1x";
+        }
+    }
+
     // first over the line wins. Two in one frame: the one further past it
     void CheckFinish()
     {
         int winner = -1;
+        bool anyoneLeft = false;
         for (int i = 0; i < blobs.Length; i++)
         {
+            if (!blobs[i].IsDead())
+            {
+                anyoneLeft = true;
+            }
+
             float z = blobs[i].transform.position.z;
             if (!blobs[i].IsDead() && z >= finishLine.position.z)
             {
@@ -89,7 +150,7 @@ public class TsunamiGame : MonoBehaviour
             }
         }
 
-        if (winner != -1)
+        if (winner != -1 || !anyoneLeft)
         {
             EndMatch(winner);
         }
@@ -101,8 +162,13 @@ public class TsunamiGame : MonoBehaviour
         playerWon = winner == 0;
         resultLeft = resultTime;
         playerInput.enabled = false;
+        fastForwardButton.SetActive(false);
 
-        if (playerWon)
+        if (winner == -1)
+        {
+            ShowMessage("Nobody wins!");
+        }
+        else if (playerWon)
         {
             ShowMessage("You win!");
         }

@@ -5546,6 +5546,9 @@ MonoBehaviour:
   pausePanel: {fileID: 1416805889}
   resultTime: 2
   behindWave: 8
+  fastForwardButton: {fileID: 1964478319}
+  fastForwardText: {fileID: 248580760}
+  drownedTextTime: 2
 --- !u!4 &248377233
 Transform:
   m_ObjectHideFlags: 0
@@ -36771,7 +36774,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2787462580937140572, guid: b53046ad3f1a4144ca45b1d6a47af677, type: 3}
       propertyPath: loseGameOnDeath
-      value: 1
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2787462580937140572, guid: b53046ad3f1a4144ca45b1d6a47af677, type: 3}
+      propertyPath: respawnAfterDrowning
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3684210497363412010, guid: b53046ad3f1a4144ca45b1d6a47af677, type: 3}
       propertyPath: m_LocalPosition.x
@@ -79397,13 +79404,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: FallingTileGame, Assembly-CSharp
+      - m_Target: {fileID: 248377232}
+        m_TargetAssemblyTypeName: TsunamiGame, Assembly-CSharp
         m_MethodName: ToggleFastForward
-        m_Mode: 1
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgumentAssemblyTypeName: 
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
