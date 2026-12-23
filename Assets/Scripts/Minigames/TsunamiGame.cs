@@ -23,6 +23,12 @@ public class TsunamiGame : MonoBehaviour
     bool spectating;
     bool fastForward;
 
+    // Awake, because PlayerMovement.Start saves where each blob stands
+    void Awake()
+    {
+        ShuffleSpawns();
+    }
+
     void Start()
     {
         playerInput = blobs[0].GetComponent<PlayerKeyboardInput>();
@@ -71,6 +77,30 @@ public class TsunamiGame : MonoBehaviour
     void OnDestroy()
     {
         Time.timeScale = 1f;
+    }
+
+    // the blobs swap start places, so nobody gets the same one every match
+    void ShuffleSpawns()
+    {
+        Vector3[] spots = new Vector3[blobs.Length];
+        for (int i = 0; i < blobs.Length; i++)
+        {
+            spots[i] = blobs[i].transform.position;
+        }
+
+        for (int i = spots.Length - 1; i > 0; i--)
+        {
+            int j = Random.Range(0, i + 1);
+            Vector3 swap = spots[i];
+            spots[i] = spots[j];
+            spots[j] = swap;
+        }
+
+        for (int i = 0; i < blobs.Length; i++)
+        {
+            blobs[i].GetComponent<Rigidbody>().position = spots[i];
+            blobs[i].transform.position = spots[i];
+        }
     }
 
     // the wave only hits what it touches, so a blob left behind it would be safe forever

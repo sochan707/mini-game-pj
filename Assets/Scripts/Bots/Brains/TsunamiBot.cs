@@ -7,8 +7,8 @@ using UnityEngine;
 public class TsunamiBot : MonoBehaviour
 {
     [SerializeField] TsunamiCameraController scrollingCamera;
-    [SerializeField] StonePoint firstPoint;
-    [SerializeField] float startDelay = 0.3f;
+    [SerializeField] float minStartDelay = 0.3f;
+    [SerializeField] float maxStartDelay = 0.9f;
     [SerializeField] float reachDistance = 1.2f;
     [SerializeField] float randomOffset = 0.5f;   // so two matches are not the same
     [SerializeField] bool canPush = true;
@@ -22,6 +22,8 @@ public class TsunamiBot : MonoBehaviour
     PlayerMovement player;     // bots push the player only, not each other
     Transform finishLine;
     StonePoint point;
+    StonePoint[] allPoints;
+    float startDelay;
     Vector3 target;
     float waited;
     float stuckTime;
@@ -38,7 +40,9 @@ public class TsunamiBot : MonoBehaviour
     {
         player = GameObject.Find("Player").GetComponent<PlayerMovement>();
         finishLine = GameObject.Find("FinishLine").transform;
-        GoTo(firstPoint);
+        allPoints = FindObjectsByType<StonePoint>(FindObjectsSortMode.None);
+        startDelay = Random.Range(minStartDelay, maxStartDelay);
+        GoTo(NearestPoint());
     }
 
     void Update()
@@ -98,6 +102,32 @@ public class TsunamiBot : MonoBehaviour
             target.x += Random.Range(-randomOffset, randomOffset);
             target.z += Random.Range(-randomOffset, randomOffset);
         }
+    }
+
+    StonePoint NearestPoint()
+    {
+        StonePoint nearest = point;
+        float nearestDistance = float.MaxValue;
+
+        for (int i = 0; i < allPoints.Length; i++)
+        {
+            Vector3 position = allPoints[i].transform.position;
+            bool farBehind = position.z < transform.position.z - 3f;
+            bool deadEnd = allPoints[i].next.Length == 0 && position.z < finishLine.position.z;
+            if (farBehind || deadEnd)
+            {
+                continue;
+            }
+
+            Vector3 toPoint = position - transform.position;
+            toPoint.y = 0f;
+            if (toPoint.magnitude < nearestDistance)
+            {
+                nearest = allPoints[i];
+                nearestDistance = toPoint.magnitude;
+            }
+        }
+        return nearest;
     }
 
     Vector3 FlatToTarget()
