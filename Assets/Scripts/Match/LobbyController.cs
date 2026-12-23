@@ -10,7 +10,7 @@ public class LobbyController : MonoBehaviour
     [Header("Scene Names")]
     [SerializeField] private string fallingTileSceneName = "FallingTile";
     [SerializeField] private string tsunamiSceneName = "Tsunami";
-    [SerializeField] private string crownRushSceneName = "CrownRush";
+    [SerializeField] private string crownRushSceneName = "Crownrush";
     [SerializeField] private string mainMenuSceneName = "MainMenuV2";
 
     [Header("Settings")]

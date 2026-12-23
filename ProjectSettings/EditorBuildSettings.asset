@@ -21,6 +21,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Tsunami.unity
     guid: 313c9a05b98c5c949832ee971f8d9b6d
   - enabled: 1
+    path: Assets/Scenes/Crownrush.unity
+    guid: 9b7fd4fc385a95540afec878e38fe172
+  - enabled: 1
     path: Assets/Scenes/Results.unity
     guid: d7990e1351317db4ca219db669e45fe5
   - enabled: 1

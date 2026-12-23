@@ -13,12 +13,16 @@ public class FallingTileRoundManager : MonoBehaviour
     // Delay (real seconds) after the last survivor wins before opening Results
     [SerializeField] private float resultsDelaySeconds = 1.5f;
 
+    // Matches FallingTileGame's 120s match timer so a timeout draw also opens Results
+    [SerializeField] private float matchTimeLimit = 120f;
+
     // If you press Play directly in FallingTile (without Lobby), auto-run this many rounds to test totalScore!
     [SerializeField] private int defaultTestRounds = 2;
 
     private List<int> aliveBlobIds = new List<int> { 0, 1, 2, 3 };
     private bool roundEnded = false;
     private float loadResultsCountdown = -1f;
+    private float elapsedMatchTime = 0f;
 
     private void Awake()
     {
@@ -82,6 +86,32 @@ public class FallingTileRoundManager : MonoBehaviour
                 }
             }
         }
+
+        // Handle 120s match timeout draw (Time.deltaTime is 0 during countdown/pause)
+        if (!roundEnded && matchTimeLimit > 0f)
+        {
+            elapsedMatchTime += Time.deltaTime;
+            if (elapsedMatchTime >= matchTimeLimit)
+            {
+                FinishByTimeUp();
+            }
+        }
+    }
+
+    private void FinishByTimeUp()
+    {
+        if (roundEnded)
+            return;
+
+        roundEnded = true;
+        if (ScoreManager.instance != null)
+        {
+            for (int i = 0; i < aliveBlobIds.Count; i++)
+            {
+                ScoreManager.instance.RecordRoundRank(aliveBlobIds[i], 1);
+            }
+        }
+        loadResultsCountdown = resultsDelaySeconds;
     }
 
     // Can also be called directly by any other script when a Blob is eliminated

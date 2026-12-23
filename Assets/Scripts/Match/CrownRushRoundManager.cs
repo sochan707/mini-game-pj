@@ -1,12 +1,28 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+// Tracks Crown Rush hold times from each Blob's CrownHolder, runs the round timer, and opens Results
 public class CrownRushRoundManager : MonoBehaviour
 {
     public static CrownRushRoundManager instance;
 
+    // Drag the 4 Blobs' CrownHolder components: [0] = Player (You), [1] = Bot 1, [2] = Bot 2, [3] = Bot 3
+    [SerializeField] private CrownHolder[] holders = new CrownHolder[4];
+
+    // GDD round length (180 seconds = 3 minutes)
+    [SerializeField] private float roundDurationSeconds = 180f;
+
+    // Optional UI timer text on Canvas; if left empty, the round still runs and finishes cleanly
+    [SerializeField] private TMP_Text timerText;
+
+    [SerializeField] private float resultsDelaySeconds = 1.5f;
+    [SerializeField] private int defaultTestRounds = 1;
+
     private float[] holdTimes = new float[4];
+    private float timeRemaining;
     private bool roundEnded = false;
+    private float loadResultsCountdown = -1f;
 
     private void Awake()
     {
@@ -23,13 +39,59 @@ public class CrownRushRoundManager : MonoBehaviour
 
     private void Start()
     {
-        if (ScoreManager.instance != null)
+        string currentScene = SceneManager.GetActiveScene().name;
+
+        // Auto-create ScoreManager if testing Crownrush directly without starting from MainMenu/Lobby
+        if (ScoreManager.instance == null)
         {
-            ScoreManager.instance.BeginRound(SceneManager.GetActiveScene().name);
+            GameObject managerObj = new GameObject("ScoreManager");
+            ScoreManager sm = managerObj.AddComponent<ScoreManager>();
+            sm.ResetMatch();
+
+            for (int i = 0; i < defaultTestRounds; i++)
+            {
+                sm.roundQueue.Add(currentScene);
+            }
+            sm.currentRoundIndex = 0;
+        }
+
+        ScoreManager.instance.BeginRound(currentScene);
+        timeRemaining = roundDurationSeconds;
+        UpdateTimerDisplay();
+    }
+
+    private void Update()
+    {
+        if (roundEnded)
+        {
+            if (loadResultsCountdown > 0f)
+            {
+                loadResultsCountdown -= Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+                if (loadResultsCountdown <= 0f && ScoreManager.instance != null)
+                {
+                    ScoreManager.instance.LoadResultsScene();
+                }
+            }
+            return;
+        }
+
+        // Sync live hold times from CrownHolder components if assigned
+        SyncHoldTimesFromHolders();
+
+        // Count down the round timer
+        if (roundDurationSeconds > 0f)
+        {
+            timeRemaining = Mathf.Max(0f, timeRemaining - Time.deltaTime);
+            UpdateTimerDisplay();
+
+            if (timeRemaining <= 0f)
+            {
+                FinishRound();
+            }
         }
     }
 
-    // Call this while a Blob is holding the crown (pass Time.deltaTime)
+    // Can also be called manually if a Blob doesn't use CrownHolder
     public void AddHoldTime(int blobId, float deltaSeconds)
     {
         if (roundEnded || blobId < 0 || blobId >= holdTimes.Length)
@@ -43,21 +105,51 @@ public class CrownRushRoundManager : MonoBehaviour
         if (blobId < 0 || blobId >= holdTimes.Length)
             return 0f;
 
+        if (holders != null && blobId < holders.Length && holders[blobId] != null)
+            return holders[blobId].HoldingTime;
+
         return holdTimes[blobId];
     }
 
-    // Call this when the 180-second timer reaches 0
     public void FinishRound()
     {
         if (roundEnded)
             return;
 
         roundEnded = true;
+        SyncHoldTimesFromHolders();
 
         if (ScoreManager.instance != null)
         {
             ScoreManager.instance.RecordCrownRushTimes(holdTimes);
-            ScoreManager.instance.LoadResultsScene();
         }
+
+        Time.timeScale = 0f;
+        loadResultsCountdown = resultsDelaySeconds;
+    }
+
+    private void SyncHoldTimesFromHolders()
+    {
+        if (holders == null)
+            return;
+
+        for (int i = 0; i < holders.Length && i < holdTimes.Length; i++)
+        {
+            if (holders[i] != null)
+            {
+                holdTimes[i] = holders[i].HoldingTime;
+            }
+        }
+    }
+
+    private void UpdateTimerDisplay()
+    {
+        if (timerText == null)
+            return;
+
+        int seconds = Mathf.CeilToInt(timeRemaining);
+        int minutes = seconds / 60;
+        seconds = seconds % 60;
+        timerText.text = minutes + ":" + seconds.ToString("00");
     }
 }

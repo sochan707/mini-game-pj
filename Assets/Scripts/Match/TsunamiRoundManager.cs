@@ -2,15 +2,22 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+// Tracks eliminations and finish-line rankings in Tsunami without modifying TsunamiGame.cs
 public class TsunamiRoundManager : MonoBehaviour
 {
     public static TsunamiRoundManager instance;
 
-    [SerializeField] private Transform shipTransform;
-    [SerializeField] private BlobIdentity[] stageBlobs;
+    // Drag the 4 Blobs in order: [0] = Player (You), [1] = Bot 1, [2] = Bot 2, [3] = Bot 3
+    [SerializeField] private PlayerMovement[] blobs = new PlayerMovement[4];
+    [SerializeField] private Transform finishLine;
+
+    // Must be slightly shorter than TsunamiGame.resultTime (2s) so Results opens instead of old EndGame
+    [SerializeField] private float resultsDelaySeconds = 1.5f;
+    [SerializeField] private int defaultTestRounds = 1;
 
     private List<int> aliveBlobIds = new List<int> { 0, 1, 2, 3 };
     private bool roundEnded = false;
+    private float loadResultsCountdown = -1f;
 
     private void Awake()
     {
@@ -27,13 +34,89 @@ public class TsunamiRoundManager : MonoBehaviour
 
     private void Start()
     {
-        if (ScoreManager.instance != null)
+        string currentScene = SceneManager.GetActiveScene().name;
+
+        // Auto-create ScoreManager if testing Tsunami directly without starting from MainMenu/Lobby
+        if (ScoreManager.instance == null)
         {
-            ScoreManager.instance.BeginRound(SceneManager.GetActiveScene().name);
+            GameObject managerObj = new GameObject("ScoreManager");
+            ScoreManager sm = managerObj.AddComponent<ScoreManager>();
+            sm.ResetMatch();
+
+            for (int i = 0; i < defaultTestRounds; i++)
+            {
+                sm.roundQueue.Add(currentScene);
+            }
+            sm.currentRoundIndex = 0;
+        }
+
+        ScoreManager.instance.BeginRound(currentScene);
+    }
+
+    private void Update()
+    {
+        // Wait briefly for the win banner, then open Results (unscaled because TsunamiGame sets Time.timeScale = 0)
+        if (roundEnded)
+        {
+            if (loadResultsCountdown > 0f)
+            {
+                loadResultsCountdown -= Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+                if (loadResultsCountdown <= 0f && ScoreManager.instance != null)
+                {
+                    ScoreManager.instance.LoadResultsScene();
+                }
+            }
+            return;
+        }
+
+        if (blobs == null || blobs.Length == 0)
+            return;
+
+        // 1. Detect any Blob that drowned or was eliminated behind the wave
+        for (int i = 0; i < blobs.Length; i++)
+        {
+            if (blobs[i] != null && blobs[i].IsDead() && aliveBlobIds.Contains(i))
+            {
+                OnBlobEliminated(i);
+            }
+        }
+
+        // If every Blob drowned, end the round and go to Results
+        if (aliveBlobIds.Count == 0)
+        {
+            roundEnded = true;
+            loadResultsCountdown = resultsDelaySeconds;
+            return;
+        }
+
+        // 2. Check if any still-alive Blob crossed the finish line (matching TsunamiGame.CheckFinish)
+        if (finishLine != null)
+        {
+            int winnerId = -1;
+            float bestZ = float.MinValue;
+
+            for (int i = 0; i < aliveBlobIds.Count; i++)
+            {
+                int id = aliveBlobIds[i];
+                if (id < blobs.Length && blobs[id] != null)
+                {
+                    float z = blobs[id].transform.position.z;
+                    if (z >= finishLine.position.z && z > bestZ)
+                    {
+                        bestZ = z;
+                        winnerId = id;
+                    }
+                }
+            }
+
+            if (winnerId != -1)
+            {
+                OnBlobReachedShip(winnerId);
+            }
         }
     }
 
-    // Call this when a Blob is caught by the tsunami wave or falls into water
+    // Records a Blob eliminated by wave/water from bottom up (1st out = Top 4, 2nd = Top 3, etc.)
     public void OnBlobEliminated(int blobId)
     {
         if (roundEnded || !aliveBlobIds.Contains(blobId))
@@ -46,21 +129,9 @@ public class TsunamiRoundManager : MonoBehaviour
         {
             ScoreManager.instance.RecordRoundRank(blobId, rank);
         }
-
-        if (aliveBlobIds.Count == 1)
-        {
-            roundEnded = true;
-            int winnerId = aliveBlobIds[0];
-
-            if (ScoreManager.instance != null)
-            {
-                ScoreManager.instance.RecordRoundRank(winnerId, 1);
-                ScoreManager.instance.LoadResultsScene();
-            }
-        }
     }
 
-    // Call this when the first Blob reaches the ship
+    // Called when the first Blob crosses the finish line / reaches the ship
     public void OnBlobReachedShip(int winnerId)
     {
         if (roundEnded || !aliveBlobIds.Contains(winnerId))
@@ -74,8 +145,8 @@ public class TsunamiRoundManager : MonoBehaviour
             ScoreManager.instance.RecordRoundRank(winnerId, 1);
         }
 
-        // Rank remaining still-alive Blobs by who is closest to the ship
-        aliveBlobIds.Sort(CompareByDistanceToShip);
+        // Rank remaining still-alive Blobs by who is furthest ahead (closest to the finish line)
+        aliveBlobIds.Sort(CompareByProgressZ);
 
         for (int i = 0; i < aliveBlobIds.Count; i++)
         {
@@ -86,31 +157,21 @@ public class TsunamiRoundManager : MonoBehaviour
             }
         }
 
-        if (ScoreManager.instance != null)
-        {
-            ScoreManager.instance.LoadResultsScene();
-        }
+        loadResultsCountdown = resultsDelaySeconds;
     }
 
-    private int CompareByDistanceToShip(int idA, int idB)
+    private int CompareByProgressZ(int idA, int idB)
     {
-        float distA = GetDistanceToShip(idA);
-        float distB = GetDistanceToShip(idB);
-        return distA.CompareTo(distB);
+        float zA = GetProgressZ(idA);
+        float zB = GetProgressZ(idB);
+        return zB.CompareTo(zA); // Larger Z = closer to / past finishLine = better rank
     }
 
-    private float GetDistanceToShip(int blobId)
+    private float GetProgressZ(int blobId)
     {
-        if (shipTransform == null || stageBlobs == null)
-            return float.MaxValue;
+        if (blobs == null || blobId < 0 || blobId >= blobs.Length || blobs[blobId] == null)
+            return float.MinValue;
 
-        for (int i = 0; i < stageBlobs.Length; i++)
-        {
-            if (stageBlobs[i] != null && stageBlobs[i].blobId == blobId)
-            {
-                return Vector3.Distance(stageBlobs[i].transform.position, shipTransform.position);
-            }
-        }
-        return float.MaxValue;
+        return blobs[blobId].transform.position.z;
     }
 }
