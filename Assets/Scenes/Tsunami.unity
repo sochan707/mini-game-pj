@@ -5411,6 +5411,58 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 762457169636717096, guid: eafd5ec6a1bbb754e9fa212c6936908c, type: 3}
   m_PrefabInstance: {fileID: 1765499700}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &248377231
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 248377233}
+  - component: {fileID: 248377232}
+  m_Layer: 0
+  m_Name: TsunamiGame
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &248377232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 248377231}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c6f59aedd2c8fd44811b9577b5acc2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TsunamiGame
+  blobs:
+  - {fileID: 1048932973}
+  scrollingCamera: {fileID: 75228762}
+  wave: {fileID: 479786941}
+  finishLine: {fileID: 1558054811}
+  messageText: {fileID: 9100000000000000053}
+  resultTime: 2
+  behindWave: 8
+--- !u!4 &248377233
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 248377231}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 10.49562, y: -0.02833, z: 14.52916}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &255641804
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -35654,6 +35706,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b53046ad3f1a4144ca45b1d6a47af677, type: 3}
+--- !u!114 &1048932973 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2787462580937140572, guid: b53046ad3f1a4144ca45b1d6a47af677, type: 3}
+  m_PrefabInstance: {fileID: 1048932972}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 851f758bdd2d86a438c40efd0e34abf8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMove
 --- !u!1001 &1048999418
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -57842,6 +57905,37 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -4274228320545886673, guid: d8f604cb8a065454e8f033744860b47e, type: 3}
+--- !u!1 &1558054810
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1558054811}
+  m_Layer: 0
+  m_Name: FinishLine
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1558054811
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1558054810}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2, y: 1, z: 35}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1559326079
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -83425,3 +83519,5 @@ SceneRoots:
   - {fileID: 9100000000000000041}
   - {fileID: 479786941}
   - {fileID: 1294345268}
+  - {fileID: 1558054811}
+  - {fileID: 248377233}
