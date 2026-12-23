@@ -10,6 +10,7 @@ public class TsunamiGame : MonoBehaviour
     [SerializeField] Transform wave;
     [SerializeField] Transform finishLine;
     [SerializeField] TMP_Text messageText;
+    [SerializeField] GameObject pausePanel;
     [SerializeField] float resultTime = 2f;
     [SerializeField] float behindWave = 8f;       // this far behind the wave = out
 
@@ -42,6 +43,9 @@ public class TsunamiGame : MonoBehaviour
         {
             return;
         }
+
+        // without this, E could push while the game is paused
+        playerInput.enabled = !pausePanel.activeSelf;
 
         if (blobs[0].IsDead())
         {
