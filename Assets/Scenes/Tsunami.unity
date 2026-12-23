@@ -1886,6 +1886,100 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -5002097955795292440, guid: d8f604cb8a065454e8f033744860b47e, type: 3}
+--- !u!1001 &122316113
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.78
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -34.26
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.99867487
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.051464472
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1194994144849705436, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_Name
+      value: Bot3
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 1072152392280497827, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1194994144849705436, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 122316116}
+  m_SourcePrefab: {fileID: 100100000, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+--- !u!1 &122316114 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1194994144849705436, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+  m_PrefabInstance: {fileID: 122316113}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &122316115 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 430052702251387350, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+  m_PrefabInstance: {fileID: 122316113}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 122316114}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 851f758bdd2d86a438c40efd0e34abf8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMove
+--- !u!114 &122316116
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 122316114}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae76bf6a7a2aab44983bf3a5b16ace16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TsunamiBot
+  scrollingCamera: {fileID: 75228762}
+  firstPoint: {fileID: 2001532085}
+  startDelay: 0.3
+  reachDistance: 1.2
+  randomOffset: 0.5
 --- !u!4 &125680402 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 762457169636717096, guid: eafd5ec6a1bbb754e9fa212c6936908c, type: 3}
@@ -5442,6 +5536,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TsunamiGame
   blobs:
   - {fileID: 1048932973}
+  - {fileID: 2073320027}
+  - {fileID: 251116431}
+  - {fileID: 122316115}
   scrollingCamera: {fileID: 75228762}
   wave: {fileID: 479786941}
   finishLine: {fileID: 1558054811}
@@ -5601,6 +5698,100 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 248580758}
   m_CullTransparentMesh: 1
+--- !u!1001 &251116429
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 5.29
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.08
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -33.58
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.99867487
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.051464472
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1194994144849705436, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_Name
+      value: Bot2
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 1072152392280497827, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1194994144849705436, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 251116432}
+  m_SourcePrefab: {fileID: 100100000, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+--- !u!1 &251116430 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1194994144849705436, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+  m_PrefabInstance: {fileID: 251116429}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &251116431 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 430052702251387350, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+  m_PrefabInstance: {fileID: 251116429}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 251116430}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 851f758bdd2d86a438c40efd0e34abf8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMove
+--- !u!114 &251116432
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 251116430}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae76bf6a7a2aab44983bf3a5b16ace16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TsunamiBot
+  scrollingCamera: {fileID: 75228762}
+  firstPoint: {fileID: 5929389724039146060}
+  startDelay: 1.2
+  reachDistance: 1.2
+  randomOffset: 0.5
 --- !u!1001 &255641804
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14396,6 +14587,51 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -5002097955795292440, guid: d8f604cb8a065454e8f033744860b47e, type: 3}
+--- !u!1 &478418110
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 478418111}
+  - component: {fileID: 478418112}
+  m_Layer: 0
+  m_Name: BeachRight
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &478418111
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 478418110}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 7, y: 1, z: 36}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 790429553}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &478418112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 478418110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bc7f4fbd73fb6547a78022b90de9784, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StonePoint
+  next: []
 --- !u!1 &479786938
 GameObject:
   m_ObjectHideFlags: 0
@@ -17484,6 +17720,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pebble_Round_5 (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: next.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: 'next.Array.data[0]'
+      value: 
+      objectReference: {fileID: 637458495}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -17494,6 +17738,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2541644696403039784, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
   m_PrefabInstance: {fileID: 568234248}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &568234250 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+  m_PrefabInstance: {fileID: 568234248}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bc7f4fbd73fb6547a78022b90de9784, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StonePoint
 --- !u!4 &570487017 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 762457169636717096, guid: eafd5ec6a1bbb754e9fa212c6936908c, type: 3}
@@ -19646,11 +19901,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pebble_Round_5 (39)
       objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: next.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: 'next.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1223314778}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+--- !u!114 &634324219 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+  m_PrefabInstance: {fileID: 634324218}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bc7f4fbd73fb6547a78022b90de9784, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StonePoint
 --- !u!1001 &635672172
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19960,6 +20234,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pebble_Round_5 (24)
       objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: next.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: 'next.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1745443037}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -19970,6 +20252,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2541644696403039784, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
   m_PrefabInstance: {fileID: 637458493}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &637458495 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+  m_PrefabInstance: {fileID: 637458493}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bc7f4fbd73fb6547a78022b90de9784, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StonePoint
 --- !u!1001 &638305738
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25184,6 +25477,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pebble_Round_5 (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: next.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: 'next.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1255336892}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -25194,6 +25495,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2541644696403039784, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
   m_PrefabInstance: {fileID: 757518707}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &757518709 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+  m_PrefabInstance: {fileID: 757518707}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bc7f4fbd73fb6547a78022b90de9784, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StonePoint
 --- !u!4 &759732506 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 762457169636717096, guid: eafd5ec6a1bbb754e9fa212c6936908c, type: 3}
@@ -26397,6 +26709,39 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -4274228320545886673, guid: d8f604cb8a065454e8f033744860b47e, type: 3}
+--- !u!1 &790429552
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 790429553}
+  m_Layer: 0
+  m_Name: StonePoints
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &790429553
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 790429552}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 478418111}
+  - {fileID: 1219526678}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &791696028
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -34331,6 +34676,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pebble_Round_5 (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: next.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: 'next.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1978032212}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -34341,6 +34694,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2541644696403039784, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
   m_PrefabInstance: {fileID: 996498135}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &996498137 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+  m_PrefabInstance: {fileID: 996498135}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bc7f4fbd73fb6547a78022b90de9784, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StonePoint
 --- !u!1001 &998360921
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -34804,11 +35168,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pebble_Round_5 (34)
       objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: next.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: 'next.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1219526677}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+--- !u!114 &1006202054 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+  m_PrefabInstance: {fileID: 1006202053}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bc7f4fbd73fb6547a78022b90de9784, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StonePoint
 --- !u!4 &1006390079 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 762457169636717096, guid: eafd5ec6a1bbb754e9fa212c6936908c, type: 3}
@@ -41360,6 +41743,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pebble_Round_5 (12)
       objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: next.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: 'next.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1478848059}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -41370,6 +41761,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2541644696403039784, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
   m_PrefabInstance: {fileID: 1150793963}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1150793965 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+  m_PrefabInstance: {fileID: 1150793963}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bc7f4fbd73fb6547a78022b90de9784, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StonePoint
 --- !u!1001 &1152677790
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -43780,6 +44182,51 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -4274228320545886673, guid: d8f604cb8a065454e8f033744860b47e, type: 3}
+--- !u!1 &1219526676
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1219526678}
+  - component: {fileID: 1219526677}
+  m_Layer: 0
+  m_Name: BeachLeft
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1219526677
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1219526676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bc7f4fbd73fb6547a78022b90de9784, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StonePoint
+  next: []
+--- !u!4 &1219526678
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1219526676}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 1, y: 1, z: 36}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 790429553}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1219544525 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 762457169636717096, guid: eafd5ec6a1bbb754e9fa212c6936908c, type: 3}
@@ -43996,11 +44443,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pebble_Round_5 (41)
       objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: next.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: 'next.Array.data[0]'
+      value: 
+      objectReference: {fileID: 478418112}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+--- !u!114 &1223314778 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+  m_PrefabInstance: {fileID: 1223314777}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bc7f4fbd73fb6547a78022b90de9784, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StonePoint
 --- !u!1001 &1225283605
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -45430,6 +45896,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pebble_Round_5 (18)
       objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: next.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: 'next.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1478848059}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -45440,6 +45914,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2541644696403039784, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
   m_PrefabInstance: {fileID: 1255336890}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1255336892 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+  m_PrefabInstance: {fileID: 1255336890}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bc7f4fbd73fb6547a78022b90de9784, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StonePoint
 --- !u!1001 &1256103149
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -46304,6 +46789,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pebble_Round_5 (21)
       objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: next.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: 'next.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1494317338}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -46314,6 +46807,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2541644696403039784, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
   m_PrefabInstance: {fileID: 1279674741}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1279674743 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+  m_PrefabInstance: {fileID: 1279674741}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bc7f4fbd73fb6547a78022b90de9784, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StonePoint
 --- !u!4 &1279707953 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 762457169636717096, guid: eafd5ec6a1bbb754e9fa212c6936908c, type: 3}
@@ -48113,11 +48617,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pebble_Round_5 (49)
       objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: next.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: 'next.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1006202054}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+--- !u!114 &1324211315 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+  m_PrefabInstance: {fileID: 1324211314}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bc7f4fbd73fb6547a78022b90de9784, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StonePoint
 --- !u!1001 &1329110354
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -50602,6 +51125,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pebble_Round_5 (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: next.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: 'next.Array.data[0]'
+      value: 
+      objectReference: {fileID: 757518709}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -50612,6 +51143,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2541644696403039784, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
   m_PrefabInstance: {fileID: 1391919154}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1391919156 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+  m_PrefabInstance: {fileID: 1391919154}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bc7f4fbd73fb6547a78022b90de9784, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StonePoint
 --- !u!1 &1392162150
 GameObject:
   m_ObjectHideFlags: 0
@@ -54543,6 +55085,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pebble_Round_5 (15)
       objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: next.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: 'next.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1960523435}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -54553,6 +55103,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2541644696403039784, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
   m_PrefabInstance: {fileID: 1478848057}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1478848059 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+  m_PrefabInstance: {fileID: 1478848057}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bc7f4fbd73fb6547a78022b90de9784, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StonePoint
 --- !u!4 &1480631371 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 762457169636717096, guid: eafd5ec6a1bbb754e9fa212c6936908c, type: 3}
@@ -55673,11 +56234,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pebble_Round_5 (32)
       objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: next.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: 'next.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1324211315}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+--- !u!114 &1494317338 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+  m_PrefabInstance: {fileID: 1494317337}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bc7f4fbd73fb6547a78022b90de9784, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StonePoint
 --- !u!1001 &1494566600
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -68719,6 +69299,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pebble_Round_5 (13)
       objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: next.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: 'next.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1279674743}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -68729,6 +69317,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2541644696403039784, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
   m_PrefabInstance: {fileID: 1745443035}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1745443037 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+  m_PrefabInstance: {fileID: 1745443035}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bc7f4fbd73fb6547a78022b90de9784, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StonePoint
 --- !u!1001 &1745808019
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -78632,6 +79231,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pebble_Round_5 (17)
       objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: next.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: 'next.Array.data[0]'
+      value: 
+      objectReference: {fileID: 634324219}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -78642,6 +79249,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2541644696403039784, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
   m_PrefabInstance: {fileID: 1960523433}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1960523435 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+  m_PrefabInstance: {fileID: 1960523433}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bc7f4fbd73fb6547a78022b90de9784, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StonePoint
 --- !u!4 &1962976592 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 762457169636717096, guid: eafd5ec6a1bbb754e9fa212c6936908c, type: 3}
@@ -79722,6 +80340,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pebble_Round_5 (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: next.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: 'next.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1150793965}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -79732,6 +80358,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2541644696403039784, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
   m_PrefabInstance: {fileID: 1978032210}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1978032212 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+  m_PrefabInstance: {fileID: 1978032210}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bc7f4fbd73fb6547a78022b90de9784, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StonePoint
 --- !u!4 &1981653393 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 762457169636717096, guid: eafd5ec6a1bbb754e9fa212c6936908c, type: 3}
@@ -80900,6 +81537,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pebble_Round_5 (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: next.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: 'next.Array.data[0]'
+      value: 
+      objectReference: {fileID: 568234250}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -80910,6 +81555,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2541644696403039784, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
   m_PrefabInstance: {fileID: 2001532083}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2001532085 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+  m_PrefabInstance: {fileID: 2001532083}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bc7f4fbd73fb6547a78022b90de9784, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StonePoint
 --- !u!1001 &2002486948
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -84616,6 +85272,100 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -4274228320545886673, guid: d8f604cb8a065454e8f033744860b47e, type: 3}
+--- !u!1001 &2073320025
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 9.32
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -33.23
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.99867487
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.051464472
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1186739428220675232, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1194994144849705436, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: m_Name
+      value: Bot1
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 1072152392280497827, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1194994144849705436, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2073320028}
+  m_SourcePrefab: {fileID: 100100000, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+--- !u!1 &2073320026 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1194994144849705436, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+  m_PrefabInstance: {fileID: 2073320025}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2073320027 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 430052702251387350, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+  m_PrefabInstance: {fileID: 2073320025}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2073320026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 851f758bdd2d86a438c40efd0e34abf8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMove
+--- !u!114 &2073320028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2073320026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae76bf6a7a2aab44983bf3a5b16ace16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TsunamiBot
+  scrollingCamera: {fileID: 75228762}
+  firstPoint: {fileID: 5929389724039146060}
+  startDelay: 0.7
+  reachDistance: 1.2
+  randomOffset: 0.5
 --- !u!4 &2074158538 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 762457169636717096, guid: eafd5ec6a1bbb754e9fa212c6936908c, type: 3}
@@ -85633,11 +86383,34 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pebble_Round_5
       objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: next.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: 'next.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1391919156}
+    - target: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+      propertyPath: 'next.Array.data[1]'
+      value: 
+      objectReference: {fileID: 996498137}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+--- !u!114 &5929389724039146060 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7615418318994371318, guid: 78ca5f839f7cec54eb3b51bb953e3856, type: 3}
+  m_PrefabInstance: {fileID: 5929389724039146059}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bc7f4fbd73fb6547a78022b90de9784, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StonePoint
 --- !u!1 &7000000000000000000
 GameObject:
   m_ObjectHideFlags: 0
@@ -86206,3 +86979,7 @@ SceneRoots:
   - {fileID: 248377233}
   - {fileID: 1996818887}
   - {fileID: 953032611}
+  - {fileID: 790429553}
+  - {fileID: 2073320025}
+  - {fileID: 251116429}
+  - {fileID: 122316113}
