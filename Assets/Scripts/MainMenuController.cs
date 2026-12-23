@@ -20,6 +20,11 @@ public class MainMenuController : MonoBehaviour
         SceneManager.LoadScene("FallingTile");
     }
 
+    public void StartTsunami()
+    {
+        SceneManager.LoadScene("Tsunami");
+    }
+
     public void QuitGame()
     {
         Debug.Log("Game quited");
