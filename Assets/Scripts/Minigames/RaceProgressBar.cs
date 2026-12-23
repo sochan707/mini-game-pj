@@ -14,6 +14,7 @@ public class RaceProgressBar : MonoBehaviour
     float finishZ;
     RectTransform waveMarker;
     RectTransform[] blobMarkers;
+    bool[] markerDead;        // true once the X is on the marker
 
     public void Setup(PlayerMovement[] racers, Transform tsunami, Transform finishLine)
     {
@@ -44,12 +45,13 @@ public class RaceProgressBar : MonoBehaviour
         // from the last one down, so the player is drawn on top
         Sprite circle = MakeCircle();
         blobMarkers = new RectTransform[blobs.Length];
+        markerDead = new bool[blobs.Length];
         for (int i = blobs.Length - 1; i >= 0; i--)
         {
             if (i == 0)
             {
                 blobMarkers[i] = NewBox(line, "You", new Vector2(32f, 32f), new Color(0.2f, 0.85f, 0.25f));
-                AddLabel(blobMarkers[i], "YOU");
+                AddLabel(blobMarkers[i], "YOU", -32f, 24f);
             }
             else
             {
@@ -65,10 +67,25 @@ public class RaceProgressBar : MonoBehaviour
 
         for (int i = 0; i < blobs.Length; i++)
         {
-            // a drowned blob leaves the line, so a spectator sees who is left
-            blobMarkers[i].gameObject.SetActive(!blobs[i].IsDead());
-            Place(blobMarkers[i], blobs[i].transform.position.z);
+            // a drowned blob's marker stays where it died, so everyone sees how far it got
+            if (!markerDead[i])
+            {
+                Place(blobMarkers[i], blobs[i].transform.position.z);
+                if (blobs[i].IsDead())
+                {
+                    MarkDead(i);
+                }
+            }
         }
+    }
+
+    void MarkDead(int i)
+    {
+        markerDead[i] = true;
+        blobMarkers[i].GetComponent<Image>().color = new Color(0.3f, 0.3f, 0.3f);
+        AddLabel(blobMarkers[i], "X", 0f, 20f);
+        // just above the wave box: behind the living blobs, but the wave does not cover it
+        blobMarkers[i].SetSiblingIndex(waveMarker.GetSiblingIndex() + 1);
     }
 
     void Place(RectTransform marker, float z)
@@ -109,15 +126,15 @@ public class RaceProgressBar : MonoBehaviour
         return Sprite.Create(texture, new Rect(0f, 0f, Size, Size), new Vector2(0.5f, 0.5f));
     }
 
-    void AddLabel(RectTransform parent, string text)
+    void AddLabel(RectTransform parent, string text, float y, float fontSize)
     {
         GameObject label = new GameObject("Label", typeof(TextMeshProUGUI));
         label.transform.SetParent(parent, false);
         TMP_Text tmp = label.GetComponent<TMP_Text>();
         tmp.text = text;
-        tmp.fontSize = 24f;
+        tmp.fontSize = fontSize;
         tmp.alignment = TextAlignmentOptions.Center;
         tmp.textWrappingMode = TextWrappingModes.NoWrap;
-        label.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, -32f);
+        label.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, y);
     }
 }
