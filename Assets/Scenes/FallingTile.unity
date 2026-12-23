@@ -342,6 +342,7 @@ GameObject:
   m_Component:
   - component: {fileID: 33262101}
   - component: {fileID: 33262100}
+  - component: {fileID: 33262103}
   - component: {fileID: 33262102}
   m_Layer: 0
   m_Name: GameManager
@@ -408,6 +409,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
   pausePanel: {fileID: 323594656}
+--- !u!114 &33262103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 33262099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd92ad803ec743640a1d27c85a525ab4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseMenuExit
 --- !u!4 &38743435 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6397272551906721348, guid: 7b4f5a4a374f401438ba82dce9851d11, type: 3}
@@ -48794,9 +48807,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 33262102}
-        m_TargetAssemblyTypeName: PauseMenu, Assembly-CSharp
-        m_MethodName: ResumeGame
+      - m_Target: {fileID: 33262103}
+        m_TargetAssemblyTypeName: PauseMenuExit, Assembly-CSharp
+        m_MethodName: ReturnToMainMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
