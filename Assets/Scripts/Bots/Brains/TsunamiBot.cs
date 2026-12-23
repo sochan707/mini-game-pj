@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Takes a bot from stone to stone. BotMover walks, this script picks the stone, jumps,
+// Takes a bot from stone to stone. It picks the stone, walks, jumps,
 // pushes the player when in front and dives over the finish line.
 [RequireComponent(typeof(BotMover))]
 [RequireComponent(typeof(PlayerPush))]
@@ -34,6 +34,8 @@ public class TsunamiBot : MonoBehaviour
         movement = GetComponent<PlayerMovement>();
         body = GetComponent<Rigidbody>();
         push = GetComponent<PlayerPush>();
+        // BotMover stops at edges, so this script walks the bot itself
+        mover.enabled = false;
     }
 
     void Start()
@@ -54,7 +56,7 @@ public class TsunamiBot : MonoBehaviour
 
         if (movement.IsDead())
         {
-            mover.Stop();
+            movement.SetMoveInput(Vector3.zero);
             return;
         }
 
@@ -69,7 +71,7 @@ public class TsunamiBot : MonoBehaviour
         {
             GoTo(point.next[Random.Range(0, point.next.Length)]);
         }
-        mover.SetGoal(target);
+        WalkToTarget();
 
         if (canPush)
         {
@@ -137,6 +139,20 @@ public class TsunamiBot : MonoBehaviour
         return toTarget;
     }
 
+    // also steers in the air, so the bot can brake and not fly over the stone
+    void WalkToTarget()
+    {
+        Vector3 toTarget = FlatToTarget();
+        if (toTarget.magnitude < 0.4f)
+        {
+            movement.SetMoveInput(Vector3.zero);
+        }
+        else
+        {
+            movement.SetMoveInput(toTarget.normalized);
+        }
+    }
+
     // never leaves the route to chase. A player already down is left alone, so they can get up
     void PushPlayerInFront()
     {
@@ -189,7 +205,7 @@ public class TsunamiBot : MonoBehaviour
         }
 
         stuckTime = stuckTime + Time.deltaTime;
-        if (stuckTime > 0.2f)
+        if (stuckTime > 0.1f)
         {
             movement.PressJump();
             stuckTime = 0f;
