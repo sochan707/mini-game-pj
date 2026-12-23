@@ -78,6 +78,7 @@ public class ScoreManager : MonoBehaviour
 
         roundQueue = new List<string>(selectedScenes);
         currentRoundIndex = 0;
+        Time.timeScale = 1f;
         SceneManager.LoadScene(roundQueue[currentRoundIndex]);
     }
 
@@ -139,6 +140,7 @@ public class ScoreManager : MonoBehaviour
     {
         if (!string.IsNullOrEmpty(resultsSceneName))
         {
+            Time.timeScale = 1f;
             SceneManager.LoadScene(resultsSceneName);
         }
     }
@@ -174,6 +176,7 @@ public class ScoreManager : MonoBehaviour
         {
             isTieBreakerRound = false;
             currentRoundIndex++;
+            Time.timeScale = 1f;
             SceneManager.LoadScene(roundQueue[currentRoundIndex]);
             return;
         }
@@ -182,6 +185,7 @@ public class ScoreManager : MonoBehaviour
         if (HasTieForFirst() && !string.IsNullOrEmpty(lastPlayedScene))
         {
             isTieBreakerRound = true;
+            Time.timeScale = 1f;
             SceneManager.LoadScene(lastPlayedScene);
         }
     }

@@ -17,6 +17,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/FallingTile.unity
     guid: cb7235df75d2f6d49bfdffb2275de340
+  - enabled: 1
+    path: Assets/Scenes/Results.unity
+    guid: d7990e1351317db4ca219db669e45fe5
+  - enabled: 1
+    path: Assets/Scenes/Lobby.unity
+    guid: 0102a27a9d778d14fa1f073d6d807f43
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
