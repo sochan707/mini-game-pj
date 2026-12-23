@@ -17,7 +17,8 @@ public class MainMenuController : MonoBehaviour
 
     public void StartGame()
     {
-        SceneManager.LoadScene("FallingTile");
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("Lobby");
     }
 
     public void QuitGame()
