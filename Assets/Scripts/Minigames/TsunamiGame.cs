@@ -15,7 +15,6 @@ public class TsunamiGame : MonoBehaviour
     [SerializeField] float behindWave = 8f;       // this far behind the wave = out
     [SerializeField] GameObject fastForwardButton;
     [SerializeField] TMP_Text fastForwardText;
-    [SerializeField] float drownedTextTime = 2f;  // then it hides, so it does not cover the race
 
     PlayerKeyboardInput playerInput;
     bool matchOver;
@@ -23,7 +22,6 @@ public class TsunamiGame : MonoBehaviour
     float resultLeft;
     bool spectating;
     bool fastForward;
-    float drownedTextLeft;
 
     void Start()
     {
@@ -91,16 +89,6 @@ public class TsunamiGame : MonoBehaviour
         {
             spectating = true;
             fastForwardButton.SetActive(true);
-            drownedTextLeft = drownedTextTime;
-            ShowMessage("You drowned!");
-        }
-        else if (drownedTextLeft > 0f)
-        {
-            drownedTextLeft = drownedTextLeft - Mathf.Min(Time.unscaledDeltaTime, 0.1f);
-            if (drownedTextLeft <= 0f)
-            {
-                messageText.gameObject.SetActive(false);
-            }
         }
 
         // set the speed every frame, because PauseMenu.ResumeGame puts it back to 1
@@ -182,6 +170,8 @@ public class TsunamiGame : MonoBehaviour
     {
         // the camera script switches this object off after the countdown
         messageText.gameObject.SetActive(true);
+        // the box is made for one big digit, so words broke onto two uneven lines
+        messageText.textWrappingMode = TextWrappingModes.NoWrap;
         messageText.text = message;
     }
 }
