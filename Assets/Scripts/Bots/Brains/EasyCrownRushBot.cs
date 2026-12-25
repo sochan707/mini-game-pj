@@ -1,27 +1,28 @@
 using UnityEngine;
 
-// Crown Rush bot. Goes for the free crown, chases the wearer or runs away with the crown.
-// Jumps low things and walks around tall ones.
+// Easy Crown Rush bot. Goes for the free crown, chases and pushes the wearer, runs away with it.
+// Easy to beat: slow to think, walk and push, and it never dives.
 [RequireComponent(typeof(BotMover))]
 [RequireComponent(typeof(CrownHolder))]
 [RequireComponent(typeof(PlayerPush))]
-public class CrownRushBot : MonoBehaviour
+public class EasyCrownRushBot : MonoBehaviour
 {
     [SerializeField] Crown crown;
     [SerializeField] Transform crownPoint;      // empty object on the crown, the spot bots walk to
-    [SerializeField] float thinkTime = 0.2f;
-    [SerializeField] float minStartDelay = 0.5f;
-    [SerializeField] float maxStartDelay = 1.5f;
+    [SerializeField] float thinkTime;           // these three are set in Awake
+    [SerializeField] float minStartDelay;
+    [SerializeField] float maxStartDelay;
     [SerializeField] float lookAhead = 1.5f;    // how far in front we look for things in the way
     [SerializeField] float jumpHeight = 1.5f;   // lower than this above the feet = jump over it
     [SerializeField] PlayerMovement[] blobs;    // all four blobs, the bot skips itself
     [SerializeField] float pushRange = 2.2f;
-    [SerializeField] float diveMin = 2.6f;      // closer than this a push is better
-    [SerializeField] float diveMax = 6f;
-    [SerializeField] float minDiveWait = 1.5f;
-    [SerializeField] float maxDiveWait = 4f;
     [SerializeField] float escapeDistance = 4f; // how far ahead it picks a spot to run to
     [SerializeField] float edgeMargin = 5f;     // a push slides a blob about this far
+
+    float walkScale = 0.75f;     // share of walk speed, the player walks at 1
+    float crownWalkScale = 0.6f; // slower with the crown, so the player and other bots can catch it
+    float pushDelay = 0.6f;     // the wearer has to stay in front this long before a push
+    float pushRest = 4f;        // and after a push the bot waits this long for the next
 
     PlayerMovement movement;
     BotMover mover;
@@ -35,7 +36,8 @@ public class CrownRushBot : MonoBehaviour
     float startDelay;
     float waited;
     float stuckTime;
-    float nextDiveTry;
+    float inFrontTime;
+    float nextPushTime;
     float turnSide = 1f;    // 1 = try turning right first, -1 = left
     int solidMask;
 
@@ -44,6 +46,11 @@ public class CrownRushBot : MonoBehaviour
 
     void Awake()
     {
+        // Easy values. Set here because the scene still has the old ones saved
+        thinkTime = 0.7f;
+        minStartDelay = 1.5f;
+        maxStartDelay = 2.5f;
+
         movement = GetComponent<PlayerMovement>();
         body = GetComponent<Rigidbody>();
         bodyCollider = GetComponent<Collider>();
@@ -95,9 +102,8 @@ public class CrownRushBot : MonoBehaviour
             Think();
         }
         Walk();
-        // every frame, so a chance is not missed between two thinks
-        PushInFront();
-        TryDive();
+        // every frame, so the push timer counts right
+        PushWearer();
     }
 
     void Think()
@@ -192,7 +198,8 @@ public class CrownRushBot : MonoBehaviour
         float distance = Mathf.Min(lookAhead, toGoal.magnitude);
         bool blocked = IsBlocked(direction, distance, 0.2f);
 
-        if (blocked && !IsBlocked(direction, distance, jumpHeight))
+        // jump only when there is sand to land on, a jump goes about 6
+        if (blocked && !IsBlocked(direction, distance, jumpHeight) && HasGroundBelow(transform.position + direction * 6f))
         {
             movement.SetMoveInput(direction);
             movement.PressJump();
@@ -204,61 +211,35 @@ public class CrownRushBot : MonoBehaviour
             direction = FindWayAround(direction);
         }
 
-        movement.SetMoveInput(direction);
+        // slower than the player. Jumps above keep full speed, so they still clear things
+        if (crown.Holder == myHolder)
+        {
+            movement.SetMoveInput(direction * crownWalkScale);
+        }
+        else
+        {
+            movement.SetMoveInput(direction * walkScale);
+        }
         JumpWhenStuck();
     }
 
-    void PushInFront()
+    // only the blob with the crown is worth a push
+    void PushWearer()
     {
         CrownHolder wearer = crown.Holder;
 
-        for (int i = 0; i < blobs.Length; i++)
+        if (wearer == null || wearer == myHolder || !mover.IsInFront(wearer.transform.position, pushRange))
         {
-            if (blobs[i] == null || blobs[i] == movement || blobs[i].IsDead() || blobs[i].IsKnockedDown())
-            {
-                continue;
-            }
-            // when another blob wears the crown, only that one is worth a push
-            if (wearer != null && wearer != myHolder && blobs[i].gameObject != wearer.gameObject)
-            {
-                continue;
-            }
-            if (mover.IsInFront(blobs[i].transform.position, pushRange))
-            {
-                push.TryPush();
-                return;
-            }
-        }
-    }
-
-    // dives at the crown or its wearer when lined up
-    void TryDive()
-    {
-        // never with the crown on: lying down after a dive makes an easy target
-        if (crown.Holder == myHolder || Time.time < nextDiveTry || !movement.CanControl() || !movement.IsGrounded())
-        {
+            inFrontTime = 0f;
             return;
         }
 
-        Vector3 toGoal = goal - transform.position;
-        toGoal.y = 0f;
-        float distance = toGoal.magnitude;
-        if (distance < diveMin || distance > diveMax || Vector3.Angle(transform.forward, toGoal) > 12f)
+        inFrontTime = inFrontTime + Time.deltaTime;
+        if (inFrontTime >= pushDelay && Time.time >= nextPushTime && movement.CanControl())
         {
-            return;
+            push.TryPush();
+            nextPushTime = Time.time + pushRest;
         }
-
-        // a dive flies about 5.5 and then slides about 5 more, both must end on sand
-        if (!HasGroundBelow(transform.position + transform.forward * 5.5f)
-            || !HasGroundBelow(transform.position + transform.forward * 10.5f)
-            || IsBlocked(transform.forward, distance, 0.2f))
-        {
-            return;
-        }
-
-        movement.PressDive();
-        // a random wait, so the three bots do not dive together every time
-        nextDiveTry = Time.time + Random.Range(minDiveWait, maxDiveWait);
     }
 
     // something solid in the way, checked from this height above the feet and up
