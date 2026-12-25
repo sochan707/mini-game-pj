@@ -2036,6 +2036,16 @@ MonoBehaviour:
   maxStartDelay: 1.5
   lookAhead: 1.5
   jumpHeight: 1.5
+  blobs:
+  - {fileID: 2020735612}
+  - {fileID: 1956546631}
+  - {fileID: 2120226463}
+  - {fileID: 672644370}
+  pushRange: 2.2
+  diveMin: 2.6
+  diveMax: 6
+  minDiveWait: 1.5
+  maxDiveWait: 4
 --- !u!114 &672644365
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2051,6 +2061,17 @@ MonoBehaviour:
   crown: {fileID: 1349819240}
   body: {fileID: 869848384}
   timerCamera: {fileID: 1619879023}
+--- !u!114 &672644370 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 430052702251387350, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+  m_PrefabInstance: {fileID: 672644362}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 672644363}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 851f758bdd2d86a438c40efd0e34abf8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMove
 --- !u!4 &692484942 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 347380895768316319, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
@@ -5371,6 +5392,16 @@ MonoBehaviour:
   maxStartDelay: 1.5
   lookAhead: 1.5
   jumpHeight: 1.5
+  blobs:
+  - {fileID: 2020735612}
+  - {fileID: 1956546631}
+  - {fileID: 2120226463}
+  - {fileID: 672644370}
+  pushRange: 2.2
+  diveMin: 2.6
+  diveMax: 6
+  minDiveWait: 1.5
+  maxDiveWait: 4
 --- !u!114 &1956546626
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5386,6 +5417,17 @@ MonoBehaviour:
   crown: {fileID: 1349819240}
   body: {fileID: 692484942}
   timerCamera: {fileID: 1619879023}
+--- !u!114 &1956546631 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 430052702251387350, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+  m_PrefabInstance: {fileID: 1956546623}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1956546624}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 851f758bdd2d86a438c40efd0e34abf8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMove
 --- !u!4 &1969568598 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8056737167881468028, guid: b9ed53737ee3a834b8c529f1091ed57d, type: 3}
@@ -5747,6 +5789,17 @@ MonoBehaviour:
   crown: {fileID: 1349819240}
   body: {fileID: 2020735604}
   timerCamera: {fileID: 1619879023}
+--- !u!114 &2020735612 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2787462580937140572, guid: b53046ad3f1a4144ca45b1d6a47af677, type: 3}
+  m_PrefabInstance: {fileID: 2020735603}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2020735605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 851f758bdd2d86a438c40efd0e34abf8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMove
 --- !u!1001 &2025954904
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6052,6 +6105,16 @@ MonoBehaviour:
   maxStartDelay: 1.5
   lookAhead: 1.5
   jumpHeight: 1.5
+  blobs:
+  - {fileID: 2020735612}
+  - {fileID: 1956546631}
+  - {fileID: 2120226463}
+  - {fileID: 672644370}
+  pushRange: 2.2
+  diveMin: 2.6
+  diveMax: 6
+  minDiveWait: 1.5
+  maxDiveWait: 4
 --- !u!114 &2120226458
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6067,6 +6130,17 @@ MonoBehaviour:
   crown: {fileID: 1349819240}
   body: {fileID: 217572949}
   timerCamera: {fileID: 1619879023}
+--- !u!114 &2120226463 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 430052702251387350, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+  m_PrefabInstance: {fileID: 2120226455}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2120226456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 851f758bdd2d86a438c40efd0e34abf8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMove
 --- !u!4 &2120897543 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8056737167881468028, guid: b9ed53737ee3a834b8c529f1091ed57d, type: 3}

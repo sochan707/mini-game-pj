@@ -1,8 +1,10 @@
 using UnityEngine;
 
-// Crown Rush bot. Walks to the free crown, jumps low things and walks around tall ones.
+// Crown Rush bot. Goes for the free crown or chases the wearer, with push and dive.
+// Jumps low things and walks around tall ones.
 [RequireComponent(typeof(BotMover))]
 [RequireComponent(typeof(CrownHolder))]
+[RequireComponent(typeof(PlayerPush))]
 public class CrownRushBot : MonoBehaviour
 {
     [SerializeField] Crown crown;
@@ -12,8 +14,17 @@ public class CrownRushBot : MonoBehaviour
     [SerializeField] float maxStartDelay = 1.5f;
     [SerializeField] float lookAhead = 1.5f;    // how far in front we look for things in the way
     [SerializeField] float jumpHeight = 1.5f;   // lower than this above the feet = jump over it
+    [SerializeField] PlayerMovement[] blobs;    // all four blobs, the bot skips itself
+    [SerializeField] float pushRange = 2.2f;
+    [SerializeField] float diveMin = 2.6f;      // closer than this a push is better
+    [SerializeField] float diveMax = 6f;
+    [SerializeField] float minDiveWait = 1.5f;
+    [SerializeField] float maxDiveWait = 4f;
 
     PlayerMovement movement;
+    BotMover mover;
+    PlayerPush push;
+    CrownHolder myHolder;
     Rigidbody body;
     Collider bodyCollider;
     Vector3 goal;
@@ -22,6 +33,7 @@ public class CrownRushBot : MonoBehaviour
     float startDelay;
     float waited;
     float stuckTime;
+    float nextDiveTry;
     float turnSide = 1f;    // 1 = try turning right first, -1 = left
     int solidMask;
 
@@ -33,8 +45,11 @@ public class CrownRushBot : MonoBehaviour
         movement = GetComponent<PlayerMovement>();
         body = GetComponent<Rigidbody>();
         bodyCollider = GetComponent<Collider>();
+        push = GetComponent<PlayerPush>();
+        myHolder = GetComponent<CrownHolder>();
         // BotMover was made for small blobs on tiles, so this script walks the bot itself
-        GetComponent<BotMover>().enabled = false;
+        mover = GetComponent<BotMover>();
+        mover.enabled = false;
         // other blobs are not walls, so the checks leave them out
         solidMask = ~LayerMask.GetMask("Player");
     }
@@ -77,12 +92,25 @@ public class CrownRushBot : MonoBehaviour
             Think();
         }
         Walk();
+        // every frame, so a chance is not missed between two thinks
+        PushInFront();
+        TryDive();
     }
 
     void Think()
     {
-        hasGoal = crown.Holder == null;
-        goal = crownPoint.position;
+        CrownHolder wearer = crown.Holder;
+        // with the crown on its own head the bot just stands. Running away comes next
+        hasGoal = wearer != myHolder;
+
+        if (wearer == null)
+        {
+            goal = crownPoint.position;
+        }
+        else
+        {
+            goal = wearer.transform.position;
+        }
     }
 
     void Walk()
@@ -123,6 +151,58 @@ public class CrownRushBot : MonoBehaviour
         JumpWhenStuck();
     }
 
+    void PushInFront()
+    {
+        CrownHolder wearer = crown.Holder;
+
+        for (int i = 0; i < blobs.Length; i++)
+        {
+            if (blobs[i] == null || blobs[i] == movement || blobs[i].IsDead() || blobs[i].IsKnockedDown())
+            {
+                continue;
+            }
+            // when another blob wears the crown, only that one is worth a push
+            if (wearer != null && wearer != myHolder && blobs[i].gameObject != wearer.gameObject)
+            {
+                continue;
+            }
+            if (mover.IsInFront(blobs[i].transform.position, pushRange))
+            {
+                push.TryPush();
+                return;
+            }
+        }
+    }
+
+    // dives at the crown or its wearer when lined up
+    void TryDive()
+    {
+        if (!hasGoal || Time.time < nextDiveTry || !movement.CanControl() || !movement.IsGrounded())
+        {
+            return;
+        }
+
+        Vector3 toGoal = goal - transform.position;
+        toGoal.y = 0f;
+        float distance = toGoal.magnitude;
+        if (distance < diveMin || distance > diveMax || Vector3.Angle(transform.forward, toGoal) > 12f)
+        {
+            return;
+        }
+
+        // a dive flies about 5.5 and then slides about 5 more, both must end on sand
+        if (!HasGroundBelow(transform.position + transform.forward * 5.5f)
+            || !HasGroundBelow(transform.position + transform.forward * 10.5f)
+            || IsBlocked(transform.forward, distance, 0.2f))
+        {
+            return;
+        }
+
+        movement.PressDive();
+        // a random wait, so the three bots do not dive together every time
+        nextDiveTry = Time.time + Random.Range(minDiveWait, maxDiveWait);
+    }
+
     // something solid in the way, checked from this height above the feet and up
     bool IsBlocked(Vector3 direction, float distance, float height)
     {
@@ -134,13 +214,17 @@ public class CrownRushBot : MonoBehaviour
         return Physics.SphereCast(origin, radius, direction, out hit, distance, solidMask, QueryTriggerInteraction.Ignore);
     }
 
-    // the water has no collider, so nothing under the spot means water
     bool HasGroundAhead(Vector3 direction)
     {
-        Vector3 ahead = transform.position + direction * (bodyCollider.bounds.extents.x + 0.5f);
+        return HasGroundBelow(transform.position + direction * (bodyCollider.bounds.extents.x + 0.5f));
+    }
+
+    // the water has no collider, so nothing under the spot means water
+    bool HasGroundBelow(Vector3 spot)
+    {
         // long enough to still see the sand while standing on top of something
         float down = bodyCollider.bounds.extents.y + 3f;
-        return Physics.Raycast(ahead, Vector3.down, down, solidMask, QueryTriggerInteraction.Ignore);
+        return Physics.Raycast(spot, Vector3.down, down, solidMask, QueryTriggerInteraction.Ignore);
     }
 
     // tries every turn on one side before the other, so the bot does not wiggle left and right
