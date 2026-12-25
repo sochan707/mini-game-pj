@@ -30,6 +30,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float knockbackUp = 2.5f;    // small hop so we leave the ground
     [SerializeField] float stunFriction = 8f;     // how quickly the slide stops
     [SerializeField] float recoverTime = 0.5f;    // time to get back up
+    [SerializeField] bool ignoreHitsWhileDown;    // on in Crown Rush, so nobody is kept down forever
 
     [Header("Drowning")]
     [SerializeField] float fallY = -1f;           // below this height we are in the water
@@ -104,6 +105,12 @@ public class PlayerMovement : MonoBehaviour
     public bool IsStunned()
     {
         return !dead && !downFromDive && Time.time < downUntil;
+    }
+
+    // true from the hit until back on the feet. Lying after our own dive does not count
+    public bool IsKnockedDown()
+    {
+        return !dead && !downFromDive && Time.time < recoverUntil;
     }
 
     public bool IsLying()
@@ -268,7 +275,7 @@ public class PlayerMovement : MonoBehaviour
     // Called by anything that pushes us: another player, a wall, the tsunami...
     public void Knockback(Vector3 direction, float force, float stunTime)
     {
-        if (dead)
+        if (dead || (ignoreHitsWhileDown && IsKnockedDown()))
         {
             return;
         }

@@ -9,7 +9,7 @@ using UnityEngine.TestTools;
 public class CrownTests
 {
     [UnityTest]
-    public IEnumerator PickupStealAndRespawn()
+    public IEnumerator PickupDropAndRespawn()
     {
         yield return new EnterPlayMode();
         EditorSceneManager.LoadSceneInPlayMode(
@@ -23,7 +23,7 @@ public class CrownTests
             bots[i].gameObject.SetActive(false);
         }
 
-        // One physics step per rendered frame makes contact and cooldown timing repeatable.
+        // One physics step per rendered frame makes contact and knock timing repeatable.
         Time.timeScale = 1f;
         Time.captureDeltaTime = Time.fixedDeltaTime;
         var player = GameObject.Find("Player").GetComponent<CrownHolder>();
@@ -60,43 +60,43 @@ public class CrownTests
         Assert.IsFalse(crown.GetComponent<SphereCollider>().enabled);
         Assert.AreEqual(player.Body.TransformPoint(Vector3.up), crown.transform.position);
 
+        // bumping the wearer no longer takes the crown
         movement.SetMoveInput(dummy.transform.position - player.transform.position);
-        for (float end = Time.time + 1.5f; !rival.HasCrown && Time.time < end;) yield return null;
-        Assert.AreSame(rival, crown.Holder);
-        Assert.IsFalse(player.HasCrown);
+        for (float end = Time.time + 1.5f; Time.time < end;) yield return null;
+        Assert.AreSame(player, crown.Holder);
+        Assert.AreEqual(0, rival.HoldingTime);
+        movement.SetMoveInput(Vector3.zero);
+        dummy.SetActive(false);
+
+        // a knock drops it on the sand near the wearer
+        var serialized = new UnityEditor.SerializedObject(movement);
+        serialized.FindProperty("ignoreHitsWhileDown").boolValue = true;
+        serialized.ApplyModifiedPropertiesWithoutUndo();
+        float knockedAt = Time.time;
+        movement.Knockback(Vector3.left, 9f, 0.6f);
+        yield return null;
+        yield return null;
+        Assert.IsNull(crown.Holder);
+        Assert.IsTrue(crown.GetComponent<SphereCollider>().enabled);
+        Assert.Greater(Vector3.Distance(center, crown.transform.position), 0.5f);
         float score = player.HoldingTime;
         Assert.Greater(score, 0);
-        string frozen = timer.text;
-        Assert.AreNotEqual("0.0s", frozen);
 
-        // Leave, then make a new contact inside the cooldown and stay pressed against the dummy.
-        movement.SetMoveInput(Vector3.zero);
+        // a knocked blob cannot take it, even lying right on it
+        rb.position = new Vector3(crown.transform.position.x, rb.position.y, crown.transform.position.z);
         rb.linearVelocity = Vector3.zero;
-        rb.position = dummy.transform.position + Vector3.left * 3f;
-        for (float end = Time.time + 0.1f; Time.time < end;) yield return null;
-        Assert.Greater(Vector3.Distance(rb.position, dummy.transform.position), 2.1f);
-        movement.SetMoveInput(Vector3.right);
-        for (float end = Time.time + 0.5f; Time.time < end;) yield return null;
-        Assert.Less(Vector3.Distance(rb.position, dummy.transform.position), 2.05f);
-        Assert.AreSame(rival, crown.Holder);
-        for (float end = Time.time + 0.7f; Time.time < end;) yield return null;
-        Assert.AreSame(rival, crown.Holder);
+        for (float end = Time.time + 0.2f; Time.time < end;) yield return null;
+        Assert.IsNull(crown.Holder);
         Assert.AreEqual(score, player.HoldingTime);
-        Assert.AreEqual(frozen, timer.text);
-        Assert.Greater(rival.HoldingTime, 1f);
 
-        // Only a fresh contact after the cooldown can take it back.
-        movement.SetMoveInput(Vector3.left);
-        for (float end = Time.time + 0.3f; Time.time < end;) yield return null;
-        Assert.Greater(Vector3.Distance(rb.position, dummy.transform.position), 2.1f);
-        movement.SetMoveInput(Vector3.right);
-        for (float end = Time.time + 1f; !player.HasCrown && Time.time < end;) yield return null;
+        // a second hit while down is ignored, so it gets up on time and takes it without moving
+        for (float end = knockedAt + 0.5f; Time.time < end;) yield return null;
+        movement.Knockback(Vector3.left, 9f, 0.6f);
+        for (float end = knockedAt + 1.3f; Time.time < end;) yield return null;
+        Assert.IsFalse(movement.IsKnockedDown());
         Assert.AreSame(player, crown.Holder);
-        movement.SetMoveInput(Vector3.zero);
-        float rivalScore = rival.HoldingTime;
         for (float end = Time.time + 0.3f; Time.time < end;) yield return null;
         Assert.Greater(player.HoldingTime, score);
-        Assert.AreEqual(rivalScore, rival.HoldingTime);
 
         // Drop the current holder below the water line, then wait for the real respawn.
         rb.position = new Vector3(50, -3, 0);

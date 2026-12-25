@@ -1929,6 +1929,14 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 430052702251387350, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: divePushStun
+      value: 1.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 430052702251387350, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: ignoreHitsWhileDown
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 430052702251387350, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
       propertyPath: respawnAfterDrowning
       value: 1
       objectReference: {fileID: 0}
@@ -1987,6 +1995,10 @@ PrefabInstance:
     - target: {fileID: 1194994144849705436, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
       propertyPath: m_Name
       value: Bot3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3660630350482131180, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: pushStun
+      value: 1.7
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 1072152392280497827, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
@@ -3413,7 +3425,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7c9ddc6db20e4443b4656f10f258e6e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Crown
-  stealCooldown: 1
+  dropDistance: 3
 --- !u!114 &1349819241
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5252,6 +5264,14 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 430052702251387350, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: divePushStun
+      value: 1.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 430052702251387350, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: ignoreHitsWhileDown
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 430052702251387350, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
       propertyPath: respawnAfterDrowning
       value: 1
       objectReference: {fileID: 0}
@@ -5310,6 +5330,10 @@ PrefabInstance:
     - target: {fileID: 1194994144849705436, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
       propertyPath: m_Name
       value: Bot1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3660630350482131180, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: pushStun
+      value: 1.7
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 1072152392280497827, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
@@ -5594,6 +5618,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1267199508565452902, guid: b53046ad3f1a4144ca45b1d6a47af677, type: 3}
+      propertyPath: pushStun
+      value: 1.7
+      objectReference: {fileID: 0}
     - target: {fileID: 2787462580937140572, guid: b53046ad3f1a4144ca45b1d6a47af677, type: 3}
       propertyPath: fallY
       value: 2
@@ -5603,8 +5631,16 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2787462580937140572, guid: b53046ad3f1a4144ca45b1d6a47af677, type: 3}
+      propertyPath: divePushStun
+      value: 1.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2787462580937140572, guid: b53046ad3f1a4144ca45b1d6a47af677, type: 3}
       propertyPath: loseGameOnDeath
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2787462580937140572, guid: b53046ad3f1a4144ca45b1d6a47af677, type: 3}
+      propertyPath: ignoreHitsWhileDown
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2787462580937140572, guid: b53046ad3f1a4144ca45b1d6a47af677, type: 3}
       propertyPath: respawnAfterDrowing
@@ -5909,6 +5945,14 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 430052702251387350, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: divePushStun
+      value: 1.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 430052702251387350, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: ignoreHitsWhileDown
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 430052702251387350, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
       propertyPath: respawnAfterDrowning
       value: 1
       objectReference: {fileID: 0}
@@ -5967,6 +6011,10 @@ PrefabInstance:
     - target: {fileID: 1194994144849705436, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
       propertyPath: m_Name
       value: Bot2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3660630350482131180, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+      propertyPath: pushStun
+      value: 1.7
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 1072152392280497827, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
