@@ -583,6 +583,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6397272551906721348, guid: 7b4f5a4a374f401438ba82dce9851d11, type: 3}
   m_PrefabInstance: {fileID: 130144328}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &217572949 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 347380895768316319, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+  m_PrefabInstance: {fileID: 2120226455}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &233251854
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2032,12 +2037,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrownHolder
   crown: {fileID: 1349819240}
-  body: {fileID: 672644366}
+  body: {fileID: 869848384}
   timerCamera: {fileID: 1619879023}
---- !u!4 &672644366 stripped
+--- !u!4 &692484942 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: 4219234761344148558, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
-  m_PrefabInstance: {fileID: 672644362}
+  m_CorrespondingSourceObject: {fileID: 347380895768316319, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+  m_PrefabInstance: {fileID: 1956546623}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &720705167
 PrefabInstance:
@@ -2629,6 +2634,11 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!4 &869848384 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 347380895768316319, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
+  m_PrefabInstance: {fileID: 672644362}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &895754922
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5350,13 +5360,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrownHolder
   crown: {fileID: 1349819240}
-  body: {fileID: 1956546627}
+  body: {fileID: 692484942}
   timerCamera: {fileID: 1619879023}
---- !u!4 &1956546627 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4219234761344148558, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
-  m_PrefabInstance: {fileID: 1956546623}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1969568598 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8056737167881468028, guid: b9ed53737ee3a834b8c529f1091ed57d, type: 3}
@@ -6012,13 +6017,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrownHolder
   crown: {fileID: 1349819240}
-  body: {fileID: 2120226459}
+  body: {fileID: 217572949}
   timerCamera: {fileID: 1619879023}
---- !u!4 &2120226459 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4219234761344148558, guid: bc0bd55b71938cb4cbaa3c4819793083, type: 3}
-  m_PrefabInstance: {fileID: 2120226455}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &2120897543 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8056737167881468028, guid: b9ed53737ee3a834b8c529f1091ed57d, type: 3}
