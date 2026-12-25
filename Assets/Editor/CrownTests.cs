@@ -133,6 +133,105 @@ public class CrownTests
         Assert.IsTrue(timer.enabled);
     }
 
+    [UnityTest]
+    public IEnumerator OnlyTheCrownGivesSpeedBoost()
+    {
+        yield return new EnterPlayMode();
+        EditorSceneManager.LoadSceneInPlayMode(
+            "Assets/Scenes/Crownrush.unity", new LoadSceneParameters(LoadSceneMode.Single));
+        yield return null;
+
+        var bots = Object.FindObjectsByType<CrownRushBot>(FindObjectsSortMode.None);
+        for (int i = 0; i < bots.Length; i++)
+        {
+            bots[i].gameObject.SetActive(false);
+        }
+
+        Time.timeScale = 1f;
+        Time.captureDeltaTime = Time.fixedDeltaTime;
+        var player = GameObject.Find("Player");
+        var dummy = System.Array.Find(SceneManager.GetActiveScene().GetRootGameObjects(),
+            go => go.name == "Crown Test Dummy");
+        dummy.SetActive(true);
+        player.GetComponent<PlayerKeyboardInput>().enabled = false;
+        var movement = player.GetComponent<PlayerMovement>();
+        var push = player.GetComponent<PlayerPush>();
+        var rb = player.GetComponent<Rigidbody>();
+        var victim = dummy.GetComponent<PlayerMovement>();
+        var victimBody = dummy.GetComponent<Rigidbody>();
+        var serialized = new UnityEditor.SerializedObject(victim);
+        serialized.FindProperty("ignoreHitsWhileDown").boolValue = true;
+        serialized.ApplyModifiedPropertiesWithoutUndo();
+        var crown = Object.FindFirstObjectByType<Crown>();
+        var center = crown.transform.position;
+        for (float end = Time.time + 0.6f; Time.time < end;) yield return null;
+        Vector3 away = rb.position - center;
+        away.y = 0f;
+        away.Normalize();
+
+        // normal speed before anything happens
+        movement.SetMoveInput(away);
+        for (float end = Time.time + 0.5f; Time.time < end;) yield return null;
+        Assert.AreEqual(6f, FlatSpeed(rb), 0.2f);
+
+        // picking up the crown makes us faster
+        movement.SetMoveInput(center - rb.position);
+        for (float end = Time.time + 2f; crown.Holder == null && Time.time < end;) yield return null;
+        Assert.IsNotNull(crown.Holder);
+        movement.SetMoveInput(Vector3.zero);
+        for (float end = Time.time + 0.3f; Time.time < end;) yield return null;
+        movement.SetMoveInput(away);
+        for (float end = Time.time + 0.4f; Time.time < end;) yield return null;
+        Assert.AreEqual(7.8f, FlatSpeed(rb), 0.2f);
+        movement.SetMoveInput(Vector3.zero);
+
+        // and it wears off
+        for (float end = Time.time + 2f; Time.time < end;) yield return null;
+        movement.SetMoveInput(away);
+        for (float end = Time.time + 0.4f; Time.time < end;) yield return null;
+        Assert.AreEqual(6f, FlatSpeed(rb), 0.2f);
+        movement.SetMoveInput(Vector3.zero);
+
+        Vector3 spot = victimBody.position;
+        // knocking a blob over with a push gives nothing
+        Place(rb, spot + Vector3.left * 2.2f);
+        for (float end = Time.time + 0.1f; Time.time < end;) yield return null;
+        push.TryPush();
+        Assert.IsTrue(victim.IsKnockedDown());
+        movement.SetMoveInput(Vector3.left);
+        for (float end = Time.time + 0.5f; Time.time < end;) yield return null;
+        Assert.AreEqual(6f, FlatSpeed(rb), 0.2f);
+        movement.SetMoveInput(Vector3.zero);
+
+        // neither does a dive
+        for (float end = Time.time + 3f; Time.time < end;) yield return null;
+        Place(victimBody, spot);
+        Place(rb, spot + Vector3.left * 3f);
+        for (float end = Time.time + 0.1f; Time.time < end;) yield return null;
+        movement.PressDive();
+        for (float end = Time.time + 0.6f; !victim.IsKnockedDown() && Time.time < end;) yield return null;
+        Assert.IsTrue(victim.IsKnockedDown());
+        for (float end = Time.time + 1.6f; !movement.CanControl() && Time.time < end;) yield return null;
+        movement.SetMoveInput(Vector3.left);
+        for (float end = Time.time + 0.35f; Time.time < end;) yield return null;
+        Assert.AreEqual(6f, FlatSpeed(rb), 0.2f);
+    }
+
+    static float FlatSpeed(Rigidbody body)
+    {
+        Vector3 velocity = body.linearVelocity;
+        velocity.y = 0f;
+        return velocity.magnitude;
+    }
+
+    // moves a blob and turns it to face right, standing still
+    static void Place(Rigidbody body, Vector3 position)
+    {
+        body.position = position;
+        body.rotation = Quaternion.LookRotation(Vector3.right);
+        body.linearVelocity = Vector3.zero;
+    }
+
     [UnityTearDown]
     public IEnumerator ExitScene()
     {

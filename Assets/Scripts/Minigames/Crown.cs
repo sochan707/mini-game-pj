@@ -44,6 +44,7 @@ public class Crown : MonoBehaviour
         pickup.enabled = false;
         floatAndSpin.enabled = false;
         Holder = player;
+        player.GetComponent<PlayerMovement>().Boost();
     }
 
     void LateUpdate()

@@ -33,6 +33,10 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] bool ignoreHitsWhileDown;    // on in Crown Rush, so nobody is kept down forever
     [SerializeField] float safeTime = 1f;         // with the box above on, no hits for this long after getting up
 
+    [Header("Speed boost, Crown Rush only")]
+    [SerializeField] float boostScale = 1.3f;     // walk speed times this
+    [SerializeField] float boostTime = 2f;
+
     [Header("Drowning")]
     [SerializeField] float fallY = -1f;           // below this height we are in the water
     [SerializeField] float drownTime = 1.5f;      // length of the drown animation
@@ -59,6 +63,7 @@ public class PlayerMovement : MonoBehaviour
     float downUntil;        // we are on the ground until this time
     float recoverUntil;     // we are getting back up until this time
     float safeUntil;        // no new knock before this time, when ignoreHitsWhileDown is on
+    float boostUntil;       // we walk faster until this time
     bool dead;
     bool outOfRound; // drowned and did not respawn, will be switch off after doing the minigame
 
@@ -251,7 +256,12 @@ public class PlayerMovement : MonoBehaviour
         }
 
         Vector3 horizontal = new Vector3(velocity.x, 0f, velocity.z);
-        horizontal = Vector3.MoveTowards(horizontal, moveInput * speed, rate * Time.fixedDeltaTime);
+        float walkSpeed = speed;
+        if (Time.time < boostUntil)
+        {
+            walkSpeed = speed * boostScale;
+        }
+        horizontal = Vector3.MoveTowards(horizontal, moveInput * walkSpeed, rate * Time.fixedDeltaTime);
         return new Vector3(horizontal.x, velocity.y, horizontal.z);
     }
 
@@ -270,6 +280,14 @@ public class PlayerMovement : MonoBehaviour
         downFromDive = fromDive;
         downUntil = Time.time + duration;
         recoverUntil = downUntil + recoverTime;
+    }
+
+    // ---------- speed boost ----------
+
+    // for picking up the crown. A new boost restarts the time
+    public void Boost()
+    {
+        boostUntil = Time.time + boostTime;
     }
 
     // ---------- being hit ----------
@@ -318,6 +336,7 @@ public class PlayerMovement : MonoBehaviour
         downUntil = 0f;
         recoverUntil = 0f;
         safeUntil = 0f;
+        boostUntil = 0f;
         Invoke(nameof(AfterDrowning), drownTime);
 
         // a blob that is out for good is switched off later, so it stops costing time
