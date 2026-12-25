@@ -5261,9 +5261,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CrownRushRoundManager
   holders:
   - {fileID: 2020735606}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 1956546626}
+  - {fileID: 2120226458}
+  - {fileID: 672644365}
   roundDurationSeconds: 180
   timerText: {fileID: 0}
   resultsDelaySeconds: 1.5
