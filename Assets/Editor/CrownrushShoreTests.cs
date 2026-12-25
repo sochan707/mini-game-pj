@@ -14,6 +14,12 @@ public class CrownrushShoreTests
         EditorSceneManager.LoadSceneInPlayMode(
             "Assets/Scenes/Crownrush.unity", new LoadSceneParameters(LoadSceneMode.Single));
         yield return null;
+        // the bots would take the crown first, so they sit this test out
+        var bots = Object.FindObjectsByType<CrownRushBot>(FindObjectsSortMode.None);
+        for (int i = 0; i < bots.Length; i++)
+        {
+            bots[i].gameObject.SetActive(false);
+        }
         Time.timeScale = 1f;
         Time.captureDeltaTime = Time.fixedDeltaTime;
 
