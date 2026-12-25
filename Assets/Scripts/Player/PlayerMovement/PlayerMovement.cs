@@ -31,6 +31,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float stunFriction = 8f;     // how quickly the slide stops
     [SerializeField] float recoverTime = 0.5f;    // time to get back up
     [SerializeField] bool ignoreHitsWhileDown;    // on in Crown Rush, so nobody is kept down forever
+    [SerializeField] float safeTime = 1f;         // with the box above on, no hits for this long after getting up
 
     [Header("Drowning")]
     [SerializeField] float fallY = -1f;           // below this height we are in the water
@@ -57,6 +58,7 @@ public class PlayerMovement : MonoBehaviour
     bool downFromDive;      // true = lying after a dive, false = knocked over by a push
     float downUntil;        // we are on the ground until this time
     float recoverUntil;     // we are getting back up until this time
+    float safeUntil;        // no new knock before this time, when ignoreHitsWhileDown is on
     bool dead;
     bool outOfRound; // drowned and did not respawn, will be switch off after doing the minigame
 
@@ -275,7 +277,7 @@ public class PlayerMovement : MonoBehaviour
     // Called by anything that pushes us: another player, a wall, the tsunami...
     public void Knockback(Vector3 direction, float force, float stunTime)
     {
-        if (dead || (ignoreHitsWhileDown && IsKnockedDown()))
+        if (dead || (ignoreHitsWhileDown && Time.time < safeUntil))
         {
             return;
         }
@@ -284,6 +286,7 @@ public class PlayerMovement : MonoBehaviour
         rb.linearVelocity = direction * force + Vector3.up * knockbackUp;
         diving = false; // getting hit cancels a dive
         FallOver(stunTime, false);
+        safeUntil = recoverUntil + safeTime;
     }
 
     // Diving into another player knocks them over.
@@ -314,6 +317,7 @@ public class PlayerMovement : MonoBehaviour
         diving = false;
         downUntil = 0f;
         recoverUntil = 0f;
+        safeUntil = 0f;
         Invoke(nameof(AfterDrowning), drownTime);
 
         // a blob that is out for good is switched off later, so it stops costing time

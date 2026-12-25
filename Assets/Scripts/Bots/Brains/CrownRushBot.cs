@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Crown Rush bot. Goes for the free crown or chases the wearer, with push and dive.
+// Crown Rush bot. Goes for the free crown, chases the wearer or runs away with the crown.
 // Jumps low things and walks around tall ones.
 [RequireComponent(typeof(BotMover))]
 [RequireComponent(typeof(CrownHolder))]
@@ -20,6 +20,8 @@ public class CrownRushBot : MonoBehaviour
     [SerializeField] float diveMax = 6f;
     [SerializeField] float minDiveWait = 1.5f;
     [SerializeField] float maxDiveWait = 4f;
+    [SerializeField] float escapeDistance = 4f; // how far ahead it picks a spot to run to
+    [SerializeField] float edgeMargin = 5f;     // a push slides a blob about this far
 
     PlayerMovement movement;
     BotMover mover;
@@ -28,7 +30,7 @@ public class CrownRushBot : MonoBehaviour
     Rigidbody body;
     Collider bodyCollider;
     Vector3 goal;
-    bool hasGoal;
+    Vector3 home;       // the middle of the island, where the crown starts
     float nextThinkTime;
     float startDelay;
     float waited;
@@ -56,6 +58,7 @@ public class CrownRushBot : MonoBehaviour
 
     void Start()
     {
+        home = crown.transform.position;
         startDelay = Random.Range(minStartDelay, maxStartDelay);
         // so the three bots do not all go around the same side
         if (Random.value < 0.5f)
@@ -100,12 +103,14 @@ public class CrownRushBot : MonoBehaviour
     void Think()
     {
         CrownHolder wearer = crown.Holder;
-        // with the crown on its own head the bot just stands. Running away comes next
-        hasGoal = wearer != myHolder;
 
         if (wearer == null)
         {
             goal = crownPoint.position;
+        }
+        else if (wearer == myHolder)
+        {
+            goal = FindEscapePoint();
         }
         else
         {
@@ -113,12 +118,64 @@ public class CrownRushBot : MonoBehaviour
         }
     }
 
+    // of 8 ways, the one that ends furthest from the others and away from the water
+    Vector3 FindEscapePoint()
+    {
+        Vector3 best = home;
+        float bestScore = -Mathf.Infinity;
+
+        for (int i = 0; i < 8; i++)
+        {
+            Vector3 direction = Quaternion.Euler(0f, i * 45f, 0f) * Vector3.forward;
+            Vector3 point = transform.position + direction * escapeDistance;
+            if (!IsAwayFromWater(point) || IsBlocked(direction, escapeDistance, jumpHeight))
+            {
+                continue;
+            }
+
+            // far from the others is good, far from the middle is bad (corners are traps)
+            float score = NearestRivalDistance(point) - Vector3.Distance(point, home) * 0.3f;
+            if (score > bestScore)
+            {
+                bestScore = score;
+                best = point;
+            }
+        }
+        return best;
+    }
+
+    // sand on every side, far enough that one push cannot send us swimming
+    bool IsAwayFromWater(Vector3 point)
+    {
+        return HasGroundBelow(point + Vector3.forward * edgeMargin)
+            && HasGroundBelow(point + Vector3.back * edgeMargin)
+            && HasGroundBelow(point + Vector3.left * edgeMargin)
+            && HasGroundBelow(point + Vector3.right * edgeMargin);
+    }
+
+    float NearestRivalDistance(Vector3 point)
+    {
+        float nearest = Mathf.Infinity;
+
+        for (int i = 0; i < blobs.Length; i++)
+        {
+            if (blobs[i] == null || blobs[i] == movement || blobs[i].IsDead())
+            {
+                continue;
+            }
+            Vector3 toRival = blobs[i].transform.position - point;
+            toRival.y = 0f;
+            nearest = Mathf.Min(nearest, toRival.magnitude);
+        }
+        return nearest;
+    }
+
     void Walk()
     {
         Vector3 toGoal = goal - transform.position;
         toGoal.y = 0f;
 
-        if (!hasGoal || toGoal.magnitude < 0.3f)
+        if (toGoal.magnitude < 0.3f)
         {
             movement.SetMoveInput(Vector3.zero);
             return;
@@ -177,7 +234,8 @@ public class CrownRushBot : MonoBehaviour
     // dives at the crown or its wearer when lined up
     void TryDive()
     {
-        if (!hasGoal || Time.time < nextDiveTry || !movement.CanControl() || !movement.IsGrounded())
+        // never with the crown on: lying down after a dive makes an easy target
+        if (crown.Holder == myHolder || Time.time < nextDiveTry || !movement.CanControl() || !movement.IsGrounded())
         {
             return;
         }

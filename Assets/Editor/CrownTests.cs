@@ -98,6 +98,23 @@ public class CrownTests
         for (float end = Time.time + 0.3f; Time.time < end;) yield return null;
         Assert.Greater(player.HoldingTime, score);
 
+        // just back on its feet it is still safe, a second later it is not
+        movement.Knockback(Vector3.left, 9f, 0.6f);
+        yield return null;
+        Assert.IsFalse(movement.IsKnockedDown());
+        Assert.AreSame(player, crown.Holder);
+        for (float end = knockedAt + 2.3f; Time.time < end;) yield return null;
+        movement.Knockback(Vector3.left, 9f, 0.6f);
+        yield return null;
+        yield return null;
+        Assert.IsTrue(movement.IsKnockedDown());
+        Assert.IsNull(crown.Holder);
+        for (float end = Time.time + 1.2f; Time.time < end;) yield return null;
+        rb.position = new Vector3(crown.transform.position.x, rb.position.y, crown.transform.position.z);
+        rb.linearVelocity = Vector3.zero;
+        for (float end = Time.time + 0.3f; Time.time < end;) yield return null;
+        Assert.AreSame(player, crown.Holder);
+
         // Drop the current holder below the water line, then wait for the real respawn.
         rb.position = new Vector3(50, -3, 0);
         for (float end = Time.time + 0.3f; !movement.IsDead() && Time.time < end;) yield return null;
