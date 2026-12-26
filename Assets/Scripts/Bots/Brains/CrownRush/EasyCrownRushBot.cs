@@ -46,6 +46,15 @@ public class EasyCrownRushBot : MonoBehaviour
 
     void Awake()
     {
+        // Hard was picked in the lobby: add the Hard script, hand it our references and stop here
+        if (ScoreManager.hardBots)
+        {
+            HardCrownRushBot hard = gameObject.AddComponent<HardCrownRushBot>();
+            hard.Setup(crown, crownPoint, blobs);
+            enabled = false;
+            return;
+        }
+
         // Easy values. Set here because the scene still has the old ones saved
         thinkTime = 0.7f;
         minStartDelay = 1.5f;
