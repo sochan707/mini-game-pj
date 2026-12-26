@@ -6171,11 +6171,11 @@ MonoBehaviour:
   scrollingCamera: {fileID: 75228762}
   wave: {fileID: 479786941}
   finishLine: {fileID: 1558054811}
-  messageText: {fileID: 9100000000000000053}
+  messageText: {fileID: 18682776}
   pausePanel: {fileID: 744762582}
   resultTime: 2
   behindWave: 8
-  fastForwardButton: {fileID: 1993789760}
+  fastForwardButton: {fileID: 867184766}
   fastForwardText: {fileID: 710449404}
 --- !u!4 &248377233
 Transform:

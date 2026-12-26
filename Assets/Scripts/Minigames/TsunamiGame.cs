@@ -185,18 +185,6 @@ public class TsunamiGame : MonoBehaviour
         playerInput.enabled = false;
         fastForwardButton.SetActive(false);
 
-        if (winner == -1)
-        {
-            ShowMessage("Nobody wins!");
-        }
-        else if (playerWon)
-        {
-            ShowMessage("You win!");
-        }
-        else
-        {
-            ShowMessage(blobs[winner].name + " wins!");
-        }
     }
 
     void ShowMessage(string message)
