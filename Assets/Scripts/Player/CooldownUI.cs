@@ -16,20 +16,24 @@ public class CooldownUI : MonoBehaviour
     [SerializeField] Color coolingColor = new Color(0.6f, 0.1f, 0.1f, 0.8f);
 
     PlayerPush playerPush;
+    CanvasGroup canvasGroup;
 
     void Awake()
     {
         playerPush = player.GetComponent<PlayerPush>();
+        canvasGroup = GetComponent<CanvasGroup>();
     }
 
     void Update()
     {
+        bool isDead = player.IsDead();
+
         // nothing to show once the player has drowned. IsOut() would wait for the drown animation
-        if (player.IsDead())
-        {
-            gameObject.SetActive(false);
+        if (canvasGroup != null)
+            canvasGroup.alpha = isDead ? 0f : 1f;
+
+        if (isDead)
             return;
-        }
 
         ShowMove(jumpText, jumpBack, "Jump - Space", player.GetJumpCooldownLeft());
         ShowMove(diveText, diveBack, "Dive - Ctrl", player.GetDiveCooldownLeft());

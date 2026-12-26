@@ -11,11 +11,16 @@ public class CrownRushRoundManager : MonoBehaviour
     // Drag the 4 Blobs' CrownHolder components: [0] = Player (You), [1] = Bot 1, [2] = Bot 2, [3] = Bot 3
     [SerializeField] private CrownHolder[] holders = new CrownHolder[4];
 
-    // GDD round length (180 seconds = 3 minutes)
-    [SerializeField] private float roundDurationSeconds = 180f;
+    // GDD round length (120 seconds = 2 minutes)
+    [SerializeField] private float roundDurationSeconds = 120f;
 
     // Optional UI timer text on Canvas; if left empty, one is made at the top of the screen
     [SerializeField] private TMP_Text timerText;
+    [SerializeField] private TMP_Text countdownText;
+    [SerializeField] private GameObject pausePanel;
+
+    private float countdownRemaining;
+    private float goRemaining;
 
     [SerializeField] private float resultsDelaySeconds = 1.5f;
     [SerializeField] private int defaultTestRounds = 1;
@@ -63,10 +68,46 @@ public class CrownRushRoundManager : MonoBehaviour
             timerText = MakeTimerText();
         }
         UpdateTimerDisplay();
+        
+        if (countdownText != null)
+        {
+            countdownRemaining = 3f;
+            countdownText.text = "3";
+            countdownText.gameObject.SetActive(true);
+            Time.timeScale = 0f;
+        }
     }
 
     private void Update()
     {
+        if (countdownRemaining > 0f)
+        {
+            Time.timeScale = 0f;
+
+            if (pausePanel != null && pausePanel.activeSelf)
+                return;
+
+            countdownRemaining -= Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+            
+            if (countdownRemaining > 0f)
+            {
+                countdownText.text = Mathf.CeilToInt(countdownRemaining).ToString();
+                return;
+            }
+
+            countdownText.text = "GO!";
+            goRemaining = 1f;
+            Time.timeScale = 1f;
+            return;
+        }
+
+        if (goRemaining > 0f)
+        {
+            goRemaining -= Time.deltaTime;
+
+            if (goRemaining <= 0f)
+                countdownText.gameObject.SetActive(false);
+        }
         if (roundEnded)
         {
             if (loadResultsCountdown > 0f)
