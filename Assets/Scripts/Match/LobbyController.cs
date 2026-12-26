@@ -51,6 +51,12 @@ public class LobbyController : MonoBehaviour
     [SerializeField] private Image crownRushMinusImage;
     [SerializeField] private Image crownRushPlusImage;
 
+    [Header("Bot Difficulty")]
+    [SerializeField] private TMP_Text difficultyText;
+    [SerializeField] private Image difficultyButtonImage;
+    [SerializeField] private Sprite easyBotsSprite;
+    [SerializeField] private Sprite hardBotsSprite;
+
     private int fallingTileRounds = 0;
     private int tsunamiRounds = 0;
     private int crownRushRounds = 0;
@@ -130,6 +136,13 @@ public class LobbyController : MonoBehaviour
         UpdateUI();
     }
 
+    // --- Bot difficulty button ---
+    public void ToggleDifficulty()
+    {
+        ScoreManager.hardBots = !ScoreManager.hardBots;
+        UpdateUI();
+    }
+
     // --- Start Match button ---
     public void StartMatch()
     {
@@ -200,6 +213,31 @@ public class LobbyController : MonoBehaviour
                 totalRoundsText.text = "1 play total";
             else
                 totalRoundsText.text = total + " plays total";
+        }
+
+        if (difficultyText != null)
+        {
+            if (ScoreManager.hardBots)
+            {
+                difficultyText.text = "Hard Bots";
+            }
+            else
+            {
+                difficultyText.text = "Easy Bots";
+            }
+        }
+
+        // green pill for Easy, red pill for Hard
+        if (difficultyButtonImage != null)
+        {
+            if (ScoreManager.hardBots && hardBotsSprite != null)
+            {
+                difficultyButtonImage.sprite = hardBotsSprite;
+            }
+            else if (!ScoreManager.hardBots && easyBotsSprite != null)
+            {
+                difficultyButtonImage.sprite = easyBotsSprite;
+            }
         }
 
         if (startButtonImage != null)
