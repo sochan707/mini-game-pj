@@ -35,7 +35,7 @@ public class RaceProgressBar : MonoBehaviour
         RectTransform line = NewBox(canvas.transform, "Line", new Vector2(Width, 14f), new Color(0f, 0f, 0f, 0.6f));
         line.anchorMin = new Vector2(0.5f, 1f);
         line.anchorMax = new Vector2(0.5f, 1f);
-        line.anchoredPosition = new Vector2(0f, -185f);
+        line.anchoredPosition = new Vector2(0f, -80f);
 
         RectTransform finish = NewBox(line, "Finish", new Vector2(10f, 44f), Color.white);
         finish.anchoredPosition = new Vector2(Width / 2f, 0f);
