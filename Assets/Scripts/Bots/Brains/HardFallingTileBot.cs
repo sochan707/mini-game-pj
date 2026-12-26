@@ -1,8 +1,10 @@
+// Falling Tile bot, Hard level: walks to a safe tile, jumps gaps, dives when late,
+// and pushes or dives at blobs.
 using UnityEngine;
 using System.Collections.Generic;
 
 [RequireComponent(typeof(BotMover))]
-public class FallingTileBot : MonoBehaviour
+public class HardFallingTileBot : MonoBehaviour
 {
     [SerializeField] PlatformManager platforms;
     [SerializeField] PlayerMovement[] rivals;

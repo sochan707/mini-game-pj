@@ -11,7 +11,6 @@ public class CrownHolder : MonoBehaviour
 
     PlayerMovement movement;
     TextMeshPro timer;
-    double canStealAt;
 
     public float HoldingTime { get; private set; }
     public bool HasCrown => crown.Holder == this;
@@ -59,23 +58,9 @@ public class CrownHolder : MonoBehaviour
         timer.SetText("{0:1}s", HoldingTime);
     }
 
-    // A continuous collision never retries a steal when the cooldown expires.
-    void OnCollisionEnter(Collision collision)
+    // Kept apart from CanHold, which also hides the timer and sends the crown home
+    public bool IsKnocked()
     {
-        if (!CanHold || HasCrown || Time.fixedTimeAsDouble < canStealAt)
-        {
-            return;
-        }
-
-        CrownHolder other = collision.collider.GetComponentInParent<CrownHolder>();
-        if (other != null && other == crown.Holder && other.CanHold)
-        {
-            crown.Steal(this);
-        }
-    }
-
-    public void StartStealCooldown(float seconds)
-    {
-        canStealAt = Time.fixedTimeAsDouble + seconds;
+        return movement.IsKnockedDown();
     }
 }
