@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Tracks eliminations and finish-line rankings in Tsunami without modifying TsunamiGame.cs
+// Watches who drowns and who finishes first in Tsunami and gives each blob its place
 public class TsunamiRoundManager : MonoBehaviour
 {
     public static TsunamiRoundManager instance;

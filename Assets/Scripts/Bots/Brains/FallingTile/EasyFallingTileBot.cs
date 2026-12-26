@@ -1,10 +1,10 @@
-// Falling Tile bot, Hard level: walks to a safe tile, jumps gaps, dives when late,
-// and pushes or dives at blobs.
 using UnityEngine;
 using System.Collections.Generic;
 
+// Falling Tile bot, Easy level: reads a new colour slowly and only looks after itself.
+// It never pushes, hunts or dives. The values are set in Awake, so the Inspector does not change them.
 [RequireComponent(typeof(BotMover))]
-public class HardFallingTileBot : MonoBehaviour
+public class EasyFallingTileBot : MonoBehaviour
 {
     [SerializeField] PlatformManager platforms;
     [SerializeField] PlayerMovement[] rivals;
@@ -24,6 +24,8 @@ public class HardFallingTileBot : MonoBehaviour
     [SerializeField] float senseRange = 2.5f;   // chase and push blobs closer than this. 0 = never
     [SerializeField] float chaseTimeLeft = 2f;  // during the countdown, chase only while this much time is left
 
+    float reactionTime; // stands still this long after a new colour
+
     BotMover mover;
     PlayerMovement movement;
     PlayerPush push;
@@ -37,9 +39,26 @@ public class HardFallingTileBot : MonoBehaviour
 
     void Awake()
     {
+        // Hard was picked in the lobby: add the Hard script, hand it our references and stop here
+        if (ScoreManager.hardBots)
+        {
+            HardFallingTileBot hard = gameObject.AddComponent<HardFallingTileBot>();
+            hard.Setup(platforms, rivals);
+            enabled = false;
+            return;
+        }
+
         mover = GetComponent<BotMover>();
         movement = GetComponent<PlayerMovement>();
         push = GetComponent<PlayerPush>();
+
+        // set here, because values saved in the prefab win over the ones above
+        thinkTime = 0.6f;
+        reactionTime = 1.2f;
+        canDive = false;
+        pushRange = 0f;   // 0 = never push
+        huntRange = 0f;   // 0 = never hunt blobs next to a hole
+        senseRange = 0f;  // 0 = never chase blobs
     }
 
     void Update()
@@ -78,6 +97,13 @@ public class HardFallingTileBot : MonoBehaviour
             {
                 TryDiveAtRival(target);
             }
+            return;
+        }
+
+        // a new colour just showed: wait, like a player still reading it
+        if (platforms.roundTime - platforms.GetTimeLeft() < reactionTime)
+        {
+            mover.Stop();
             return;
         }
 

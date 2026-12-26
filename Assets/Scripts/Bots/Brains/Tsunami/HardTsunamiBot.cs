@@ -1,10 +1,10 @@
 using UnityEngine;
 
-// Easy Tsunami bot. Takes a bot from stone to stone, but starts late, walks slower
-// and never pushes or dives, so the player can beat it.
+// Hard Tsunami bot. Takes a bot from stone to stone. It picks the stone, walks, jumps,
+// pushes the player when in front and dives over the finish line.
 [RequireComponent(typeof(BotMover))]
 [RequireComponent(typeof(PlayerPush))]
-public class EasyTsunamiBot : MonoBehaviour
+public class HardTsunamiBot : MonoBehaviour
 {
     [SerializeField] TsunamiCameraController scrollingCamera;
     [SerializeField] float minStartDelay = 0.3f;
@@ -14,13 +14,6 @@ public class EasyTsunamiBot : MonoBehaviour
     [SerializeField] bool canPush = true;
     [SerializeField] float pushRange = 1.5f;
     [SerializeField] float diveDistance = 5f;     // dive when this close to the finish line
-
-    // shortcut: left alone, about 1 bot in 200 still falls in on the first rocks, mostly when two meet.
-    // Trace those jumps if it shows up in play
-    const float MoveScale = 0.8f;    // share of the walk speed
-    const float SlowGap = 9f;        // walks slower only this far ahead of the wave
-
-    Transform wave;
 
     BotMover mover;
     PlayerMovement movement;
@@ -44,12 +37,12 @@ public class EasyTsunamiBot : MonoBehaviour
         push = GetComponent<PlayerPush>();
         // BotMover stops at edges, so this script walks the bot itself
         mover.enabled = false;
+    }
 
-        // easy values. Set here, because the values saved in the scene win over the ones above
-        minStartDelay = 0.8f;
-        maxStartDelay = 1.2f;
-        canPush = false;
-        diveDistance = 0f;   // 0 means never dive
+    // the Easy script calls this right after it adds this one
+    public void Setup(TsunamiCameraController tsunamiCamera)
+    {
+        scrollingCamera = tsunamiCamera;
     }
 
     void Start()
@@ -57,7 +50,6 @@ public class EasyTsunamiBot : MonoBehaviour
         player = GameObject.Find("Player").GetComponent<PlayerMovement>();
         finishLine = GameObject.Find("FinishLine").transform;
         allPoints = FindObjectsByType<StonePoint>(FindObjectsSortMode.None);
-        wave = FindFirstObjectByType<TsunamiWaveController>().transform;
         startDelay = Random.Range(minStartDelay, maxStartDelay);
         GoTo(NearestPoint());
     }
@@ -195,14 +187,7 @@ public class EasyTsunamiBot : MonoBehaviour
         }
         else
         {
-            Vector3 direction = toTarget.normalized;
-            // slower on the ground only, so jumps still reach the next rock.
-            // Full speed near the wave, or it gets caught
-            if (movement.IsGrounded() && transform.position.z - wave.position.z > SlowGap)
-            {
-                direction = direction * MoveScale;
-            }
-            movement.SetMoveInput(direction);
+            movement.SetMoveInput(toTarget.normalized);
         }
     }
 

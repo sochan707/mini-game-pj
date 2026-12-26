@@ -20,6 +20,9 @@ public class ScoreManager : MonoBehaviour
 {
     public static ScoreManager instance;
 
+    // Static because Play Again destroys the ScoreManager object, but a static value stays
+    public static bool hardBots = false;
+
     [SerializeField] private int[] rankPoints = { 100, 75, 50, 25 };
     [SerializeField] private string resultsSceneName = "Results";
 
