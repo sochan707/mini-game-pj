@@ -8141,7 +8141,7 @@ MonoBehaviour:
   - {fileID: 1956546626}
   - {fileID: 2120226458}
   - {fileID: 672644365}
-  roundDurationSeconds: 120
+  roundDurationSeconds: 60
   timerText: {fileID: 426096790}
   countdownText: {fileID: 181837156}
   pausePanel: {fileID: 1885418204}

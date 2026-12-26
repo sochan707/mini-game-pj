@@ -11,8 +11,8 @@ public class CrownRushRoundManager : MonoBehaviour
     // Drag the 4 Blobs' CrownHolder components: [0] = Player (You), [1] = Bot 1, [2] = Bot 2, [3] = Bot 3
     [SerializeField] private CrownHolder[] holders = new CrownHolder[4];
 
-    // GDD round length (120 seconds = 2 minutes)
-    [SerializeField] private float roundDurationSeconds = 120f;
+    // GDD round length (60 seconds = 1 minutes)
+    [SerializeField] private float roundDurationSeconds = 60f;
 
     // Optional UI timer text on Canvas; if left empty, one is made at the top of the screen
     [SerializeField] private TMP_Text timerText;
