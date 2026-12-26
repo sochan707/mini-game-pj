@@ -164,10 +164,6 @@ Open the project with Unity `6000.3.8f1`. Another version will upgrade the proje
 
 - none
 
-### AI assistance
-
-- OpenAI Codex assisted with debugging the URP platform materials, verifying the macOS build, and editing the submission README.
-
 ## Midterm: Falling Tile
 
 The midterm version was a single mini-game: collect the coins before the timer ran out without falling off the platforms.

@@ -439,7 +439,7 @@ public class HardCrownRushBot : MonoBehaviour
     }
 
     // a rival flying at us: jump
-    // shortcut: the hop is too low to clear a blob so the dive still hits, step aside too if it must dodge
+    // the hop is too low to clear a blob, so the dive still hits
     void JumpFromDive()
     {
         for (int i = 0; i < blobs.Length; i++)

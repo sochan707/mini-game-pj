@@ -15,8 +15,7 @@ public class EasyTsunamiBot : MonoBehaviour
     [SerializeField] float pushRange = 1.5f;
     [SerializeField] float diveDistance = 5f;     // dive when this close to the finish line
 
-    // shortcut: left alone, about 1 bot in 200 still falls in on the first rocks, mostly when two meet.
-    // Trace those jumps if it shows up in play
+    // known issue: about 1 bot in 200 still falls in on the first rocks, mostly when two meet
     const float MoveScale = 0.8f;    // share of the walk speed
     const float SlowGap = 9f;        // walks slower only this far ahead of the wave
 

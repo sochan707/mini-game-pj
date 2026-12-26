@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Tracks elimination order in FallingTile without modifying FallingTileGame.cs
+// Watches who is out first in Falling Tile and gives each blob its place
 public class FallingTileRoundManager : MonoBehaviour
 {
     public static FallingTileRoundManager instance;
