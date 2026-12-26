@@ -39,6 +39,15 @@ public class EasyFallingTileBot : MonoBehaviour
 
     void Awake()
     {
+        // Hard was picked in the lobby: add the Hard script, hand it our references and stop here
+        if (ScoreManager.hardBots)
+        {
+            HardFallingTileBot hard = gameObject.AddComponent<HardFallingTileBot>();
+            hard.Setup(platforms, rivals);
+            enabled = false;
+            return;
+        }
+
         mover = GetComponent<BotMover>();
         movement = GetComponent<PlayerMovement>();
         push = GetComponent<PlayerPush>();

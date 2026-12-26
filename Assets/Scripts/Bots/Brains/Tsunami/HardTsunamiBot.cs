@@ -39,6 +39,12 @@ public class HardTsunamiBot : MonoBehaviour
         mover.enabled = false;
     }
 
+    // the Easy script calls this right after it adds this one
+    public void Setup(TsunamiCameraController tsunamiCamera)
+    {
+        scrollingCamera = tsunamiCamera;
+    }
+
     void Start()
     {
         player = GameObject.Find("Player").GetComponent<PlayerMovement>();

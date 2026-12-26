@@ -38,6 +38,15 @@ public class EasyTsunamiBot : MonoBehaviour
 
     void Awake()
     {
+        // Hard was picked in the lobby: add the Hard script, hand it our references and stop here
+        if (ScoreManager.hardBots)
+        {
+            HardTsunamiBot hard = gameObject.AddComponent<HardTsunamiBot>();
+            hard.Setup(scrollingCamera);
+            enabled = false;
+            return;
+        }
+
         mover = GetComponent<BotMover>();
         movement = GetComponent<PlayerMovement>();
         body = GetComponent<Rigidbody>();

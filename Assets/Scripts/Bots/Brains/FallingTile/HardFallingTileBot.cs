@@ -42,6 +42,13 @@ public class HardFallingTileBot : MonoBehaviour
         push = GetComponent<PlayerPush>();
     }
 
+    // the Easy script calls this right after it adds this one
+    public void Setup(PlatformManager tiles, PlayerMovement[] others)
+    {
+        platforms = tiles;
+        rivals = others;
+    }
+
     void Update()
     {
         if (Time.time < nextThinkTime)

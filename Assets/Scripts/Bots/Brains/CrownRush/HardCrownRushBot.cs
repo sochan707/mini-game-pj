@@ -3,7 +3,7 @@ using UnityEngine;
 
 // Hard Crown Rush bot. The bots share out jobs (chase, cut off, wait), aim where the others
 // are heading, jump when dived at, and run from corners when they wear the crown.
-// Put it on a bot instead of EasyCrownRushBot, never both.
+// EasyCrownRushBot adds it when Hard is picked in the lobby.
 [RequireComponent(typeof(BotMover))]
 [RequireComponent(typeof(CrownHolder))]
 [RequireComponent(typeof(PlayerPush))]
@@ -64,6 +64,14 @@ public class HardCrownRushBot : MonoBehaviour
         mover.enabled = false;
         // other blobs are not walls, so the checks leave them out
         solidMask = ~LayerMask.GetMask("Player");
+    }
+
+    // the Easy script calls this right after it adds this one
+    public void Setup(Crown theCrown, Transform pointOnCrown, PlayerMovement[] allBlobs)
+    {
+        crown = theCrown;
+        crownPoint = pointOnCrown;
+        blobs = allBlobs;
     }
 
     void Start()
