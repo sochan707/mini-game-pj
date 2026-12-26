@@ -85,6 +85,7 @@ public class EasyCrownBotTests
         }
 
         Assert.IsTrue(movement.IsKnockedDown(), "the bot never pushed");
+        Assert.GreaterOrEqual(closeAt, 0f, "never saw the bot get close");
         Assert.Greater(Time.time - closeAt, 0.4f, "pushed at once");
     }
 

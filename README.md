@@ -76,7 +76,7 @@ Main menu, then the Lobby, then the rounds, then Results. Each round gives 100, 
 | `Left Ctrl` | Dive |
 | `E` | Push |
 | `[` `]` | Turn the camera (Falling Tile) |
-| Pause button (mouse) | Pause and resume |
+| Pause button (mouse) | Pause and resume (Falling Tile and Tsunami) |
 
 ## Requirements
 
@@ -142,7 +142,7 @@ Open the project with Unity `6000.3.8f1`. Another version will upgrade the proje
 | [Toon Tropical Lite: Free Stylized Island Starter](https://assetstore.unity.com/packages/3d/environments/landscapes/toon-tropical-lite-free-stylized-island-starter-421052) | Island environment assets | Halfwatt Games, Unity Asset Store |
 | [Little Private Beach](https://poly.pizza/m/2AeF-fuFHNu) | Both islands in Tsunami use the scene’s ocean. The starting beach also has a reshaped shoreline and fewer props. | Carson Lam, Poly Pizza, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | Pebble Round | Rocks in Tsunami | Quaternius |
-| Sand castle | Crown Rush beach | Poly by Google |
+| Sand castle | Crown Rush beach | Poly by Google (license not confirmed) |
 | [Stylized Coin Pack](https://assetstore.unity.com/packages/3d/props/stylized-coin-pack-15-coins-gold-silver-bronze-wood-340494) | 3D coin models | PolyKebap, Unity Asset Store |
 | Crown, chair and umbrella models | Crown Rush | Original source not confirmed |
 | [`idoberg-tropical-house-melody-loop-v2-265392.mp3`](https://pixabay.com/es/sound-effects/musical-tropical-house-melody-loop-v2-265392/) | Background music | IdoBerg, Pixabay |
