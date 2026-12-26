@@ -7,7 +7,7 @@ public class PauseMenuExit : MonoBehaviour
         public void ReturnToMainMenu()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadSceneAsync("Mainmenu V2", LoadSceneMode.Single);
+        SceneManager.LoadSceneAsync("MainMenuV2", LoadSceneMode.Single);
     } 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

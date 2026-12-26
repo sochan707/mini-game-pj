@@ -16693,6 +16693,7 @@ GameObject:
   m_Component:
   - component: {fileID: 750866022}
   - component: {fileID: 750866021}
+  - component: {fileID: 750866023}
   m_Layer: 0
   m_Name: FallingTileGame
   m_TagString: Untagged
@@ -16745,6 +16746,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &750866023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 750866020}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f53044455f0c5c4dafdce8a5c933379, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FallingTileRoundManager
+  blobs:
+  - {fileID: 210955857}
+  - {fileID: 502490221}
+  - {fileID: 16536391}
+  - {fileID: 1242610947}
+  resultsDelaySeconds: 1.5
+  defaultTestRounds: 2
 --- !u!4 &751801706 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 762457169636717096, guid: eafd5ec6a1bbb754e9fa212c6936908c, type: 3}
@@ -17842,7 +17862,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Contines
+  m_text: Continue
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -43341,9 +43361,9 @@ RectTransform:
   - {fileID: 259164491}
   - {fileID: 1900000002}
   - {fileID: 1900000302}
-  - {fileID: 323594657}
   - {fileID: 1343842725}
   - {fileID: 987556010}
+  - {fileID: 323594657}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}

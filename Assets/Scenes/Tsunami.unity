@@ -5518,6 +5518,7 @@ GameObject:
   m_Component:
   - component: {fileID: 248377233}
   - component: {fileID: 248377232}
+  - component: {fileID: 248377234}
   m_Layer: 0
   m_Name: TsunamiGame
   m_TagString: Untagged
@@ -5551,6 +5552,26 @@ MonoBehaviour:
   behindWave: 8
   fastForwardButton: {fileID: 1964478319}
   fastForwardText: {fileID: 248580760}
+--- !u!114 &248377234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 248377231}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e87ddd940b492304ca81f2b67fd436c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TsunamiRoundManager
+  blobs:
+  - {fileID: 1048932973}
+  - {fileID: 2073320027}
+  - {fileID: 251116431}
+  - {fileID: 122316115}
+  finishLine: {fileID: 1558054811}
+  resultsDelaySeconds: 1.5
+  defaultTestRounds: 1
 --- !u!4 &248377233
 Transform:
   m_ObjectHideFlags: 0
@@ -81242,7 +81263,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 11
   m_TargetDisplay: 0
 --- !u!4 &1998829500 stripped
 Transform:

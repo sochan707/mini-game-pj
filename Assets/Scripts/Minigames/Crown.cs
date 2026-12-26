@@ -3,7 +3,7 @@ using UnityEngine;
 [RequireComponent(typeof(SphereCollider), typeof(CoinMovement))]
 public class Crown : MonoBehaviour
 {
-    [SerializeField] float stealCooldown = 1f;
+    [SerializeField] float dropDistance = 3f;   // how far a knocked off crown lands
 
     SphereCollider pickup;
     CoinMovement floatAndSpin;
@@ -24,8 +24,19 @@ public class Crown : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
+        TryPickUp(other);
+    }
+
+    // a blob already standing where the crown drops gets no enter call once it is back on its feet
+    void OnTriggerStay(Collider other)
+    {
+        TryPickUp(other);
+    }
+
+    void TryPickUp(Collider other)
+    {
         CrownHolder player = other.GetComponentInParent<CrownHolder>();
-        if (Holder != null || player == null || !player.CanHold)
+        if (Holder != null || player == null || !player.CanHold || player.IsKnocked())
         {
             return;
         }
@@ -33,13 +44,7 @@ public class Crown : MonoBehaviour
         pickup.enabled = false;
         floatAndSpin.enabled = false;
         Holder = player;
-    }
-
-    public void Steal(CrownHolder next)
-    {
-        // The former holder also gets a collision callback for this same touch.
-        Holder.StartStealCooldown(stealCooldown);
-        Holder = next;
+        player.GetComponent<PlayerMovement>().Boost();
     }
 
     void LateUpdate()
@@ -51,11 +56,13 @@ public class Crown : MonoBehaviour
 
         if (Holder == null || !Holder.CanHold)
         {
-            Holder = null;
-            transform.SetPositionAndRotation(spawnPosition, spawnRotation);
-            transform.localScale = spawnScale;
-            floatAndSpin.enabled = true;
-            pickup.enabled = true;
+            PutDown(spawnPosition);
+            return;
+        }
+
+        if (Holder.IsKnocked())
+        {
+            PutDown(FindDropSpot(Holder.transform.position));
             return;
         }
 
@@ -63,5 +70,38 @@ public class Crown : MonoBehaviour
         Transform body = Holder.Body;
         transform.SetPositionAndRotation(body.TransformPoint(Vector3.up), body.rotation);
         transform.localScale = Vector3.one * (0.4f * body.lossyScale.y);
+    }
+
+    // nobody wears it from here on, so anyone can pick it up
+    void PutDown(Vector3 position)
+    {
+        Holder = null;
+        transform.SetPositionAndRotation(position, spawnRotation);
+        transform.localScale = spawnScale;
+        floatAndSpin.enabled = true;
+        pickup.enabled = true;
+    }
+
+    // a random spot on the sand near the blob that lost it, clear of tall things
+    Vector3 FindDropSpot(Vector3 from)
+    {
+        int solidMask = ~LayerMask.GetMask("Player");
+
+        for (int i = 0; i < 10; i++)
+        {
+            Vector3 direction = Quaternion.Euler(0f, Random.Range(0f, 360f), 0f) * Vector3.forward;
+            Vector3 spot = from + direction * dropDistance;
+            spot.y = spawnPosition.y;
+
+            // no ground under the spot means water
+            bool ground = Physics.Raycast(spot, Vector3.down, 4f, solidMask, QueryTriggerInteraction.Ignore);
+            // an umbrella or a sandcastle reaches the crown's height
+            bool blocked = Physics.CheckSphere(spot, 1.2f, solidMask, QueryTriggerInteraction.Ignore);
+            if (ground && !blocked)
+            {
+                return spot;
+            }
+        }
+        return spawnPosition;
     }
 }
