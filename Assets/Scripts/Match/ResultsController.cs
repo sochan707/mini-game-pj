@@ -43,6 +43,10 @@ public class ResultsController : MonoBehaviour
     void Start()
     {
         Time.timeScale = 1f;
+        if (titleText == null)
+        {
+            titleText = MakeTitle();
+        }
         RefreshResultsUI();
     }
 
@@ -216,6 +220,24 @@ public class ResultsController : MonoBehaviour
         {
             SceneManager.LoadScene("MainMenu");
         }
+    }
+
+    // Results.unity has no title box, so it is made here, between the buttons and the faces
+    private TMP_Text MakeTitle()
+    {
+        TextMeshProUGUI title = new GameObject("TitleText", typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
+        title.transform.SetParent(nextButton.transform.parent, false);
+        title.fontSize = 48f;
+        title.fontStyle = FontStyles.Bold;
+        title.alignment = TextAlignmentOptions.Center;
+        title.color = new Color(0.05f, 0.3f, 0.1f);
+
+        RectTransform box = title.rectTransform;
+        box.anchorMin = new Vector2(0.5f, 1f);
+        box.anchorMax = new Vector2(0.5f, 1f);
+        box.anchoredPosition = new Vector2(0f, -333f);
+        box.sizeDelta = new Vector2(1200f, 60f);
+        return title;
     }
 
     private void SetActiveSafe(GameObject obj, bool active)

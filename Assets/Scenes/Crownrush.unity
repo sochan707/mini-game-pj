@@ -4252,7 +4252,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1619879020}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!20 &1619879023
 Camera:
   m_ObjectHideFlags: 0
@@ -5755,7 +5755,7 @@ PrefabInstance:
     - target: {fileID: 8265266827421489843, guid: b53046ad3f1a4144ca45b1d6a47af677, type: 3}
       propertyPath: cameraTransform
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1619879024}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

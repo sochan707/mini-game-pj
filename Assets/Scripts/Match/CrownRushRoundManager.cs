@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 // Tracks Crown Rush hold times from each Blob's CrownHolder, runs the round timer, and opens Results
 public class CrownRushRoundManager : MonoBehaviour
@@ -13,7 +14,7 @@ public class CrownRushRoundManager : MonoBehaviour
     // GDD round length (180 seconds = 3 minutes)
     [SerializeField] private float roundDurationSeconds = 180f;
 
-    // Optional UI timer text on Canvas; if left empty, the round still runs and finishes cleanly
+    // Optional UI timer text on Canvas; if left empty, one is made at the top of the screen
     [SerializeField] private TMP_Text timerText;
 
     [SerializeField] private float resultsDelaySeconds = 1.5f;
@@ -57,6 +58,10 @@ public class CrownRushRoundManager : MonoBehaviour
 
         ScoreManager.instance.BeginRound(currentScene);
         timeRemaining = roundDurationSeconds;
+        if (timerText == null)
+        {
+            timerText = MakeTimerText();
+        }
         UpdateTimerDisplay();
     }
 
@@ -140,6 +145,29 @@ public class CrownRushRoundManager : MonoBehaviour
                 holdTimes[i] = holders[i].HoldingTime;
             }
         }
+    }
+
+    // Crownrush.unity has no canvas, so the round time gets its own
+    private TMP_Text MakeTimerText()
+    {
+        GameObject canvasObject = new GameObject("Round Timer UI", typeof(Canvas), typeof(CanvasScaler));
+        canvasObject.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
+        CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920f, 1080f);
+
+        TextMeshProUGUI text = new GameObject("Round Time", typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
+        text.transform.SetParent(canvasObject.transform, false);
+        text.fontSize = 64f;
+        text.fontStyle = FontStyles.Bold;
+        text.alignment = TextAlignmentOptions.Center;
+
+        RectTransform box = text.rectTransform;
+        box.anchorMin = new Vector2(0.5f, 1f);
+        box.anchorMax = new Vector2(0.5f, 1f);
+        box.anchoredPosition = new Vector2(0f, -55f);
+        box.sizeDelta = new Vector2(300f, 80f);
+        return text;
     }
 
     private void UpdateTimerDisplay()
