@@ -1,50 +1,92 @@
-# Falling Tile
+# Blob's Island
 
-A 3D mini-game made in Unity for the Game Development course (CS-CADT, Year 3, Term 1). You play as Blob, and you have to collect coins before time runs out without falling off the platforms.
+![Blob's Island](image/README/logo.png)
 
-![1794833025677](image/README/1794833025677.png)
+A 3D party game made in Unity for the Game Development course (CS-CADT, Year 3, Term 1). You play as Blob and compete against three bots in three minigames on a tropical island.
 
 ## Contents
 
-- [Objective](#objective)
-- [Rules](#rules)
+- [About the project](#about-the-project)
+- [Demo](#demo)
+- [Screenshots](#screenshots)
+- [Minigames](#minigames)
+- [How a match works](#how-a-match-works)
 - [Controls](#controls)
 - [Requirements](#requirements)
 - [Setup and play](#setup-and-play)
+- [Playable build](#playable-build)
 - [Team members and contributions](#team-members-and-contributions)
 - [Assets and tutorial references](#assets-and-tutorial-references)
-- [Gameplay video](#gameplay-video)
-- [Playable build](#playable-build)
+- [Midterm: Falling Tile](#midterm-falling-tile)
 
-## Objective
+## About the project
 
-Collect all the required coins before the timer reaches zero.
+| Item | Detail |
+| --- | --- |
+| Genre | Party game |
+| Platform | PC (Windows) |
+| Players | 1 player against 3 bots |
+| Engine | Unity 6.3 LTS |
+| Audience | Students and casual players |
 
-## Rules
+Four blobs share the same moves: walk, jump, dive and push. You choose which minigames to play and how many rounds of each, and the blob with the most points at the end wins the match. The bots follow fixed rules written in C#.
 
-- You win if you collect every required coin before the timer runs out.
-- You lose if the timer runs out first, if you fall off the platforms, or if a moving wall hits you.
-- Each round, the top of the screen shows a safe color. When the countdown ends, every platform of another color disappears, so stand on the safe color.
-- Walls slide across the arena in your lane. Jump over them or dash out of the way.
+## Demo
+
+> **Placeholder:** the gameplay demo video will be added here.
+
+## Screenshots
+
+| Main menu | Lobby |
+| --- | --- |
+| ![Main menu](image/README/main-menu.png) | ![Lobby](image/README/lobby.png) |
+
+| Falling Tile | Tsunami |
+| --- | --- |
+| ![Falling Tile](image/README/falling-tile.png) | ![Tsunami](image/README/tsunami.png) |
+
+| Crown Rush | Results |
+| --- | --- |
+| ![Crown Rush](image/README/crown-rush.png) | ![Results](image/README/results.png) |
+
+## Minigames
+
+### Falling Tile
+
+The arena is an 8 by 8 grid in four colors. A color is shown, a countdown runs, and every tile of another color drops. The countdown starts at 5 seconds and gets shorter each round, down to 2 seconds. The last blob standing wins. After 120 seconds, everyone still standing shares first place.
+
+### Tsunami
+
+Cross the rocks from one island to the other while a giant wave follows you. You are out if you fall into the water, get hit by the wave or drop too far behind. The first blob over the finish line wins.
+
+### Crown Rush
+
+Wear the crown as long as you can. A push or a dive that knocks the wearer over drops the crown, and anyone can grab it. Picking it up makes you faster for 2 seconds. After 3 minutes, the longest total time wins.
+
+## How a match works
+
+Main menu, then the Lobby, then the rounds, then Results. Each round gives 100, 75, 50 and 25 points by place. If two blobs tie for first, the last minigame is played again.
 
 ## Controls
 
-| Key                     | Action                             |
-| ----------------------- | ---------------------------------- |
-| `W` `A` `S` `D` | Move                               |
-| `Space`               | Jump (only on the ground)          |
-| `Left Shift`          | Dash (short burst, has a cooldown) |
-| Pause button (mouse)    | Pause and resume the game          |
+| Key | Action |
+| --- | --- |
+| `W` `A` `S` `D` | Move |
+| `Space` | Jump |
+| `Left Ctrl` | Dive |
+| `E` | Push |
+| `[` `]` | Turn the camera (Falling Tile) |
+| Pause button (mouse) | Pause and resume |
 
 ## Requirements
 
-| Item            | Version                                |
-| --------------- | -------------------------------------- |
-| Unity           | 6000.3.8f1 (Unity 6.3 LTS)             |
+| Item | Version |
+| --- | --- |
+| Unity | 6000.3.8f1 (Unity 6.3 LTS) |
 | Render pipeline | Universal Render Pipeline (URP) 17.3.0 |
-| Input           | Input System 1.18.0                    |
-| UI              | uGUI 2.0.0, TextMesh Pro               |
-| OS              | Windows or macOS (Linux not tested)    |
+| Input | Input System 1.18.0 |
+| UI | uGUI 2.0.0, TextMesh Pro |
+| OS | Windows |
 
 Open the project with Unity `6000.3.8f1`. Another version will upgrade the project files.
 
@@ -58,37 +100,38 @@ Open the project with Unity `6000.3.8f1`. Another version will upgrade the proje
    ```
 2. Open Unity Hub, click Add, then Add project from disk, and select the `mini-game-pj` folder.
 3. Open the project with Unity `6000.3.8f1`. The first open takes a few minutes while Unity imports the assets.
-4. Open `Assets/Scenes/MainMenu.unity`.
+4. Open `Assets/Scenes/MainMenuV2.unity`.
 5. Press Play, then click Start.
 
-### Play the build
-
-1. Download the macOS build from the [playable build](#playable-build) link.
-2. Unzip it.
-3. Open `mini-game-Mac.app`.
-
-### Make a build yourself
+### Make a build
 
 1. In Unity, open File > Build Profiles.
-2. Check that the scene list has `MainMenu` first, then `SampleScene`.
-3. Pick your platform and click Build.
+2. Check that `MainMenuV2` is first in the scene list.
+3. Pick Windows and click Build.
 
 ### Scenes
 
-| Scene           | Purpose              |
-| --------------- | -------------------- |
-| `MainMenu`    | Start and Quit       |
-| `SampleScene` | Gameplay             |
-| `EndGame`     | Win and lose screens |
+| Scene | Purpose |
+| --- | --- |
+| `MainMenuV2` | Start and Exit |
+| `Lobby` | Choose minigames and rounds |
+| `FallingTile` | Falling Tile |
+| `Tsunami` | Tsunami |
+| `Crownrush` | Crown Rush |
+| `Results` | Standings and final winner |
+
+## Playable build
+
+> **Placeholder:** the Windows build download link will be added here.
 
 ## Team members and contributions
 
-| Member | Role | Contributions |
-| --- | --- | --- |
-| Sarin Meas Sochan | UI and main programmer | Project setup, repository management, pull request reviews and merges, main menu and start page, moving walls and wall spawner, coin collection. |
-| Kaing Menglay | UI, gameplay, and assets | Sample scene and prefabs, URP settings, gameplay HUD (timer, coins, pause), mission UI and map. |
-| Phea Sreynith | UI and game designer | Color materials, end game screen with win and lose panels. |
-| Chhon Chhaychanvibol | Player movement | Walking, jumping, dashing, and facing, camera follow, color platform rounds, Blob 3D model. |
+| Member | Contributions to Blob's Island |
+| --- | --- |
+| Sarin Meas Sochan | Project setup, repository management and pull request merges, crown pickup, holding timer and drowning, camera movement. |
+| Kaing Menglay | Menu and UI design, Tsunami scene and rocks, Crown Rush map. |
+| Phea Sreynith | Lobby and game selection, Results screen, score manager and round managers. |
+| Chhon Chhaychanvibol | Player movement, Falling Tile, Tsunami race, bots for all three minigames, spectating. |
 
 ## Assets and tutorial references
 
@@ -98,15 +141,18 @@ Open the project with Unity `6000.3.8f1`. Another version will upgrade the proje
 | --- | --- | --- |
 | [Toon Tropical Lite: Free Stylized Island Starter](https://assetstore.unity.com/packages/3d/environments/landscapes/toon-tropical-lite-free-stylized-island-starter-421052) | Island environment assets | Halfwatt Games, Unity Asset Store |
 | [Little Private Beach](https://poly.pizza/m/2AeF-fuFHNu) | Both islands in Tsunami use the scene’s ocean. The starting beach also has a reshaped shoreline and fewer props. | Carson Lam, Poly Pizza, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| Pebble Round | Rocks in Tsunami | Quaternius |
+| Sand castle | Crown Rush beach | Poly by Google |
 | [Stylized Coin Pack](https://assetstore.unity.com/packages/3d/props/stylized-coin-pack-15-coins-gold-silver-bronze-wood-340494) | 3D coin models | PolyKebap, Unity Asset Store |
+| Crown, chair and umbrella models | Crown Rush | Original source not confirmed |
 | [`idoberg-tropical-house-melody-loop-v2-265392.mp3`](https://pixabay.com/es/sound-effects/musical-tropical-house-melody-loop-v2-265392/) | Background music | IdoBerg, Pixabay |
 | `Coin.mp3`, `Win.mp3`, `lostSound.mp3` | Sound effects | Downloaded from [Pixabay](https://pixabay.com/); individual item links were not recorded |
 | `sky backgroud.jpeg`, `sky2.jpg` | Background images | Downloaded from [Pixabay](https://pixabay.com/); individual item links were not recorded |
-| `4161612.jpg` | Main menu background | [Magnific (formerly Freepik)](https://www.magnific.com/free-photos-vectors/background-sky/4) |
-| `winLost_bg.jpg` | End-game background | [Codemtics_Inc, GraphicRiver](https://graphicriver.net/item/2d-parallax-backgrounds/25132837) |
-| `blue-sky-and-cloud-abstract-nature-landscape-cartoon-background-decoration-vector.jpg` | Separate sky image (not the main menu or end-game background) | Original source not confirmed |
+| `4161612.jpg` | Main menu background (midterm) | [Magnific (formerly Freepik)](https://www.magnific.com/free-photos-vectors/background-sky/4) |
+| `winLost_bg.jpg` | End-game background (midterm) | [Codemtics_Inc, GraphicRiver](https://graphicriver.net/item/2d-parallax-backgrounds/25132837) |
+| `blue-sky-and-cloud-abstract-nature-landscape-cartoon-background-decoration-vector.jpg` | Separate sky image | Original source not confirmed |
 | Game icons, including `clock.png`, `Coins.png`, and `Pause.png` | UI icons | [Flaticon](https://www.flaticon.com/) |
-| Blob player model | Player character | Made by the team in Blender |
+| Blob player model | Player character | Made by the team |
 
 ### Unity packages
 
@@ -122,10 +168,11 @@ Open the project with Unity `6000.3.8f1`. Another version will upgrade the proje
 
 - OpenAI Codex assisted with debugging the URP platform materials, verifying the macOS build, and editing the submission README.
 
-## Gameplay video
+## Midterm: Falling Tile
 
-* [Watch the gameplay demo (MP4)](https://drive.google.com/file/d/1H5G6QEVo2FXxZX5zylUwr4MrscoKr2Pt/view?usp=sharing)
+The midterm version was a single mini-game: collect the coins before the timer ran out without falling off the platforms.
 
-## Playable build
+![Midterm Falling Tile](image/README/1794833025677.png)
 
-* [Download the macOS build (ZIP)](https://drive.google.com/file/d/1GMHj6ar7lzf5PAOOGyCE8iYNU3_9hmyl/view?usp=sharing)
+* [Watch the midterm gameplay demo (MP4)](https://drive.google.com/file/d/1H5G6QEVo2FXxZX5zylUwr4MrscoKr2Pt/view?usp=sharing)
+* [Download the midterm macOS build (ZIP)](https://drive.google.com/file/d/1GMHj6ar7lzf5PAOOGyCE8iYNU3_9hmyl/view?usp=sharing)
