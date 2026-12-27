@@ -177,9 +177,15 @@ public class ResultsController : MonoBehaviour
         }
     }
 
-    // Connect to "Play Again" button (goes to Lobby if it exists, otherwise replays the game fresh!)
+    // Connect to "Play Again" button: resets all scores to 0 and restarts the same match from Round 1
     public void GoToLobby()
     {
+        if (ScoreManager.instance != null && ScoreManager.instance.RestartSameMatch())
+        {
+            return;
+        }
+
+        // Fallback if Results was opened directly without a round queue
         string sceneToLoad = lobbySceneName;
 
         if (!Application.CanStreamedLevelBeLoaded(sceneToLoad))

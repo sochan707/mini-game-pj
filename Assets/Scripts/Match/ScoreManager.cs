@@ -85,6 +85,17 @@ public class ScoreManager : MonoBehaviour
         SceneManager.LoadScene(roundQueue[currentRoundIndex]);
     }
 
+    // Replays the exact same match from Round 1 with all scores reset to 0
+    public bool RestartSameMatch()
+    {
+        if (roundQueue == null || roundQueue.Count == 0)
+            return false;
+
+        List<string> savedRounds = new List<string>(roundQueue);
+        StartMatch(savedRounds);
+        return true;
+    }
+
     // Called at the start of each minigame scene to prepare for a new round
     public void BeginRound(string sceneName)
     {
