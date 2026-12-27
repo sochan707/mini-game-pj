@@ -33,7 +33,7 @@ Four blobs share the same moves: walk, jump, dive and push. You choose which min
 
 ## Demo
 
-> **Placeholder:** the gameplay demo video will be added here.
+[Watch the gameplay demo](https://drive.google.com/file/d/1L9YZWEyZ_kd91SSRmC3qIwWWvq0HapCU/view?usp=sharing)
 
 ## Screenshots
 
@@ -53,7 +53,7 @@ Four blobs share the same moves: walk, jump, dive and push. You choose which min
 
 ### Falling Tile
 
-The arena is an 8 by 8 grid in four colors. A color is shown, a countdown runs, and every tile of another color drops. The countdown starts at 5 seconds and gets shorter each round, down to 2 seconds. The last blob standing wins. After 120 seconds, everyone still standing shares first place.
+The arena is an 8 by 8 grid in four colors. A color is shown, a countdown runs, and every tile of another color drops. Some dropped tiles stay missing, leaving permanent gaps as the game progresses. The countdown starts at 5 seconds and gets shorter each round, down to 2 seconds. The last blob standing wins. After 120 seconds, everyone still standing shares first place.
 
 ### Tsunami
 
@@ -61,24 +61,30 @@ Cross the rocks from one island to the other while a giant wave follows you. You
 
 ### Crown Rush
 
-Wear the crown as long as you can. A push or a dive that knocks the wearer over drops the crown, and anyone can grab it. Picking it up makes you faster for 2 seconds. After 3 minutes, the longest total time wins.
+Wear the crown as long as you can. A push or a dive that knocks the wearer over drops the crown, and anyone can grab it. Picking it up makes you faster for 2 seconds. After 60 seconds, the longest total time wins.
 
 ## How a match works
 
-Choose your rounds in the Lobby. Each round awards 100, 75, 50 and 25 points by place. The [standings](image/README/standings.png) show the running totals after each round. Blobs with equal totals share a rank and get separate podiums with the same height and badge. For example, two blobs tied for first leave third and fourth for the other two.
+In the Lobby, choose **Easy Bots** or **Hard Bots** and select up to 5 rounds of each minigame. Select at least one round to start the match.
+
+Each round awards 100, 75, 50 and 25 points by place. The [standings](image/README/standings.png) show the running totals after each round. Blobs with equal totals share a rank and get separate podiums with the same height and badge. For example, two blobs tied for first leave third and fourth for the other two.
+
+If you are eliminated in Falling Tile or Tsunami, you can spectate the remaining bots and use the speed button to switch between **1×** and **2×** speed until the round ends.
 
 Between rounds, **Next** starts the next scheduled game. The match ends after the last scheduled round, even if everyone ties. **Play Again** restarts the same set of rounds with fresh scores. **Main Menu** immediately clears the match and returns to the menu from either results screen.
 
 ## Controls
 
-| Key | Action |
+| Key or button | Action |
 | --- | --- |
 | `W` `A` `S` `D` | Move |
 | `Space` | Jump |
 | `Left Ctrl` | Dive |
 | `E` | Push |
 | `[` `]` | Turn the camera (Falling Tile) |
-| Pause button (mouse) | Pause and resume (Falling Tile and Tsunami) |
+| Pause / Resume buttons (mouse) | Pause and resume in all three minigames |
+| Sound button (mouse) | Mute or unmute audio in all three minigames |
+| Speed button (mouse, after elimination) | Switch between 1× and 2× speed while spectating (Falling Tile and Tsunami) |
 
 ## Requirements
 
@@ -130,10 +136,10 @@ Open the project with Unity `6000.3.8f1`. Another version will upgrade the proje
 
 | Member | Contributions to Blob's Island |
 | --- | --- |
-| Sarin Meas Sochan | Project setup, repository management and pull request merges, crown pickup, holding timer and drowning, camera movement. |
+| Sarin Meas Sochan | Player systems and game flow, finding and fixing bugs, crown pickup and holding timer, drowning, camera movement, project setup, repository management and pull request merges. |
 | Kaing Menglay | Menu and UI design, Tsunami scene and rocks, Crown Rush map. |
-| Phea Sreynith | Lobby and game selection, Results screen, score manager and round managers. |
-| Chhon Chhaychanvibol | Player movement, Falling Tile, Tsunami race, bots for all three minigames, spectating. |
+| Phea Sreynith | Lobby and game selection, Results screen, scoring and round management. |
+| Chhon Chhaychanvibol | Player movement, bot development for all three minigames, and spectating. |
 
 See [Midterm: Falling Tile](#midterm-falling-tile) for the team's earlier contributions.
 
@@ -171,6 +177,11 @@ See [Midterm: Falling Tile](#midterm-falling-tile) for the team's earlier contri
 ### AI assistance
 
 - OpenAI Codex assisted with debugging the URP platform materials, verifying the macOS build, and editing the submission README.
+- **Claude Sonnet 5.5:** Helped reduce the Blob model's polygon count to improve performance.
+- **Claude Opus 5.5 and Sonnet 5.5, with sub-agents:** Helped create example document structures and proposal wording, including repetitive writing assistance. These were examples only.
+- **Claude Sonnet 5.5, with a sub-agent and VS Code hooks:** Assisted with writing commit messages.
+- **Claude Sonnet 5.6, with sub-agents:** Helped write summaries and generate PDFs to support understanding of the project.
+- **Claude Opus 5.5, Sonnet 5.5, and Haiku 4.5, with sub-agents:** Helped locate relevant code and learning resources, including YouTube tutorials and web references.
 
 ## Midterm: Falling Tile
 
