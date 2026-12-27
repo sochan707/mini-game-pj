@@ -17,7 +17,13 @@ public class MainMenuController : MonoBehaviour
 
     public void StartGame()
     {
-        SceneManager.LoadScene("SampleScene");
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("Lobby");
+    }
+
+    public void StartTsunami()
+    {
+        SceneManager.LoadScene("Tsunami");
     }
 
     public void QuitGame()

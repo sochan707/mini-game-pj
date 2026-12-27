@@ -48,6 +48,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: d8f604cb8a065454e8f033744860b47e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: -4167304126997251959, guid: d8f604cb8a065454e8f033744860b47e, type: 3}
       propertyPath: m_CastShadows
       value: 0
