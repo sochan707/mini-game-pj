@@ -138,7 +138,7 @@ public class PlatformManager : MonoBehaviour
         {
             if (platforms[i] != null && platformColors[i] != safe) platforms[i].SetActive(false);
         }
-        label.text = "Platform Removed";
+        label.text = "";
         missionCoundown.text = "";
         List<int> remaining = new List<int>();
         for (int i = 0; i < platforms.Length; i++)
