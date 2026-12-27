@@ -30,7 +30,6 @@ public class ScoreManager : MonoBehaviour
     public List<string> roundQueue = new List<string>();
     public int currentRoundIndex = 0;
     public string lastPlayedScene = "";
-    public bool isTieBreakerRound = false;
 
     private void Awake()
     {
@@ -68,7 +67,6 @@ public class ScoreManager : MonoBehaviour
         roundQueue = new List<string>();
         currentRoundIndex = 0;
         lastPlayedScene = "";
-        isTieBreakerRound = false;
     }
 
     // Called by Lobby when the player finishes selecting minigames and round counts
@@ -164,44 +162,31 @@ public class ScoreManager : MonoBehaviour
         return currentRoundIndex + 1 < roundQueue.Count;
     }
 
-    public bool HasTieForFirst()
-    {
-        List<BlobScoreData> standings = GetStandings();
-        if (standings.Count < 2)
-            return false;
-
-        return standings[0].totalScore == standings[1].totalScore;
-    }
-
-    public bool IsTieBreakerNeeded()
-    {
-        return !HasMoreRounds() && HasTieForFirst();
-    }
-
     public bool IsMatchFinished()
     {
-        return !HasMoreRounds() && !HasTieForFirst();
+        return !HasMoreRounds();
     }
 
-    // Called by the "Next" button on the Minigame Result screen
     public void LoadNextStep()
     {
-        if (HasMoreRounds())
-        {
-            isTieBreakerRound = false;
-            currentRoundIndex++;
-            Time.timeScale = 1f;
-            SceneManager.LoadScene(roundQueue[currentRoundIndex]);
+        if (!HasMoreRounds())
             return;
-        }
 
-        // GDD Tie-Breaker Rule: if two blobs tie for first, play the last minigame once more
-        if (HasTieForFirst() && !string.IsNullOrEmpty(lastPlayedScene))
+        currentRoundIndex++;
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(roundQueue[currentRoundIndex]);
+    }
+
+    // Two players tied for first both rank 1. The next player has two higher scores, so ranks 3.
+    public int GetOverallRank(BlobScoreData player)
+    {
+        int rank = 1;
+        foreach (BlobScoreData blob in blobs)
         {
-            isTieBreakerRound = true;
-            Time.timeScale = 1f;
-            SceneManager.LoadScene(lastPlayedScene);
+            if (blob.totalScore > player.totalScore)
+                rank++;
         }
+        return rank;
     }
 
     public List<BlobScoreData> GetStandings()
@@ -220,13 +205,10 @@ public class ScoreManager : MonoBehaviour
 
     public int GetHumanRank()
     {
-        List<BlobScoreData> standings = GetStandings();
-        for (int i = 0; i < standings.Count; i++)
+        foreach (BlobScoreData blob in blobs)
         {
-            if (standings[i].isHuman)
-            {
-                return i + 1;
-            }
+            if (blob.isHuman)
+                return GetOverallRank(blob);
         }
         return 4;
     }
@@ -255,7 +237,9 @@ public class ScoreManager : MonoBehaviour
 
     private int CompareByTotalScore(BlobScoreData a, BlobScoreData b)
     {
-        return b.totalScore.CompareTo(a.totalScore);
+        // IDs keep tied players in a stable display order without changing their rank.
+        int byScore = b.totalScore.CompareTo(a.totalScore);
+        return byScore != 0 ? byScore : a.blobId.CompareTo(b.blobId);
     }
 
     private int CompareByLastRoundRank(BlobScoreData a, BlobScoreData b)

@@ -1641,7 +1641,6 @@ MonoBehaviour:
   roundQueue: []
   currentRoundIndex: 0
   lastPlayedScene: 
-  isTieBreakerRound: 0
 --- !u!114 &1859772560
 MonoBehaviour:
   m_ObjectHideFlags: 0

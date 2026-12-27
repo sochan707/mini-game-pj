@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -23,19 +24,18 @@ public class ResultsController : MonoBehaviour
     [SerializeField] private Transform[] podiumSpots = new Transform[4];
     [SerializeField] private Transform[] blobCharacters = new Transform[4];
 
-    // Name and Score text boxes on each podium bar: [0] = Top 1, [1] = Top 2, [2] = Top 3, [3] = Top 4
+    // Slots are ordered left to right. Multiple slots can show the same rank.
+    [SerializeField] private PodiumController podium;
     [SerializeField] private TMP_Text[] spotNameTexts = new TMP_Text[4];
     [SerializeField] private TMP_Text[] spotScoreTexts = new TMP_Text[4];
 
-    // Top banner text (e.g. "CURRENT STANDINGS", "TIE-BREAKER!", or "WINNER: YOU!")
     [SerializeField] private TMP_Text titleText;
-
-    // Buttons: Next (during the match) vs Main Menu / Play Again (at the very end)
     [SerializeField] private GameObject nextButton;
-    [SerializeField] private GameObject finalButtonsPanel;
+    [SerializeField] private GameObject playAgainButton;
 
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip winSound;
+    private bool winSoundPlayed;
 
     [SerializeField] private string mainMenuSceneName = "MainMenuV2";
     [SerializeField] private string lobbySceneName = "Lobby";
@@ -43,41 +43,39 @@ public class ResultsController : MonoBehaviour
     void Start()
     {
         Time.timeScale = 1f;
-        if (titleText == null)
-        {
-            titleText = MakeTitle();
-        }
         RefreshResultsUI();
     }
 
     void Update()
     {
-        // Shortcut for testing before NextButton is added: press Space or Enter to start the next round / tie-breaker
+        // Let the UI handle Submit when a button already has keyboard focus.
+        if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject != null)
+            return;
+
         Keyboard keyboard = Keyboard.current;
-        if (keyboard != null && ScoreManager.instance != null && !ScoreManager.instance.IsMatchFinished())
+        if (keyboard != null && nextButton.activeInHierarchy &&
+            (keyboard.spaceKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame))
         {
-            if (keyboard.spaceKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame)
-            {
-                OnNextButtonClicked();
-            }
+            OnNextButtonClicked();
         }
     }
 
     public void RefreshResultsUI()
     {
-        if (ScoreManager.instance == null)
+        ScoreManager scores = ScoreManager.instance;
+        if (scores == null)
         {
             Debug.LogWarning("ResultsController: No ScoreManager found.");
             return;
         }
 
-        bool isFinal = ScoreManager.instance.IsMatchFinished();
-        List<BlobScoreData> standings = ScoreManager.instance.GetStandings();
+        bool isFinal = scores.IsMatchFinished();
+        List<BlobScoreData> standings = scores.GetStandings();
 
-        // 1. Update all 4 podium spots (Top 1 -> Top 4)
         for (int i = 0; i < standings.Count; i++)
         {
             BlobScoreData blob = standings[i];
+            podium.SetRank(i, (PodiumRank)scores.GetOverallRank(blob));
 
             // Option A: Update 2D face image if assigned
             if (i < spotFaceImages.Length && spotFaceImages[i] != null)
@@ -123,52 +121,32 @@ public class ResultsController : MonoBehaviour
             }
         }
 
-        // 2. Update the top title and buttons
-        if (isFinal)
+        nextButton.SetActive(!isFinal);
+        playAgainButton.SetActive(isFinal);
+
+        if (!isFinal)
         {
-            GameMusic.StopMusic();
+            if (titleText == null)
+                titleText = MakeTitle();
 
-            if (titleText != null && standings.Count > 0)
-            {
-                titleText.text = "WINNER: " + standings[0].blobName + "!";
-            }
-
-            SetActiveSafe(nextButton, false);
-            SetActiveSafe(finalButtonsPanel, true);
-
-            if (ScoreManager.instance.DidHumanWin() && winSound != null)
-            {
-                if (audioSource == null)
-                {
-                    audioSource = GetComponent<AudioSource>();
-                    if (audioSource == null)
-                    {
-                        audioSource = gameObject.AddComponent<AudioSource>();
-                    }
-                }
-                audioSource.PlayOneShot(winSound);
-            }
+            titleText.text = "CURRENT STANDINGS";
+            return;
         }
-        else
-        {
-            if (titleText != null)
-            {
-                if (ScoreManager.instance.IsTieBreakerNeeded())
-                {
-                    titleText.text = "TIE FOR 1ST! PLAY TIE-BREAKER!";
-                }
-                else
-                {
-                    titleText.text = "CURRENT STANDINGS";
-                }
-            }
 
-            SetActiveSafe(nextButton, true);
-            SetActiveSafe(finalButtonsPanel, false);
+        if (titleText != null)
+            titleText.text = string.Empty;
+
+        GameMusic.StopMusic();
+        if (!winSoundPlayed && scores.DidHumanWin() && winSound != null)
+        {
+            if (audioSource == null && !TryGetComponent(out audioSource))
+                audioSource = gameObject.AddComponent<AudioSource>();
+
+            audioSource.PlayOneShot(winSound);
+            winSoundPlayed = true;
         }
     }
 
-    // Connect to the "Next" button (loads next minigame, or replays last game on a tie)
     public void OnNextButtonClicked()
     {
         if (ScoreManager.instance != null)
@@ -228,11 +206,11 @@ public class ResultsController : MonoBehaviour
         }
     }
 
-    // Results.unity has no title box, so it is made here, between the buttons and the faces
+    // Results.unity has no title box, so place it below the banner and above the ranking.
     private TMP_Text MakeTitle()
     {
         TextMeshProUGUI title = new GameObject("TitleText", typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
-        title.transform.SetParent(nextButton.transform.parent, false);
+        title.transform.SetParent(transform, false);
         title.fontSize = 48f;
         title.fontStyle = FontStyles.Bold;
         title.alignment = TextAlignmentOptions.Center;
@@ -241,16 +219,8 @@ public class ResultsController : MonoBehaviour
         RectTransform box = title.rectTransform;
         box.anchorMin = new Vector2(0.5f, 1f);
         box.anchorMax = new Vector2(0.5f, 1f);
-        box.anchoredPosition = new Vector2(0f, -333f);
+        box.anchoredPosition = new Vector2(0f, -260f);
         box.sizeDelta = new Vector2(1200f, 60f);
         return title;
-    }
-
-    private void SetActiveSafe(GameObject obj, bool active)
-    {
-        if (obj != null)
-        {
-            obj.SetActive(active);
-        }
     }
 }

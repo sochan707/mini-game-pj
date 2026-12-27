@@ -29,7 +29,7 @@ A 3D party game made in Unity for the Game Development course (CS-CADT, Year 3, 
 | Engine | Unity 6.3 LTS |
 | Audience | Students and casual players |
 
-Four blobs share the same moves: walk, jump, dive and push. You choose which minigames to play and how many rounds of each, and the blob with the most points at the end wins the match. The bots follow fixed rules written in C#.
+Four blobs share the same moves: walk, jump, dive and push. You choose which minigames to play and how many rounds of each, and all blobs with the highest final score win the match. The bots follow fixed rules written in C#.
 
 ## Demo
 
@@ -47,7 +47,7 @@ Four blobs share the same moves: walk, jump, dive and push. You choose which min
 
 | Crown Rush | Results |
 | --- | --- |
-| ![Crown Rush](image/README/crown-rush.png) | ![Results](image/README/results.png) |
+| ![Crown Rush](image/README/crown-rush.png) | ![Two blobs tied for first, followed by third and fourth](image/README/results.png) |
 
 ## Minigames
 
@@ -65,7 +65,9 @@ Wear the crown as long as you can. A push or a dive that knocks the wearer over 
 
 ## How a match works
 
-Main menu, then the Lobby, then the rounds, then Results. Each round gives 100, 75, 50 and 25 points by place. If two blobs tie for first, the last minigame is played again.
+Choose your rounds in the Lobby. Each round awards 100, 75, 50 and 25 points by place. The [standings](image/README/standings.png) show the running totals after each round. Blobs with equal totals share a rank and get separate podiums with the same height and badge. For example, two blobs tied for first leave third and fourth for the other two.
+
+Between rounds, **Next** starts the next scheduled game. The match ends after the last scheduled round, even if everyone ties. **Play Again** restarts the same set of rounds with fresh scores. **Main Menu** immediately clears the match and returns to the menu from either results screen.
 
 ## Controls
 
@@ -118,7 +120,7 @@ Open the project with Unity `6000.3.8f1`. Another version will upgrade the proje
 | `FallingTile` | Falling Tile |
 | `Tsunami` | Tsunami |
 | `Crownrush` | Crown Rush |
-| `Results` | Standings and final winner |
+| `Results` | Standings and final rankings |
 
 ## Playable build
 
