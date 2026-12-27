@@ -151,10 +151,16 @@ See [Midterm: Falling Tile](#midterm-falling-tile) for the team's earlier contri
 | --- | --- | --- |
 | [Toon Tropical Lite: Free Stylized Island Starter](https://assetstore.unity.com/packages/3d/environments/landscapes/toon-tropical-lite-free-stylized-island-starter-421052) | Island environment assets | Halfwatt Games, Unity Asset Store |
 | [Little Private Beach](https://poly.pizza/m/2AeF-fuFHNu) | Both islands in Tsunami use the scene’s ocean. The starting beach also has a reshaped shoreline and fewer props. | Carson Lam, Poly Pizza, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
-| Pebble Round | Rocks in Tsunami | Quaternius |
-| Sand castle | Crown Rush beach | Poly by Google (license not confirmed) |
+| [Pebble Round (variant 1)](https://poly.pizza/m/jecVTh3aQV) | Rocks in Tsunami | Quaternius, Poly Pizza, [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [Pebble Round (variant 2)](https://poly.pizza/m/nMf8LHOsbM) | Rocks in Tsunami | Quaternius, Poly Pizza, [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [Pebble Round (variant 3)](https://poly.pizza/m/icVsN3lmVy) | Rocks in Tsunami | Quaternius, Poly Pizza, [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [Wave](https://poly.pizza/m/6mpwUZqCgzy) | Tsunami wave | Poly by Google, Poly Pizza, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Sand castle](https://poly.pizza/m/5iuHHfVoaza) | Crown Rush beach | Poly by Google, Poly Pizza, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | [Stylized Coin Pack](https://assetstore.unity.com/packages/3d/props/stylized-coin-pack-15-coins-gold-silver-bronze-wood-340494) | 3D coin models | PolyKebap, Unity Asset Store |
-| Crown, chair and umbrella models | Crown Rush | Original source not confirmed |
+| [Crown](https://poly.pizza/m/i0PZVuVlYv) | Crown Rush | Quaternius, Poly Pizza, [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [Orange Chaise Lounge Chair](https://poly.pizza/m/8ir-Gw1ZObm) | Crown Rush | S. Paul Michael, Poly Pizza, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Blue/White Beach Umbrella](https://poly.pizza/m/1BLLDjRdxoa) | Crown Rush | S. Paul Michael, Poly Pizza, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Red/White Beach Umbrella](https://poly.pizza/m/2li3sdSkmCI) | Crown Rush | S. Paul Michael, Poly Pizza, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | [`idoberg-tropical-house-melody-loop-v2-265392.mp3`](https://pixabay.com/es/sound-effects/musical-tropical-house-melody-loop-v2-265392/) | Background music | IdoBerg, Pixabay |
 | `Coin.mp3`, `Win.mp3`, `lostSound.mp3` | Sound effects | Downloaded from [Pixabay](https://pixabay.com/); individual item links were not recorded |
 | `sky backgroud.jpeg`, `sky2.jpg` | Background images | Downloaded from [Pixabay](https://pixabay.com/); individual item links were not recorded |
