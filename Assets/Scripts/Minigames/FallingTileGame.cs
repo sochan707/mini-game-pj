@@ -101,7 +101,7 @@ public class FallingTileGame : MonoBehaviour
             if (matchTimeLeft <= 0f)
             {
                 matchTimeLeft = 0f;
-                TimeUp();
+                EndMatch();
             }
             ShowTime();
         }
@@ -115,47 +115,25 @@ public class FallingTileGame : MonoBehaviour
     void CheckLastStanding()
     {
         int standing = 0;
-        PlayerMovement lastOne = null;
 
         for (int i = 0; i < blobs.Length; i++)
         {
             if (!blobs[i].IsDead())
             {
                 standing += 1;
-                lastOne = blobs[i];
             }
         }
 
         if (standing <= 1)
         {
-            EndMatch(lastOne);
+            EndMatch();
         }
     }
 
-    void EndMatch(PlayerMovement winner)
+    void EndMatch()
     {
         matchOver = true;
-
-        if (winner == null)
-        {
-            countdownText.text = "Nobody wins!";
-        }
-        else if (blobs[0] == winner)
-        {
-            countdownText.text = "You win!";
-        }
-        else
-        {
-            countdownText.text = winner.name + " wins!";
-        }
-
-        Time.timeScale = 0f;
-    }
-
-    void TimeUp()
-    {
-        matchOver = true;
-        countdownText.text = "Time's up! Draw!";
+        countdownText.text = "";
         Time.timeScale = 0f;
     }
 

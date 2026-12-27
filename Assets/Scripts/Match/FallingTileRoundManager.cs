@@ -61,7 +61,7 @@ public class FallingTileRoundManager : MonoBehaviour
 
     private void Update()
     {
-        // Wait for the brief win banner, then open Results (unscaled because FallingTileGame sets Time.timeScale = 0)
+        // Use unscaled time for the Results delay because FallingTileGame sets Time.timeScale = 0.
         if (roundEnded)
         {
             if (loadResultsCountdown > 0f)
