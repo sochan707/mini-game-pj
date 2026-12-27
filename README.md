@@ -135,6 +135,8 @@ Open the project with Unity `6000.3.8f1`. Another version will upgrade the proje
 | Phea Sreynith | Lobby and game selection, Results screen, score manager and round managers. |
 | Chhon Chhaychanvibol | Player movement, Falling Tile, Tsunami race, bots for all three minigames, spectating. |
 
+See [Midterm: Falling Tile](#midterm-falling-tile) for the team's earlier contributions.
+
 ## Assets and tutorial references
 
 ### Art and audio
@@ -178,3 +180,12 @@ The midterm version was a single mini-game: collect the coins before the timer r
 
 * [Watch the midterm gameplay demo (MP4)](https://drive.google.com/file/d/1H5G6QEVo2FXxZX5zylUwr4MrscoKr2Pt/view?usp=sharing)
 * [Download the midterm macOS build (ZIP)](https://drive.google.com/file/d/1GMHj6ar7lzf5PAOOGyCE8iYNU3_9hmyl/view?usp=sharing)
+
+### Midterm team credits
+
+| Member | Role | Contributions |
+| --- | --- | --- |
+| Sarin Meas Sochan | UI and lead programming | Project setup, repository management, pull request reviews and merges, main menu and start page, moving walls and wall spawner, coin collection. |
+| Kaing Menglay | UI, gameplay, assets and audio | Sample scene and prefabs, URP settings, gameplay HUD (timer, coins, pause), mission UI and map, audio, timer logic and 3D character modeling. |
+| Phea Sreynith | UI and game design | Color materials, end game screen with win and lose panels, and audio. |
+| Chhon Chhaychanvibol | Player movement and character design | Walking, jumping, dashing and facing, camera follow, color platform rounds, Blob 3D model and animation. |
