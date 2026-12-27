@@ -176,7 +176,8 @@ See [Midterm: Falling Tile](#midterm-falling-tile) for the team's earlier contri
 
 ### AI assistance
 
-- OpenAI Codex assisted with debugging the URP platform materials, verifying the macOS build, and editing the submission README.
+- **GPT-6.1 Sol:** Helped resolve merge conflicts and write commit messages.
+- **GPT-6.3:** Helped review project scripts and scene settings for accurate gameplay documentation, verify asset credits, update the README.
 - **Claude Sonnet 5.5:** Helped reduce the Blob model's polygon count to improve performance.
 - **Claude Opus 5.5 and Sonnet 5.5, with sub-agents:** Helped create example document structures and proposal wording, including repetitive writing assistance. These were examples only.
 - **Claude Sonnet 5.5, with a sub-agent and VS Code hooks:** Assisted with writing commit messages.
