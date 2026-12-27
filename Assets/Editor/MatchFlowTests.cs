@@ -150,7 +150,7 @@ public class MatchFlowTests
         Assert.IsNull(Object.FindFirstObjectByType<ResultsController>().GetComponent<AudioSource>());
         var next = GameObject.Find("NextButton");
         var menu = GameObject.Find("MainMenuButton");
-        Assert.Less(next.transform.position.x, menu.transform.position.x);
+        Assert.Less(menu.transform.position.x, next.transform.position.x);
         Assert.AreEqual(next.transform.position.y, menu.transform.position.y);
         menu.GetComponent<Button>().onClick.Invoke();
         yield return null;
