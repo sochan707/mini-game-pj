@@ -130,9 +130,14 @@ Open the project with Unity `6000.3.8f1`. Another version will upgrade the proje
 
 ## Playable build
 
-[Download the macOS build from Google Drive](https://drive.google.com/drive/folders/136emL6rQIOe5XNv2kgxhUwwZtxWqMl5Y?usp=sharing)
+[Download the Windows and macOS builds from Google Drive](https://drive.google.com/drive/folders/136emL6rQIOe5XNv2kgxhUwwZtxWqMl5Y?usp=sharing)
 
-Download `mini-game-Mac.zip`, extract it, then open `mini-game-Mac.app` to play. Unity is not required to run the build.
+The folder contains both versions. Download the build for your operating system:
+
+- **Windows:** Download and extract the Windows build, then open the game's `.exe` file. Keep the extracted files and folders together.
+- **macOS:** Download `mini-game-Mac.zip`, extract it, then open `mini-game-Mac.app`.
+
+Unity is not required to play either version.
 
 ## Team members and contributions
 
