@@ -24,7 +24,7 @@ A 3D party game made in Unity for the Game Development course (CS-CADT, Year 3, 
 | Item | Detail |
 | --- | --- |
 | Genre | Party game |
-| Platform | PC (Windows) |
+| Platform | Windows and macOS |
 | Players | 1 player against 3 bots |
 | Engine | Unity 6.3 LTS |
 | Audience | Students and casual players |
@@ -94,7 +94,7 @@ Between rounds, **Next** starts the next scheduled game. The match ends after th
 | Render pipeline | Universal Render Pipeline (URP) 17.3.0 |
 | Input | Input System 1.18.0 |
 | UI | uGUI 2.0.0, TextMesh Pro |
-| OS | Windows |
+| OS | Windows or macOS |
 
 Open the project with Unity `6000.3.8f1`. Another version will upgrade the project files.
 
@@ -115,7 +115,7 @@ Open the project with Unity `6000.3.8f1`. Another version will upgrade the proje
 
 1. In Unity, open File > Build Profiles.
 2. Check that `MainMenuV2` is first in the scene list.
-3. Pick Windows and click Build.
+3. Pick Windows or macOS and click Build.
 
 ### Scenes
 
@@ -130,7 +130,9 @@ Open the project with Unity `6000.3.8f1`. Another version will upgrade the proje
 
 ## Playable build
 
-> **Placeholder:** the Windows build download link will be added here.
+[Download the macOS build from Google Drive](https://drive.google.com/drive/folders/136emL6rQIOe5XNv2kgxhUwwZtxWqMl5Y?usp=sharing)
+
+Download `mini-game-Mac.zip`, extract it, then open `mini-game-Mac.app` to play. Unity is not required to run the build.
 
 ## Team members and contributions
 
